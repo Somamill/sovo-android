@@ -12,4 +12,6 @@
     <string name="playback_error">This audio file could not be played.</string>
     <string name="import_error">This folder could not be imported.</string>
     <string name="no_audio">No supported audio files in this folder.</string>
+    <string name="compact_library">Compact library</string>
+    <string name="close_player">Close player</string>
 </resources>

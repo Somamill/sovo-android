@@ -22,9 +22,13 @@ public final class LibraryActivity extends Activity {
     private final Handler clock = new Handler(Looper.getMainLooper());
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private Books books;
-    private LinearLayout playerCard;
+    private LinearLayout playerCard, libraryCard;
+    private boolean playerOpen;
+    private float dragStart;
     private String lastRender = "";
     private SeekBar playbackSeek;
+    private TextView libraryHeading;
+    private Button miniPlayer;
     private boolean seeking;
     private final Runnable refresh = new Runnable() {
         @Override public void run() {
@@ -96,34 +100,121 @@ public final class LibraryActivity extends Activity {
         scroll.addView(page);
         TextView title = label("sovo.", 34, true);
         if (Build.VERSION.SDK_INT >= 28) title.setAccessibilityHeading(true);
-        page.addView(title);
+        libraryCard = column();
+        page.addView(libraryCard);
+        libraryCard.addView(title);
         Button add = button(getString(R.string.import_folder), true);
         add.setOnClickListener(v -> startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
             .putExtra(DocumentsContract.EXTRA_INITIAL_URI, DocumentsContract.buildDocumentUri(
                 "com.android.externalstorage.documents", "primary:Documents"))
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION), IMPORT));
-        page.addView(add);
+        libraryCard.addView(add);
+        CheckBox compact = new CheckBox(this);
+        compact.setTextColor(INK);
+        compact.setText(R.string.compact_library);
+        compact.setChecked(getPreferences(MODE_PRIVATE).getBoolean("compact", false));
+        compact.setOnCheckedChangeListener((view, checked) -> {
+            getPreferences(MODE_PRIVATE).edit().putBoolean("compact", checked).apply();
+            draw();
+        });
+        libraryCard.addView(compact);
+        miniPlayer = button("", false);
+        miniPlayer.setOnClickListener(v -> setPlayerOpen(true, true));
+        miniPlayer.setOnTouchListener((v, event) -> {
+            if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                dragStart = event.getRawY();
+                v.getParent().requestDisallowInterceptTouchEvent(true);
+            }
+            if (event.getActionMasked() == MotionEvent.ACTION_UP || event.getActionMasked() == MotionEvent.ACTION_CANCEL) {
+                v.getParent().requestDisallowInterceptTouchEvent(false);
+            }
+            if (event.getActionMasked() == MotionEvent.ACTION_UP && dragStart - event.getRawY() > dp(40)) {
+                v.cancelPendingInputEvents();
+                setPlayerOpen(true, true);
+                return true;
+            }
+            return false;
+        });
+        libraryCard.addView(miniPlayer);
 
         playerCard = column();
         page.addView(playerCard);
         lastRender = "";
-        renderPlayer();
         TextView library = label(getString(R.string.library), 22, true);
         if (Build.VERSION.SDK_INT >= 28) library.setAccessibilityHeading(true);
-        page.addView(library);
+        libraryHeading = library;
+        libraryCard.addView(library);
         List<Books.Book> rows = books.all();
-        if (rows.isEmpty()) page.addView(label(getString(R.string.empty), 17, false));
+        if (rows.isEmpty()) libraryCard.addView(label(getString(R.string.empty), 17, false));
         for (Books.Book book : rows) {
             Button row = button(book.title, false);
-            row.setOnClickListener(v -> startForegroundService(new Intent(this, PlaybackService.class)
-                .setAction(PlaybackService.OPEN).putExtra("id", book.id)));
-            page.addView(row);
+            row.setMinHeight(dp(compact.isChecked() ? 48 : 72));
+            row.setMinimumHeight(dp(compact.isChecked() ? 48 : 72));
+            if (compact.isChecked()) {
+                row.setPadding(dp(12), 0, dp(12), 0);
+                row.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+            }
+            row.setOnClickListener(v -> {
+                startForegroundService(new Intent(this, PlaybackService.class)
+                    .setAction(PlaybackService.OPEN).putExtra("id", book.id));
+                setPlayerOpen(true, true);
+            });
+            row.setTag(book.id);
+            libraryCard.addView(row);
         }
         setContentView(scroll);
+        setPlayerOpen(playerOpen, false);
+        renderPlayer();
+    }
+
+    private void setPlayerOpen(boolean open, boolean animate) {
+        playerOpen = open;
+        LinearLayout entering = open ? playerCard : libraryCard;
+        LinearLayout leaving = open ? libraryCard : playerCard;
+        leaving.animate().cancel();
+        leaving.setVisibility(View.GONE);
+        leaving.setTranslationY(0);
+        entering.animate().cancel();
+        entering.setVisibility(View.VISIBLE);
+        if (animate && android.animation.ValueAnimator.areAnimatorsEnabled()) {
+            entering.setTranslationY(dp(open ? 32 : -16));
+            entering.setAlpha(0.8f);
+            entering.animate().translationY(0).alpha(1).setDuration(190).start();
+        } else {
+            entering.setTranslationY(0);
+            entering.setAlpha(1);
+        }
+        if (!open) drawLibraryOrder();
+    }
+
+    private void drawLibraryOrder() {
+        int offset = libraryCard.indexOfChild(libraryHeading) + 1;
+        Map<String, View> rows = new HashMap<>();
+        for (int i = offset; i < libraryCard.getChildCount(); i++) {
+            View row = libraryCard.getChildAt(i);
+            if (row.getTag() instanceof String) rows.put((String) row.getTag(), row);
+        }
+        int index = offset;
+        for (Books.Book book : books.all()) {
+            View row = rows.get(book.id);
+            if (row == null) continue;
+            if (libraryCard.indexOfChild(row) != index) {
+                libraryCard.removeView(row);
+                libraryCard.addView(row, index);
+            }
+            index++;
+        }
+    }
+
+    @Override public void onBackPressed() {
+        if (playerOpen) setPlayerOpen(false, true);
+        else super.onBackPressed();
     }
 
     private void renderPlayer() {
         PlaybackService.State now = PlaybackService.snapshot();
+        miniPlayer.setVisibility(now.id == null ? View.GONE : View.VISIBLE);
+        if (now.title != null && !now.title.contentEquals(miniPlayer.getText())) miniPlayer.setText(now.title);
         String key = now.id + ":" + now.chapter + ":" + now.playing + ":" + now.duration;
         if (key.equals(lastRender)) {
             if (playbackSeek != null && !seeking && now.playing) {
@@ -136,6 +227,32 @@ public final class LibraryActivity extends Activity {
         seeking = false;
         lastRender = key;
         playerCard.removeAllViews();
+        Button handle = button("⌄", false);
+        handle.setContentDescription(getString(R.string.close_player));
+        handle.setOnClickListener(v -> setPlayerOpen(false, true));
+        handle.setOnTouchListener((v, event) -> {
+            switch (event.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    dragStart = event.getRawY();
+                    v.getParent().requestDisallowInterceptTouchEvent(true);
+                    break;
+                case MotionEvent.ACTION_MOVE:
+                    if (android.animation.ValueAnimator.areAnimatorsEnabled())
+                        playerCard.setTranslationY(Math.max(0, event.getRawY() - dragStart));
+                    break;
+                case MotionEvent.ACTION_UP:
+                    v.getParent().requestDisallowInterceptTouchEvent(false);
+                    if (event.getRawY() - dragStart > dp(55)) setPlayerOpen(false, true);
+                    else v.performClick();
+                    return true;
+                case MotionEvent.ACTION_CANCEL:
+                    playerCard.setTranslationY(0);
+                    break;
+                default: break;
+            }
+            return true;
+        });
+        playerCard.addView(handle);
         if (now.id == null) return;
         playerCard.addView(label(getString(R.string.player), 22, true));
         playerCard.addView(label(now.title, 18, false));

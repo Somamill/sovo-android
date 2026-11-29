@@ -12,4 +12,6 @@
     <string name="playback_error">File audio ini tidak dapat diputar.</string>
     <string name="import_error">Folder ini tidak dapat diimpor.</string>
     <string name="no_audio">Tidak ada file audio yang didukung di folder ini.</string>
+    <string name="compact_library">Pustaka ringkas</string>
+    <string name="close_player">Tutup pemutar</string>
 </resources>
