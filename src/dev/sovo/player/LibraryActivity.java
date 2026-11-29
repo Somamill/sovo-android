@@ -226,6 +226,7 @@ public final class LibraryActivity extends Activity {
         playbackSeek = null;
         seeking = false;
         lastRender = key;
+        if (!playerOpen && now.playing) drawLibraryOrder();
         playerCard.removeAllViews();
         Button handle = button("⌄", false);
         handle.setContentDescription(getString(R.string.close_player));
@@ -242,10 +243,13 @@ public final class LibraryActivity extends Activity {
                     break;
                 case MotionEvent.ACTION_UP:
                     v.getParent().requestDisallowInterceptTouchEvent(false);
-                    if (event.getRawY() - dragStart > dp(55)) setPlayerOpen(false, true);
-                    else v.performClick();
+                    float distance = event.getRawY() - dragStart;
+                    if (distance > dp(55)) setPlayerOpen(false, true);
+                    else if (Math.abs(distance) <= ViewConfiguration.get(this).getScaledTouchSlop()) v.performClick();
+                    else playerCard.setTranslationY(0);
                     return true;
                 case MotionEvent.ACTION_CANCEL:
+                    v.getParent().requestDisallowInterceptTouchEvent(false);
                     playerCard.setTranslationY(0);
                     break;
                 default: break;

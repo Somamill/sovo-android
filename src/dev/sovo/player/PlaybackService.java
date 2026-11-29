@@ -146,6 +146,7 @@ public final class PlaybackService extends Service {
         enterForeground();
         if (ready && audio.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
             player.start();
+            books.markPlayed(book.id);
             save();
         } else if (ready) {
             pause();
