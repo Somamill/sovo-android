@@ -1,0 +1,15 @@
+<resources>
+    <string name="library">书库</string>
+    <string name="player">正在播放</string>
+    <string name="import_folder">导入有声书文件夹</string>
+    <string name="empty">添加音频文件夹即可开始收听。</string>
+    <string name="chapter">第 %1$d 章，共 %2$d 章</string>
+    <string name="back">后退 15 秒</string>
+    <string name="pause">暂停</string>
+    <string name="play">播放</string>
+    <string name="forward">前进 30 秒</string>
+    <string name="position">播放位置</string>
+    <string name="playback_error">无法播放此音频文件。</string>
+    <string name="import_error">无法导入此文件夹。</string>
+    <string name="no_audio">此文件夹中没有受支持的音频文件。</string>
+</resources>

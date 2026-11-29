@@ -1,0 +1,15 @@
+<resources>
+    <string name="library">Bibliothèque</string>
+    <string name="player">En cours de lecture</string>
+    <string name="import_folder">Importer un dossier audio</string>
+    <string name="empty">Ajoutez un dossier audio pour commencer à écouter.</string>
+    <string name="chapter">Chapitre %1$d sur %2$d</string>
+    <string name="back">Reculer de 15 s</string>
+    <string name="pause">Pause</string>
+    <string name="play">Lire</string>
+    <string name="forward">Avancer de 30 s</string>
+    <string name="position">Position de lecture</string>
+    <string name="playback_error">Impossible de lire ce fichier audio.</string>
+    <string name="import_error">Impossible d’importer ce dossier.</string>
+    <string name="no_audio">Ce dossier ne contient aucun fichier audio compatible.</string>
+</resources>

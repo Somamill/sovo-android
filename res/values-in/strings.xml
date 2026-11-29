@@ -1,0 +1,15 @@
+<resources>
+    <string name="library">Pustaka</string>
+    <string name="player">Sedang diputar</string>
+    <string name="import_folder">Impor folder buku audio</string>
+    <string name="empty">Tambahkan folder berisi file audio untuk mulai mendengarkan.</string>
+    <string name="chapter">Bab %1$d dari %2$d</string>
+    <string name="back">Mundur 15 dtk</string>
+    <string name="pause">Jeda</string>
+    <string name="play">Putar</string>
+    <string name="forward">Maju 30 dtk</string>
+    <string name="position">Posisi pemutaran</string>
+    <string name="playback_error">File audio ini tidak dapat diputar.</string>
+    <string name="import_error">Folder ini tidak dapat diimpor.</string>
+    <string name="no_audio">Tidak ada file audio yang didukung di folder ini.</string>
+</resources>

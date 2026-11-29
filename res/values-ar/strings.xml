@@ -1,0 +1,15 @@
+<resources>
+    <string name="library">المكتبة</string>
+    <string name="player">قيد التشغيل</string>
+    <string name="import_folder">استيراد مجلد كتاب صوتي</string>
+    <string name="empty">أضف مجلد ملفات صوتية لبدء الاستماع.</string>
+    <string name="chapter">الفصل %1$d من %2$d</string>
+    <string name="back">رجوع ١٥ ثانية</string>
+    <string name="pause">إيقاف مؤقت</string>
+    <string name="play">تشغيل</string>
+    <string name="forward">تقديم ٣٠ ثانية</string>
+    <string name="position">موضع التشغيل</string>
+    <string name="playback_error">تعذر تشغيل هذا الملف الصوتي.</string>
+    <string name="import_error">تعذر استيراد هذا المجلد.</string>
+    <string name="no_audio">لا توجد ملفات صوتية مدعومة في هذا المجلد.</string>
+</resources>

@@ -1,0 +1,15 @@
+<resources>
+    <string name="library">Библиотека</string>
+    <string name="player">Сейчас играет</string>
+    <string name="import_folder">Импортировать папку с аудиокнигой</string>
+    <string name="empty">Добавьте папку с аудиофайлами, чтобы начать слушать.</string>
+    <string name="chapter">Глава %1$d из %2$d</string>
+    <string name="back">Назад на 15 с</string>
+    <string name="pause">Пауза</string>
+    <string name="play">Воспроизвести</string>
+    <string name="forward">Вперёд на 30 с</string>
+    <string name="position">Позиция воспроизведения</string>
+    <string name="playback_error">Не удалось воспроизвести этот аудиофайл.</string>
+    <string name="import_error">Не удалось импортировать эту папку.</string>
+    <string name="no_audio">В этой папке нет поддерживаемых аудиофайлов.</string>
+</resources>

@@ -1,0 +1,15 @@
+<resources>
+    <string name="library">पुस्तकालय</string>
+    <string name="player">अभी चल रहा है</string>
+    <string name="import_folder">ऑडियोबुक फ़ोल्डर आयात करें</string>
+    <string name="empty">सुनना शुरू करने के लिए ऑडियो फ़ाइलों का फ़ोल्डर जोड़ें।</string>
+    <string name="chapter">अध्याय %1$d / %2$d</string>
+    <string name="back">15 सेकंड पीछे</string>
+    <string name="pause">रोकें</string>
+    <string name="play">चलाएँ</string>
+    <string name="forward">30 सेकंड आगे</string>
+    <string name="position">प्लेबैक स्थिति</string>
+    <string name="playback_error">यह ऑडियो फ़ाइल नहीं चलाई जा सकी।</string>
+    <string name="import_error">यह फ़ोल्डर आयात नहीं किया जा सका।</string>
+    <string name="no_audio">इस फ़ोल्डर में कोई समर्थित ऑडियो फ़ाइल नहीं है।</string>
+</resources>

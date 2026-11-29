@@ -1,0 +1,15 @@
+<resources>
+    <string name="library">Biblioteca</string>
+    <string name="player">En reproducción</string>
+    <string name="import_folder">Importar carpeta de audiolibros</string>
+    <string name="empty">Añade una carpeta de audio para empezar a escuchar.</string>
+    <string name="chapter">Capítulo %1$d de %2$d</string>
+    <string name="back">Retroceder 15 s</string>
+    <string name="pause">Pausar</string>
+    <string name="play">Reproducir</string>
+    <string name="forward">Avanzar 30 s</string>
+    <string name="position">Posición de reproducción</string>
+    <string name="playback_error">No se ha podido reproducir el archivo.</string>
+    <string name="import_error">No se ha podido importar la carpeta.</string>
+    <string name="no_audio">No hay archivos de audio compatibles en esta carpeta.</string>
+</resources>

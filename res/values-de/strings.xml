@@ -1,0 +1,15 @@
+<resources>
+    <string name="library">Mediathek</string>
+    <string name="player">Aktuelle Wiedergabe</string>
+    <string name="import_folder">Hörbuchordner importieren</string>
+    <string name="empty">Füge zum Anhören einen Ordner mit Audiodateien hinzu.</string>
+    <string name="chapter">Kapitel %1$d von %2$d</string>
+    <string name="back">15 Sek. zurück</string>
+    <string name="pause">Pause</string>
+    <string name="play">Abspielen</string>
+    <string name="forward">30 Sek. vor</string>
+    <string name="position">Wiedergabeposition</string>
+    <string name="playback_error">Diese Audiodatei konnte nicht abgespielt werden.</string>
+    <string name="import_error">Dieser Ordner konnte nicht importiert werden.</string>
+    <string name="no_audio">Dieser Ordner enthält keine unterstützten Audiodateien.</string>
+</resources>

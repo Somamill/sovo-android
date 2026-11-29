@@ -1,0 +1,15 @@
+<resources>
+    <string name="library">Library</string>
+    <string name="player">Now playing</string>
+    <string name="import_folder">Import audiobook folder</string>
+    <string name="empty">Add a folder of audio files to start listening.</string>
+    <string name="chapter">Chapter %1$d of %2$d</string>
+    <string name="back">Back 15 s</string>
+    <string name="pause">Pause</string>
+    <string name="play">Play</string>
+    <string name="forward">Forward 30 s</string>
+    <string name="position">Playback position</string>
+    <string name="playback_error">This audio file could not be played.</string>
+    <string name="import_error">This folder could not be imported.</string>
+    <string name="no_audio">No supported audio files in this folder.</string>
+</resources>

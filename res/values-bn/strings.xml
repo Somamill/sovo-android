@@ -1,0 +1,15 @@
+<resources>
+    <string name="library">লাইব্রেরি</string>
+    <string name="player">এখন চলছে</string>
+    <string name="import_folder">অডিওবুক ফোল্ডার আমদানি করুন</string>
+    <string name="empty">শোনা শুরু করতে অডিও ফাইলের ফোল্ডার যোগ করুন।</string>
+    <string name="chapter">অধ্যায় %1$d / %2$d</string>
+    <string name="back">১৫ সেকেন্ড পেছনে</string>
+    <string name="pause">বিরতি</string>
+    <string name="play">চালান</string>
+    <string name="forward">৩০ সেকেন্ড সামনে</string>
+    <string name="position">প্লেব্যাকের অবস্থান</string>
+    <string name="playback_error">এই অডিও ফাইলটি চালানো যায়নি।</string>
+    <string name="import_error">এই ফোল্ডারটি আমদানি করা যায়নি।</string>
+    <string name="no_audio">এই ফোল্ডারে সমর্থিত অডিও ফাইল নেই।</string>
+</resources>

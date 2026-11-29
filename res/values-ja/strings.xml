@@ -1,0 +1,15 @@
+<resources>
+    <string name="library">ライブラリ</string>
+    <string name="player">再生中</string>
+    <string name="import_folder">オーディオブックのフォルダを読み込む</string>
+    <string name="empty">音声ファイルの入ったフォルダを追加して聴き始めましょう。</string>
+    <string name="chapter">第%1$d章／全%2$d章</string>
+    <string name="back">15秒戻る</string>
+    <string name="pause">一時停止</string>
+    <string name="play">再生</string>
+    <string name="forward">30秒進む</string>
+    <string name="position">再生位置</string>
+    <string name="playback_error">この音声ファイルを再生できませんでした。</string>
+    <string name="import_error">このフォルダを読み込めませんでした。</string>
+    <string name="no_audio">このフォルダに対応する音声ファイルがありません。</string>
+</resources>

@@ -1,0 +1,15 @@
+<resources>
+    <string name="library">Biblioteca</string>
+    <string name="player">Reproduzindo</string>
+    <string name="import_folder">Importar pasta de audiolivros</string>
+    <string name="empty">Adicione uma pasta de áudio para começar a ouvir.</string>
+    <string name="chapter">Capítulo %1$d de %2$d</string>
+    <string name="back">Voltar 15 s</string>
+    <string name="pause">Pausar</string>
+    <string name="play">Reproduzir</string>
+    <string name="forward">Avançar 30 s</string>
+    <string name="position">Posição da reprodução</string>
+    <string name="playback_error">Não foi possível reproduzir este arquivo de áudio.</string>
+    <string name="import_error">Não foi possível importar esta pasta.</string>
+    <string name="no_audio">Esta pasta não contém arquivos de áudio compatíveis.</string>
+</resources>
