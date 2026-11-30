@@ -14,4 +14,11 @@
     <string name="no_audio">لا توجد ملفات صوتية مدعومة في هذا المجلد.</string>
     <string name="compact_library">مكتبة مضغوطة</string>
     <string name="close_player">إغلاق المشغّل</string>
+    <string name="import_cloud">استيراد من السحابة</string>
+    <string name="choose_audio">اختيار ملفات الصوت</string>
+    <string name="open_provider">فتح الخدمة</string>
+    <string name="cloud_instructions">اختر %1$s إذا ظهر في منتقي ملفات Android. إذا لم يظهر، افتح الخدمة ونزّل الصوت ثم اختره من التنزيلات. اختر ملفات كتاب صوتي واحد في كل مرة.</string>
+    <string name="import_copying">جارٍ نسخ الصوت للتشغيل بلا اتصال…</string>
+    <string name="import_exists">هذا الكتاب الصوتي موجود في مكتبتك بالفعل.</string>
+    <string name="import_ready">الكتاب الصوتي جاهز للتشغيل بلا اتصال.</string>
 </resources>

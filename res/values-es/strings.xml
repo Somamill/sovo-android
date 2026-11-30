@@ -14,4 +14,11 @@
     <string name="no_audio">No hay archivos de audio compatibles en esta carpeta.</string>
     <string name="compact_library">Biblioteca compacta</string>
     <string name="close_player">Cerrar reproductor</string>
+    <string name="import_cloud">Importar desde la nube</string>
+    <string name="choose_audio">Elegir archivos de audio</string>
+    <string name="open_provider">Abrir servicio</string>
+    <string name="cloud_instructions">Elige %1$s en el selector de archivos de Android si aparece. Si no, abre el servicio, descarga el audio y selecciónalo en Descargas. Selecciona los archivos de un audiolibro cada vez.</string>
+    <string name="import_copying">Copiando audio para escucharlo sin conexión…</string>
+    <string name="import_exists">Este audiolibro ya está en tu biblioteca.</string>
+    <string name="import_ready">Audiolibro listo para escuchar sin conexión.</string>
 </resources>

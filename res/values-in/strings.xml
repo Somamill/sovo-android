@@ -14,4 +14,11 @@
     <string name="no_audio">Tidak ada file audio yang didukung di folder ini.</string>
     <string name="compact_library">Pustaka ringkas</string>
     <string name="close_player">Tutup pemutar</string>
+    <string name="import_cloud">Impor dari cloud</string>
+    <string name="choose_audio">Pilih file audio</string>
+    <string name="open_provider">Buka layanan</string>
+    <string name="cloud_instructions">Pilih %1$s jika muncul di pemilih file Android. Jika tidak, buka layanan, unduh audio, lalu pilih dari Unduhan. Pilih file untuk satu buku audio setiap kali.</string>
+    <string name="import_copying">Menyalin audio agar bisa diputar secara offline…</string>
+    <string name="import_exists">Buku audio ini sudah ada di pustaka Anda.</string>
+    <string name="import_ready">Buku audio siap diputar secara offline.</string>
 </resources>

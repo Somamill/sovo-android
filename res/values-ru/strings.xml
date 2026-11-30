@@ -14,4 +14,11 @@
     <string name="no_audio">В этой папке нет поддерживаемых аудиофайлов.</string>
     <string name="compact_library">Компактная библиотека</string>
     <string name="close_player">Закрыть плеер</string>
+    <string name="import_cloud">Импорт из облака</string>
+    <string name="choose_audio">Выбрать аудиофайлы</string>
+    <string name="open_provider">Открыть сервис</string>
+    <string name="cloud_instructions">Выберите %1$s в окне выбора файлов Android, если сервис там есть. Иначе откройте сервис, скачайте аудио и выберите файлы в папке «Загрузки». Выбирайте файлы одной аудиокниги за раз.</string>
+    <string name="import_copying">Копирование аудио для прослушивания без интернета…</string>
+    <string name="import_exists">Эта аудиокнига уже есть в вашей библиотеке.</string>
+    <string name="import_ready">Аудиокнига доступна без интернета.</string>
 </resources>

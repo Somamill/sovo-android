@@ -1,7 +1,9 @@
 package dev.sovo.player;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.ActivityNotFoundException;
 import android.content.res.ColorStateList;
 import android.database.Cursor;
 import android.graphics.Color;
@@ -17,7 +19,12 @@ import java.util.concurrent.ExecutorService;
 import java.util.regex.Pattern;
 
 public final class LibraryActivity extends Activity {
-    private static final int IMPORT = 1;
+    private static final int IMPORT = 1, IMPORT_FILES = 2;
+    private static final String[] CLOUD_NAMES = {"Google Drive", "OneDrive", "Dropbox", "Box", "MEGA"};
+    private static final String[] CLOUD_URLS = {"https://drive.google.com/", "https://onedrive.live.com/",
+        "https://www.dropbox.com/home", "https://app.box.com/", "https://mega.nz/fm"};
+    private TextView importStatus;
+    private boolean copying;
     private static final int INK = 0xff17241b, PAPER = 0xfffaf8f4, ACCENT = 0xff304e38;
     private final Handler clock = new Handler(Looper.getMainLooper());
     private final ExecutorService io = Executors.newSingleThreadExecutor();
@@ -109,6 +116,13 @@ public final class LibraryActivity extends Activity {
                 "com.android.externalstorage.documents", "primary:Documents"))
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION), IMPORT));
         libraryCard.addView(add);
+        Button cloud = button(getString(R.string.import_cloud), false);
+        cloud.setOnClickListener(v -> showCloudSources());
+        libraryCard.addView(cloud);
+        importStatus = label(getString(R.string.import_copying), 14, false);
+        importStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        importStatus.setVisibility(copying ? View.VISIBLE : View.GONE);
+        libraryCard.addView(importStatus);
         CheckBox compact = new CheckBox(this);
         compact.setTextColor(INK);
         compact.setText(R.string.compact_library);
@@ -292,9 +306,48 @@ public final class LibraryActivity extends Activity {
         row.addView(control, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
     }
 
+    private void showCloudSources() {
+        new AlertDialog.Builder(this).setTitle(R.string.import_cloud)
+            .setItems(CLOUD_NAMES, (dialog, index) -> showCloudSource(index))
+            .setNeutralButton(R.string.choose_audio, (dialog, which) -> chooseAudio())
+            .show();
+    }
+
+    private void showCloudSource(int index) {
+        new AlertDialog.Builder(this).setTitle(CLOUD_NAMES[index])
+            .setMessage(getString(R.string.cloud_instructions, CLOUD_NAMES[index]))
+            .setPositiveButton(R.string.choose_audio, (dialog, which) -> chooseAudio())
+            .setNeutralButton(R.string.open_provider, (dialog, which) ->
+                launchImportIntent(new Intent(Intent.ACTION_VIEW, Uri.parse(CLOUD_URLS[index])), 0))
+            .show();
+    }
+
+    private void chooseAudio() {
+        if (copying) return;
+        launchImportIntent(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE)
+            .setType("*/*")
+            .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), IMPORT_FILES);
+    }
+
+    private void launchImportIntent(Intent intent, int request) {
+        try {
+            if (request == 0) startActivity(intent);
+            else startActivityForResult(intent, request);
+        } catch (ActivityNotFoundException unavailable) {
+            message(R.string.import_error);
+        }
+    }
+
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
-        if (request != IMPORT || result != RESULT_OK || data == null || data.getData() == null) return;
+        if (result != RESULT_OK || data == null) return;
+        if (request == IMPORT_FILES) {
+            importAudioFiles(data);
+            return;
+        }
+        if (request != IMPORT || data.getData() == null) return;
         Uri tree = data.getData();
         try {
             getContentResolver().takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION);
@@ -315,6 +368,54 @@ public final class LibraryActivity extends Activity {
                 runOnUiThread(() -> message(R.string.import_error));
             }
         });
+    }
+
+    private void importAudioFiles(Intent data) {
+        if (copying) return;
+        Set<Uri> selected = new LinkedHashSet<>();
+        if (data.getClipData() != null) {
+            for (int i = 0; i < data.getClipData().getItemCount(); i++) {
+                Uri uri = data.getClipData().getItemAt(i).getUri();
+                if (uri != null) selected.add(uri);
+            }
+        } else if (data.getData() != null) {
+            selected.add(data.getData());
+        }
+        if (selected.isEmpty()) return;
+        copying = true;
+        importStatus.setVisibility(View.VISIBLE);
+        io.execute(() -> {
+            int result;
+            try {
+                result = copyAudioFiles(selected);
+            } catch (Exception error) {
+                result = R.string.import_error;
+            }
+            int feedback = result;
+            runOnUiThread(() -> {
+                if (isDestroyed()) return;
+                copying = false;
+                message(feedback);
+                draw();
+            });
+        });
+    }
+
+    private int copyAudioFiles(Set<Uri> selected) throws Exception {
+        if (selected.size() > 5000) return R.string.import_error;
+        List<Uri> ordered = new ArrayList<>(selected);
+        Map<Uri, String> names = new HashMap<>();
+        for (Uri uri : ordered) {
+            if (!"content".equals(uri.getScheme())) return R.string.import_error;
+            String name = filename(uri, "");
+            if (!AUDIO.matcher(name).matches()) return R.string.no_audio;
+            names.put(uri, name);
+        }
+        ordered.sort((a, b) -> {
+            int byName = natural(names.get(a), names.get(b));
+            return byName != 0 ? byName : a.compareTo(b);
+        });
+        return OfflineImport.copy(this, books, ordered, names);
     }
 
     private void message(int resource) { if (!isDestroyed()) Toast.makeText(this, resource, Toast.LENGTH_LONG).show(); }
