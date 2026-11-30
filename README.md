@@ -10,8 +10,12 @@ Supports Android 8.0 and newer. Android's built-in audio decoders determine whic
 
 ## Build
 
-Use JDK 17, Android SDK Platform 35, Android Build Tools 35.0.1, and zip. Set `ANDROID_HOME` to your SDK if it is outside the default macOS path. Run `./build.sh` to generate `build/sovo-android-unsigned.apk`. For signing, set `SOVO_ANDROID_KEYSTORE` and `SOVO_ANDROID_STORE_PASS_FILE` to protected files for an existing signing key named `sovo`, then rerun the script to produce `build/sovo-android.apk`. Keep the signing key private and back it up. Upgrades must be signed with the same key.
+Use JDK 17, Android SDK Platform 36, Android Build Tools 36.0.0, and zip. Set `ANDROID_HOME` to your SDK if it is outside the default macOS path. Run `./build.sh` to generate `build/sovo-android-unsigned.apk`. For signing, set `SOVO_ANDROID_KEYSTORE` and `SOVO_ANDROID_STORE_PASS_FILE` to protected files for an existing signing key named `sovo`, then rerun the script to produce `build/sovo-android.apk`. Keep the signing key private and back it up. Upgrades must be signed with the same key.
 
 To install a signed build over USB, enable Android USB debugging, authorize your computer, and run `adb install -r build/sovo-android.apk`. The APK is also installable from its GitHub Release via Android's package installer.
 
 sovo. is part of the [dot. suite](https://github.com/Somamill/dot-brand-kit). For feedback, contact [Max Miller](mailto:max@miller-max.com).
+
+### Google Play candidate
+
+Run `BUNDLETOOL_JAR=/path/to/bundletool-all-1.18.3.jar bash build.sh aab` to produce and validate `build/sovo-android-unsigned.aab`. Sign the AAB with the registered Play upload key using jarsigner and verify it before upload. Keep the existing APK signing identity and compare the signing certificates before Play enrollment. See the [Android release requirements](ANDROID.md).
