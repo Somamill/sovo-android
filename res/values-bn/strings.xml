@@ -12,4 +12,13 @@
     <string name="playback_error">এই অডিও ফাইলটি চালানো যায়নি।</string>
     <string name="import_error">এই ফোল্ডারটি আমদানি করা যায়নি।</string>
     <string name="no_audio">এই ফোল্ডারে সমর্থিত অডিও ফাইল নেই।</string>
+    <string name="playback_speed">প্লেব্যাকের গতি</string>
+    <string name="playback_speed_value">গতি %1$s</string>
+    <string name="bookmarks">বুকমার্ক</string>
+    <string name="add_bookmark">বুকমার্ক যোগ করুন</string>
+    <string name="no_bookmarks">এখনও কোনো বুকমার্ক নেই।</string>
+    <string name="bookmark_saved">বুকমার্ক সেভ হয়েছে।</string>
+    <string name="bookmark_location">অধ্যায় %1$d, %2$s</string>
+    <string name="go_to_bookmark">বুকমার্কে যান</string>
+    <string name="remove_bookmark">বুকমার্ক সরান</string>
 </resources>

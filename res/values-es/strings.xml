@@ -12,4 +12,13 @@
     <string name="playback_error">No se ha podido reproducir el archivo.</string>
     <string name="import_error">No se ha podido importar la carpeta.</string>
     <string name="no_audio">No hay archivos de audio compatibles en esta carpeta.</string>
+    <string name="playback_speed">Velocidad de reproducción</string>
+    <string name="playback_speed_value">Velocidad %1$s</string>
+    <string name="bookmarks">Marcadores</string>
+    <string name="add_bookmark">Añadir marcador</string>
+    <string name="no_bookmarks">Aún no hay marcadores.</string>
+    <string name="bookmark_saved">Marcador guardado.</string>
+    <string name="bookmark_location">Capítulo %1$d, %2$s</string>
+    <string name="go_to_bookmark">Ir al marcador</string>
+    <string name="remove_bookmark">Eliminar marcador</string>
 </resources>

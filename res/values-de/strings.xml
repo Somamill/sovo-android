@@ -12,4 +12,13 @@
     <string name="playback_error">Diese Audiodatei konnte nicht abgespielt werden.</string>
     <string name="import_error">Dieser Ordner konnte nicht importiert werden.</string>
     <string name="no_audio">Dieser Ordner enthält keine unterstützten Audiodateien.</string>
+    <string name="playback_speed">Wiedergabetempo</string>
+    <string name="playback_speed_value">Tempo %1$s</string>
+    <string name="bookmarks">Lesezeichen</string>
+    <string name="add_bookmark">Lesezeichen hinzufügen</string>
+    <string name="no_bookmarks">Noch keine Lesezeichen.</string>
+    <string name="bookmark_saved">Lesezeichen gespeichert.</string>
+    <string name="bookmark_location">Kapitel %1$d, %2$s</string>
+    <string name="go_to_bookmark">Zum Lesezeichen springen</string>
+    <string name="remove_bookmark">Lesezeichen entfernen</string>
 </resources>

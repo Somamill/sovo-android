@@ -12,4 +12,14 @@
     <string name="playback_error">This audio file could not be played.</string>
     <string name="import_error">This folder could not be imported.</string>
     <string name="no_audio">No supported audio files in this folder.</string>
+    <string name="playback_speed">Playback speed</string>
+    <string name="playback_speed_value">Speed %1$s</string>
+    <string name="bookmarks">Bookmarks</string>
+    <string name="add_bookmark">Add bookmark</string>
+    <string name="no_bookmarks">No bookmarks yet.</string>
+    <string name="bookmark_saved">Bookmark saved.</string>
+    <string name="bookmark_location">Chapter %1$d, %2$s</string>
+    <string name="go_to_bookmark">Go to bookmark</string>
+    <string name="remove_bookmark">Remove bookmark</string>
+    <string name="speed_multiplier" translatable="false">%1$s×</string>
 </resources>
