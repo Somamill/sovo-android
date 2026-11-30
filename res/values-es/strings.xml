@@ -21,4 +21,5 @@
     <string name="import_copying">Copiando audio para escucharlo sin conexión…</string>
     <string name="import_exists">Este audiolibro ya está en tu biblioteca.</string>
     <string name="import_ready">Audiolibro listo para escuchar sin conexión.</string>
+    <string name="icloud_import_instructions">Abre iCloud Drive e inicia sesión con tu cuenta de Apple en el navegador. Descarga el audio y elige los archivos en Descargas para copiarlos a sovo.</string>
 </resources>

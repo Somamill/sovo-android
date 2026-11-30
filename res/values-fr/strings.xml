@@ -21,4 +21,5 @@
     <string name="import_copying">Copie de l’audio pour l’écoute hors connexion…</string>
     <string name="import_exists">Ce livre audio est déjà dans votre bibliothèque.</string>
     <string name="import_ready">Livre audio disponible hors connexion.</string>
+    <string name="icloud_import_instructions">Ouvrez iCloud Drive et connectez-vous à votre compte Apple dans le navigateur. Téléchargez l’audio, puis sélectionnez les fichiers dans Téléchargements pour les copier dans sovo.</string>
 </resources>

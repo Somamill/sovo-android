@@ -21,4 +21,5 @@
     <string name="import_copying">Copiando áudio para ouvir off-line…</string>
     <string name="import_exists">Este audiolivro já está na sua biblioteca.</string>
     <string name="import_ready">Audiolivro pronto para ouvir off-line.</string>
+    <string name="icloud_import_instructions">Abra o iCloud Drive e inicie sessão na Conta Apple pelo navegador. Baixe o áudio e escolha os arquivos em Downloads para copiá-los para o sovo.</string>
 </resources>
