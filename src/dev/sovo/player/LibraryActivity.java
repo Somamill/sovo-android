@@ -1,6 +1,7 @@
 package dev.sovo.player;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.database.Cursor;
@@ -11,6 +12,7 @@ import android.os.*;
 import android.provider.DocumentsContract;
 import android.view.*;
 import android.widget.*;
+import java.text.NumberFormat;
 import java.util.*;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ExecutorService;
@@ -124,7 +126,7 @@ public final class LibraryActivity extends Activity {
 
     private void renderPlayer() {
         PlaybackService.State now = PlaybackService.snapshot();
-        String key = now.id + ":" + now.chapter + ":" + now.playing + ":" + now.duration;
+        String key = now.id + ":" + now.chapter + ":" + now.playing + ":" + now.duration + ":" + now.speed;
         if (key.equals(lastRender)) {
             if (playbackSeek != null && !seeking && now.playing) {
                 int position = PlaybackService.playbackPosition();
@@ -161,7 +163,73 @@ public final class LibraryActivity extends Activity {
                 }
             });
             playerCard.addView(seek);
+            LinearLayout listening = new LinearLayout(this);
+            Button speed = button(getString(R.string.playback_speed_value, formatSpeed(now.speed)), false);
+            speed.setOnClickListener(v -> chooseSpeed(now));
+            listening.addView(speed, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            Button bookmarks = button(getString(R.string.bookmarks), false);
+            bookmarks.setOnClickListener(v -> showBookmarks(now));
+            listening.addView(bookmarks, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            playerCard.addView(listening);
         }
+    }
+
+    private String formatSpeed(float speed) {
+        NumberFormat number = NumberFormat.getNumberInstance(getResources().getConfiguration().getLocales().get(0));
+        number.setMaximumFractionDigits(2);
+        return getString(R.string.speed_multiplier, number.format(speed));
+    }
+
+    private void chooseSpeed(PlaybackService.State now) {
+        float[] speeds = {0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f};
+        String[] labels = new String[speeds.length];
+        int selected = -1;
+        for (int i = 0; i < labels.length; i++) {
+            labels[i] = formatSpeed(speeds[i]);
+            if (speeds[i] == now.speed) selected = i;
+        }
+        new AlertDialog.Builder(this).setTitle(R.string.playback_speed)
+            .setSingleChoiceItems(labels, selected, (dialog, index) -> {
+                startService(new Intent(this, PlaybackService.class).setAction(PlaybackService.SPEED)
+                    .putExtra("id", now.id).putExtra("speed", speeds[index]));
+                dialog.dismiss();
+            }).show();
+    }
+
+    private void showBookmarks(PlaybackService.State now) {
+        List<Books.Bookmark> marks = books.bookmarks(now.id);
+        AlertDialog.Builder dialog = new AlertDialog.Builder(this).setTitle(R.string.bookmarks)
+            .setPositiveButton(R.string.add_bookmark, (window, which) -> {
+                PlaybackService.State current = PlaybackService.snapshot();
+                if (!now.id.equals(current.id) || current.duration <= 0) return;
+                books.addBookmark(current.id, new Books.Bookmark(current.chapter - 1, PlaybackService.playbackPosition()));
+                message(R.string.bookmark_saved);
+            });
+        if (marks.isEmpty()) dialog.setMessage(R.string.no_bookmarks);
+        else {
+            CharSequence[] rows = new CharSequence[marks.size()];
+            for (int i = 0; i < rows.length; i++) rows[i] = bookmarkLabel(marks.get(i));
+            dialog.setItems(rows, (window, index) -> bookmarkActions(now.id, marks.get(index)));
+        }
+        dialog.show();
+    }
+
+    private String bookmarkLabel(Books.Bookmark mark) {
+        int seconds = mark.position / 1000;
+        Locale locale = getResources().getConfiguration().getLocales().get(0);
+        String time = seconds >= 3600
+            ? String.format(locale, "%d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60)
+            : String.format(locale, "%d:%02d", seconds / 60, seconds % 60);
+        return getString(R.string.bookmark_location, mark.track + 1, time);
+    }
+
+    private void bookmarkActions(String id, Books.Bookmark mark) {
+        new AlertDialog.Builder(this).setTitle(bookmarkLabel(mark))
+            .setPositiveButton(R.string.go_to_bookmark, (dialog, which) ->
+                startService(new Intent(this, PlaybackService.class).setAction(PlaybackService.OPEN_BOOKMARK)
+                    .putExtra("id", id).putExtra("track", mark.track).putExtra("position", mark.position)))
+            .setNeutralButton(R.string.remove_bookmark, (dialog, which) -> books.removeBookmark(id, mark))
+            .setNegativeButton(android.R.string.cancel, null).show();
     }
 
     private void addControl(LinearLayout row, int label, String action, int offset) {

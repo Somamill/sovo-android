@@ -12,4 +12,13 @@
     <string name="playback_error">Не удалось воспроизвести этот аудиофайл.</string>
     <string name="import_error">Не удалось импортировать эту папку.</string>
     <string name="no_audio">В этой папке нет поддерживаемых аудиофайлов.</string>
+    <string name="playback_speed">Скорость воспроизведения</string>
+    <string name="playback_speed_value">Скорость %1$s</string>
+    <string name="bookmarks">Закладки</string>
+    <string name="add_bookmark">Добавить закладку</string>
+    <string name="no_bookmarks">Закладок пока нет.</string>
+    <string name="bookmark_saved">Закладка сохранена.</string>
+    <string name="bookmark_location">Глава %1$d, %2$s</string>
+    <string name="go_to_bookmark">Перейти к закладке</string>
+    <string name="remove_bookmark">Удалить закладку</string>
 </resources>

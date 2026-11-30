@@ -12,4 +12,13 @@
     <string name="playback_error">この音声ファイルを再生できませんでした。</string>
     <string name="import_error">このフォルダを読み込めませんでした。</string>
     <string name="no_audio">このフォルダに対応する音声ファイルがありません。</string>
+    <string name="playback_speed">再生速度</string>
+    <string name="playback_speed_value">速度 %1$s</string>
+    <string name="bookmarks">ブックマーク</string>
+    <string name="add_bookmark">ブックマークを追加</string>
+    <string name="no_bookmarks">ブックマークはまだありません。</string>
+    <string name="bookmark_saved">ブックマークを保存しました。</string>
+    <string name="bookmark_location">第%1$d章、%2$s</string>
+    <string name="go_to_bookmark">ブックマークへ移動</string>
+    <string name="remove_bookmark">ブックマークを削除</string>
 </resources>

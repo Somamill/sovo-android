@@ -12,4 +12,13 @@
     <string name="playback_error">Impossible de lire ce fichier audio.</string>
     <string name="import_error">Impossible d’importer ce dossier.</string>
     <string name="no_audio">Ce dossier ne contient aucun fichier audio compatible.</string>
+    <string name="playback_speed">Vitesse de lecture</string>
+    <string name="playback_speed_value">Vitesse %1$s</string>
+    <string name="bookmarks">Signets</string>
+    <string name="add_bookmark">Ajouter un signet</string>
+    <string name="no_bookmarks">Aucun signet pour le moment.</string>
+    <string name="bookmark_saved">Signet enregistré.</string>
+    <string name="bookmark_location">Chapitre %1$d, %2$s</string>
+    <string name="go_to_bookmark">Aller au signet</string>
+    <string name="remove_bookmark">Supprimer le signet</string>
 </resources>

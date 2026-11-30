@@ -8,6 +8,7 @@ import android.os.*;
 
 public final class PlaybackService extends Service {
     public static final String OPEN = "open", TOGGLE = "toggle", SKIP = "skip", STOP = "stop", SEEK = "seek";
+    static final String SPEED = "speed", OPEN_BOOKMARK = "open_bookmark";
     private static final int NOTICE = 1;
     private final Handler clock = new Handler(Looper.getMainLooper());
     private final Runnable checkpoint = new Runnable() {
@@ -23,6 +24,8 @@ public final class PlaybackService extends Service {
     private AudioFocusRequest focus;
     private Books.Book book;
     private int track, position;
+    private int pendingPosition = -1, seekingPosition = -1;
+    private float speed = 1f, appliedSpeed = 1f;
     private boolean ready, wantsPlay, foreground, end;
     private final BroadcastReceiver noisy = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent event) { pause(); }
@@ -32,6 +35,7 @@ public final class PlaybackService extends Service {
         String id, title;
         int chapter, count, position, duration;
         boolean playing;
+        float speed = 1f;
     }
     private static volatile State state = new State();
     private static PlaybackService active;
@@ -77,41 +81,64 @@ public final class PlaybackService extends Service {
             else {
                 save();
                 book = next;
-                track = Math.min(books.track(next.id), next.tracks.size() - 1);
-                load(books.position(next.id));
+                speed = books.speed(next.id);
+                track = Math.max(0, Math.min(books.track(next.id), next.tracks.size() - 1));
+                load(books.position(next.id), true);
             }
         } else if (TOGGLE.equals(action)) {
             if (playing() || wantsPlay) pause(); else play();
         } else if (STOP.equals(action)) stopSelf();
         else if (SEEK.equals(action)) jump(intent.getIntExtra("position", 0));
         else if (SKIP.equals(action)) jump(current() + intent.getIntExtra("offset", 0));
+        else if (book != null && book.id.equals(intent.getStringExtra("id"))) {
+            if (SPEED.equals(action)) changeSpeed(intent.getFloatExtra("speed", 1f));
+            if (OPEN_BOOKMARK.equals(action)) openBookmark(intent.getIntExtra("track", -1),
+                intent.getIntExtra("position", -1));
+        }
         return START_NOT_STICKY;
     }
 
-    private void load(int saved) {
+    private void load(int saved, boolean autoplay) {
         releasePlayer();
-        position = saved;
+        position = Math.max(0, saved);
+        pendingPosition = -1;
+        seekingPosition = -1;
+        appliedSpeed = 1f;
         ready = false;
         end = false;
-        wantsPlay = true;
+        wantsPlay = autoplay;
+        if (autoplay) enterForeground();
         publish();
-        enterForeground();
         player = new MediaPlayer();
         player.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK);
         player.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
         player.setOnPreparedListener(mp -> {
+            if (mp != player) return;
             ready = true;
             if (position >= mp.getDuration()) position = 0;
-            mp.seekTo(position);
-            if (wantsPlay) play();
+            if (position > 0) seek(position);
+            else if (wantsPlay) play();
+            else publish();
+        });
+        player.setOnSeekCompleteListener(mp -> {
+            if (mp != player || pendingPosition < 0) return;
+            if (pendingPosition != seekingPosition) {
+                seekingPosition = pendingPosition;
+                mp.seekTo(seekingPosition, MediaPlayer.SEEK_CLOSEST);
+                return;
+            }
+            pendingPosition = -1;
+            seekingPosition = -1;
+            if (wantsPlay && !playing()) play();
             else publish();
         });
         player.setOnCompletionListener(mp -> {
+            if (mp != player) return;
             if (track + 1 < book.tracks.size()) {
                 track++;
                 books.save(book.id, track, 0);
-                load(0);
+                load(0, true);
             } else {
                 end = true;
                 position = 0;
@@ -119,7 +146,10 @@ public final class PlaybackService extends Service {
                 pause();
             }
         });
-        player.setOnErrorListener((mp, what, extra) -> { failed(); return true; });
+        player.setOnErrorListener((mp, what, extra) -> {
+            if (mp == player) failed();
+            return true;
+        });
         try {
             player.setDataSource(this, book.tracks.get(track));
             player.prepareAsync();
@@ -140,14 +170,19 @@ public final class PlaybackService extends Service {
         wantsPlay = true;
         if (end) {
             track = 0;
-            load(0);
+            load(0, true);
             return;
         }
         enterForeground();
-        if (ready && audio.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+        if (!ready || pendingPosition >= 0) {
+            publish();
+            return;
+        }
+        if (audio.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
             player.start();
+            applySpeed();
             save();
-        } else if (ready) {
+        } else {
             pause();
             return;
         }
@@ -167,13 +202,55 @@ public final class PlaybackService extends Service {
     }
 
     private boolean playing() { return ready && player != null && player.isPlaying(); }
-    private int current() { return ready && player != null ? player.getCurrentPosition() : position; }
+    private int current() {
+        if (pendingPosition >= 0) return pendingPosition;
+        return ready && player != null ? player.getCurrentPosition() : position;
+    }
+
+    private void changeSpeed(float requested) {
+        if (requested < 0.75f || requested > 2f || Float.isNaN(requested)) return;
+        speed = requested;
+        if (playing()) applySpeed();
+        books.setSpeed(book.id, speed);
+        publish();
+    }
+
+    private void applySpeed() {
+        if (appliedSpeed == speed) return;
+        try {
+            player.setPlaybackParams(player.getPlaybackParams().setSpeed(speed));
+            appliedSpeed = speed;
+        } catch (IllegalArgumentException | IllegalStateException unsupported) {
+            speed = appliedSpeed;
+            books.setSpeed(book.id, speed);
+        }
+    }
+
+    private void openBookmark(int targetTrack, int targetPosition) {
+        if (targetTrack < 0 || targetTrack >= book.tracks.size() || targetPosition < 0) return;
+        if (targetTrack == track && ready && !end) {
+            jump(targetPosition);
+            return;
+        }
+        boolean autoplay = wantsPlay;
+        track = targetTrack;
+        books.save(book.id, track, targetPosition);
+        load(targetPosition, autoplay);
+    }
 
     private void jump(int next) {
         if (!ready || end) return;
         position = Math.max(0, Math.min(next, player.getDuration() - 1));
-        player.seekTo(position);
         books.save(book.id, track, position);
+        seek(position);
+    }
+
+    private void seek(int target) {
+        pendingPosition = target;
+        if (seekingPosition < 0) {
+            seekingPosition = target;
+            player.seekTo(target, MediaPlayer.SEEK_CLOSEST);
+        }
         publish();
     }
 
@@ -221,13 +298,14 @@ public final class PlaybackService extends Service {
             next.position = current();
             next.duration = ready ? player.getDuration() : 0;
             next.playing = playing();
+            next.speed = speed;
             session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, book.title)
                 .putLong(MediaMetadata.METADATA_KEY_DURATION, next.duration).build());
             session.setPlaybackState(new PlaybackState.Builder()
                 .setActions(PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE |
                     PlaybackState.ACTION_STOP | PlaybackState.ACTION_SEEK_TO | PlaybackState.ACTION_FAST_FORWARD | PlaybackState.ACTION_REWIND)
                 .setState(next.playing ? PlaybackState.STATE_PLAYING : wantsPlay ? PlaybackState.STATE_BUFFERING : PlaybackState.STATE_PAUSED,
-                    next.position, next.playing ? 1 : 0).build());
+                    next.position, next.playing ? speed : 0).build());
             if (ready || foreground) getSystemService(NotificationManager.class).notify(NOTICE, notification());
         }
         state = next;

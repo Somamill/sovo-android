@@ -16,6 +16,8 @@ A local audiobook player for your own DRM-free books. The tablet layout uses hig
 
 Supports Android 8.0 and newer. Android's built-in audio decoders determine which files can play. A single M4B plays as one track. The first release does not read embedded chapters, convert files, fetch metadata, sync libraries between devices, or connect to Goodreads. It uses local storage access granted by Android's folder picker, requires no account, and declares no internet permission. Interface strings follow supported system languages with English fallback. Android 13 and up also offer an app language in Android Settings.
 
+Use **Speed** to choose a narration pace for each book. **Bookmarks** saves a chapter and time you can return to later. See the [playback milestone notes](docs/PLAYBACK_MILESTONE.md) for verification and planned work.
+
 ## Build
 
 Use JDK 17, Android SDK Platform 35, Android Build Tools 35.0.1, and zip. Set `ANDROID_HOME` to your SDK if it is outside the default macOS path. Run `./build.sh` to generate `build/sovo-android-unsigned.apk`. For signing, set `SOVO_ANDROID_KEYSTORE` and `SOVO_ANDROID_STORE_PASS_FILE` to protected files for an existing signing key named `sovo`, then rerun the script to produce `build/sovo-android.apk`. Keep the signing key private and back it up. Upgrades must be signed with the same key.

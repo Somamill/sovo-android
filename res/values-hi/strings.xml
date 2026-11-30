@@ -12,4 +12,13 @@
     <string name="playback_error">यह ऑडियो फ़ाइल नहीं चलाई जा सकी।</string>
     <string name="import_error">यह फ़ोल्डर आयात नहीं किया जा सका।</string>
     <string name="no_audio">इस फ़ोल्डर में कोई समर्थित ऑडियो फ़ाइल नहीं है।</string>
+    <string name="playback_speed">प्लेबैक की गति</string>
+    <string name="playback_speed_value">गति %1$s</string>
+    <string name="bookmarks">बुकमार्क</string>
+    <string name="add_bookmark">बुकमार्क जोड़ें</string>
+    <string name="no_bookmarks">अभी कोई बुकमार्क नहीं है।</string>
+    <string name="bookmark_saved">बुकमार्क सहेजा गया।</string>
+    <string name="bookmark_location">अध्याय %1$d, %2$s</string>
+    <string name="go_to_bookmark">बुकमार्क पर जाएँ</string>
+    <string name="remove_bookmark">बुकमार्क हटाएँ</string>
 </resources>
