@@ -21,4 +21,5 @@
     <string name="import_copying">جارٍ نسخ الصوت للتشغيل بلا اتصال…</string>
     <string name="import_exists">هذا الكتاب الصوتي موجود في مكتبتك بالفعل.</string>
     <string name="import_ready">الكتاب الصوتي جاهز للتشغيل بلا اتصال.</string>
+    <string name="icloud_import_instructions">افتح iCloud Drive وسجّل الدخول إلى حساب Apple في المتصفح. نزّل الصوت ثم اختر الملفات من التنزيلات لنسخها إلى sovo.</string>
 </resources>

@@ -21,4 +21,5 @@
     <string name="import_copying">正在复制音频以供离线播放…</string>
     <string name="import_exists">此有声书已在你的书库中。</string>
     <string name="import_ready">有声书已可离线播放。</string>
+    <string name="icloud_import_instructions">在浏览器中打开 iCloud Drive 并登录 Apple 账户。下载音频后，从“下载”中选择文件，将其复制到 sovo.。</string>
 </resources>

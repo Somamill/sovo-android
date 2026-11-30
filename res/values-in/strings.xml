@@ -21,4 +21,5 @@
     <string name="import_copying">Menyalin audio agar bisa diputar secara offline…</string>
     <string name="import_exists">Buku audio ini sudah ada di pustaka Anda.</string>
     <string name="import_ready">Buku audio siap diputar secara offline.</string>
+    <string name="icloud_import_instructions">Buka iCloud Drive dan masuk ke Akun Apple di browser. Unduh audio, lalu pilih file dari Unduhan untuk menyalinnya ke sovo.</string>
 </resources>

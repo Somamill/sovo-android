@@ -21,4 +21,5 @@
     <string name="import_copying">オフライン再生用に音声をコピー中…</string>
     <string name="import_exists">このオーディオブックはすでにライブラリにあります。</string>
     <string name="import_ready">オフラインで再生できます。</string>
+    <string name="icloud_import_instructions">ブラウザで iCloud Drive を開き、Apple Account でサインインします。音声をダウンロードし、「ダウンロード」から選んで sovo. にコピーします。</string>
 </resources>

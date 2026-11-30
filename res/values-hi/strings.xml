@@ -21,4 +21,5 @@
     <string name="import_copying">ऑफ़लाइन सुनने के लिए ऑडियो कॉपी हो रहा है…</string>
     <string name="import_exists">यह ऑडियोबुक पहले से आपकी लाइब्रेरी में है।</string>
     <string name="import_ready">ऑडियोबुक ऑफ़लाइन सुनने के लिए तैयार है।</string>
+    <string name="icloud_import_instructions">ब्राउज़र में iCloud Drive खोलें और अपने Apple खाते में साइन इन करें। ऑडियो डाउनलोड करें, फिर उसे sovo. में कॉपी करने के लिए Downloads से फ़ाइलें चुनें।</string>
 </resources>

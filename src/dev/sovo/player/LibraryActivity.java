@@ -20,9 +20,10 @@ import java.util.regex.Pattern;
 
 public final class LibraryActivity extends Activity {
     private static final int IMPORT = 1, IMPORT_FILES = 2;
-    private static final String[] CLOUD_NAMES = {"Google Drive", "OneDrive", "Dropbox", "Box", "MEGA"};
+    private static final String[] CLOUD_NAMES = {"Google Drive", "OneDrive", "Dropbox", "Box", "MEGA", "iCloud Drive"};
+    private static final int ICLOUD_DRIVE = CLOUD_NAMES.length - 1;
     private static final String[] CLOUD_URLS = {"https://drive.google.com/", "https://onedrive.live.com/",
-        "https://www.dropbox.com/home", "https://app.box.com/", "https://mega.nz/fm"};
+        "https://www.dropbox.com/home", "https://app.box.com/", "https://mega.nz/fm", "https://www.icloud.com/iclouddrive/"};
     private TextView importStatus;
     private boolean copying;
     private static final int INK = 0xff17241b, PAPER = 0xfffaf8f4, ACCENT = 0xff304e38;
@@ -315,7 +316,8 @@ public final class LibraryActivity extends Activity {
 
     private void showCloudSource(int index) {
         new AlertDialog.Builder(this).setTitle(CLOUD_NAMES[index])
-            .setMessage(getString(R.string.cloud_instructions, CLOUD_NAMES[index]))
+            .setMessage(index == ICLOUD_DRIVE ? getString(R.string.icloud_import_instructions)
+                : getString(R.string.cloud_instructions, CLOUD_NAMES[index]))
             .setPositiveButton(R.string.choose_audio, (dialog, which) -> chooseAudio())
             .setNeutralButton(R.string.open_provider, (dialog, which) ->
                 launchImportIntent(new Intent(Intent.ACTION_VIEW, Uri.parse(CLOUD_URLS[index])), 0))
