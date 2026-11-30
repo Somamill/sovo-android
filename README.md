@@ -1,5 +1,13 @@
 # sovo. for Android
 
+Local audiobook player for Android phones and BOOX e-ink tablets. Import DRM-free folders and resume offline.
+
+[Android APK releases](https://github.com/Somamill/sovo-android/releases) · [Build instructions](README.md#build)
+
+**Documentation:** English · [日本語](OVERVIEW.ja.md) · [Deutsch](OVERVIEW.de.md)
+
+App interface resources cover 12 languages. Android 13 and later can choose an app language in Settings.
+
 A local audiobook player for your own DRM-free books. The tablet layout uses high contrast and updates the playback slider in five-second steps to limit e-ink redraws.
 
 1. Open **Import audiobook folder** and select one book folder. The app reads the original files in place.
@@ -15,3 +23,5 @@ Use JDK 17, Android SDK Platform 35, Android Build Tools 35.0.1, and zip. Set `A
 To install a signed build over USB, enable Android USB debugging, authorize your computer, and run `adb install -r build/sovo-android.apk`. The APK is also installable from its GitHub Release via Android's package installer.
 
 sovo. is part of the [dot. suite](https://github.com/Somamill/dot-brand-kit). For feedback, contact [Max Miller](mailto:max@miller-max.com).
+
+[Support on Ko-fi](https://ko-fi.com/somamill)
