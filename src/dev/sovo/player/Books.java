@@ -51,7 +51,7 @@ final class Books {
         return null;
     }
 
-    void add(Book book) throws JSONException {
+    synchronized void add(Book book) throws JSONException, java.io.IOException {
         JSONArray rows = new JSONArray(library.getString("books", "[]"));
         for (int i = 0; i < rows.length(); i++) {
             if (book.id.equals(rows.getJSONObject(i).getString("id"))) return;
@@ -59,7 +59,9 @@ final class Books {
         JSONArray tracks = new JSONArray();
         for (Uri uri : book.tracks) tracks.put(uri.toString());
         rows.put(new JSONObject().put("id", book.id).put("title", book.title).put("tracks", tracks));
-        library.edit().putString("books", rows.toString()).apply();
+        if (!library.edit().putString("books", rows.toString()).commit()) {
+            throw new java.io.IOException("Could not save the library");
+        }
     }
 
     int track(String id) { return progress.getInt(id + ".track", 0); }

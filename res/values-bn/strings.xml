@@ -14,4 +14,11 @@
     <string name="no_audio">এই ফোল্ডারে সমর্থিত অডিও ফাইল নেই।</string>
     <string name="compact_library">সংক্ষিপ্ত লাইব্রেরি</string>
     <string name="close_player">প্লেয়ার বন্ধ করুন</string>
+    <string name="import_cloud">ক্লাউড থেকে আমদানি করুন</string>
+    <string name="choose_audio">অডিও ফাইল বেছে নিন</string>
+    <string name="open_provider">পরিষেবা খুলুন</string>
+    <string name="cloud_instructions">Android-এর ফাইল নির্বাচকে %1$s দেখা গেলে সেটি বেছে নিন। না দেখালে পরিষেবাটি খুলে অডিও ডাউনলোড করুন এবং ডাউনলোড ফোল্ডার থেকে বেছে নিন। একবারে একটি অডিওবুকের ফাইল বেছে নিন।</string>
+    <string name="import_copying">অফলাইনে শোনার জন্য অডিও কপি হচ্ছে…</string>
+    <string name="import_exists">এই অডিওবুকটি আপনার লাইব্রেরিতে ইতিমধ্যে আছে।</string>
+    <string name="import_ready">অডিওবুকটি অফলাইনে শোনার জন্য প্রস্তুত।</string>
 </resources>

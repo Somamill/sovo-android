@@ -14,4 +14,11 @@
     <string name="no_audio">Dieser Ordner enthält keine unterstützten Audiodateien.</string>
     <string name="compact_library">Kompakte Mediathek</string>
     <string name="close_player">Player schließen</string>
+    <string name="import_cloud">Aus der Cloud importieren</string>
+    <string name="choose_audio">Audiodateien auswählen</string>
+    <string name="open_provider">Dienst öffnen</string>
+    <string name="cloud_instructions">Wähle %1$s in der Android-Dateiauswahl, falls verfügbar. Öffne andernfalls den Dienst, lade die Audiodateien herunter und wähle sie unter Downloads aus. Wähle jeweils Dateien eines Hörbuchs.</string>
+    <string name="import_copying">Audio wird für die Offline-Wiedergabe kopiert …</string>
+    <string name="import_exists">Dieses Hörbuch ist bereits in deiner Mediathek.</string>
+    <string name="import_ready">Hörbuch ist offline verfügbar.</string>
 </resources>

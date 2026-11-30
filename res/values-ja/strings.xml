@@ -14,4 +14,11 @@
     <string name="no_audio">このフォルダに対応する音声ファイルがありません。</string>
     <string name="compact_library">コンパクト表示</string>
     <string name="close_player">プレーヤーを閉じる</string>
+    <string name="import_cloud">クラウドから読み込む</string>
+    <string name="choose_audio">音声ファイルを選ぶ</string>
+    <string name="open_provider">サービスを開く</string>
+    <string name="cloud_instructions">Android のファイル選択画面に %1$s が表示されたら選択します。表示されない場合はサービスを開いて音声をダウンロードし、「ダウンロード」から選択します。一度に選べるのは1冊分です。</string>
+    <string name="import_copying">オフライン再生用に音声をコピー中…</string>
+    <string name="import_exists">このオーディオブックはすでにライブラリにあります。</string>
+    <string name="import_ready">オフラインで再生できます。</string>
 </resources>

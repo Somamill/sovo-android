@@ -14,4 +14,11 @@
     <string name="no_audio">No supported audio files in this folder.</string>
     <string name="compact_library">Compact library</string>
     <string name="close_player">Close player</string>
+    <string name="import_cloud">Import from cloud</string>
+    <string name="choose_audio">Choose audio files</string>
+    <string name="open_provider">Open service</string>
+    <string name="cloud_instructions">Choose %1$s in Android’s file picker if it appears. Otherwise, open the service, download the audio, and select it from Downloads. Select files from one audiobook at a time.</string>
+    <string name="import_copying">Copying audio for offline playback…</string>
+    <string name="import_exists">This audiobook is already in your library.</string>
+    <string name="import_ready">Audiobook ready for offline playback.</string>
 </resources>

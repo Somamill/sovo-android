@@ -14,4 +14,11 @@
     <string name="no_audio">Esta pasta não contém arquivos de áudio compatíveis.</string>
     <string name="compact_library">Biblioteca compacta</string>
     <string name="close_player">Fechar o leitor</string>
+    <string name="import_cloud">Importar da nuvem</string>
+    <string name="choose_audio">Escolher arquivos de áudio</string>
+    <string name="open_provider">Abrir serviço</string>
+    <string name="cloud_instructions">Se %1$s aparecer no seletor de arquivos do Android, selecione-o. Caso contrário, abra o serviço, baixe o áudio e selecione-o em Downloads. Escolha os arquivos de um audiolivro por vez.</string>
+    <string name="import_copying">Copiando áudio para ouvir off-line…</string>
+    <string name="import_exists">Este audiolivro já está na sua biblioteca.</string>
+    <string name="import_ready">Audiolivro pronto para ouvir off-line.</string>
 </resources>
