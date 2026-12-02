@@ -43,4 +43,10 @@
     <string name="remove_library">Aus der Mediathek entfernen</string>
     <string name="remove_library_body">Die Originaldateien bleiben erhalten. Die Offline-Kopie von sovo. wird entfernt.</string>
     <string name="remove_library_failed">Das Hörbuch konnte nicht entfernt werden.</string>
+    <string name="export_progress">Fortschritt exportieren</string>
+    <string name="import_progress">Fortschritt importieren</string>
+    <string name="replace_progress">Hörposition ersetzen?</string>
+    <string name="replace_progress_body">Vorhandene Lesezeichen bleiben erhalten. Die Wiedergabe dieses Buchs wird beendet.</string>
+    <string name="progress_wrong_edition">Wähle vor dem Import dieselbe Hörbuchausgabe.</string>
+    <string name="progress_transfer_failed">Der Hörfortschritt konnte nicht übertragen werden.</string>
 </resources>

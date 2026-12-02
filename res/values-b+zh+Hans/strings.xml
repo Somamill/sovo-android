@@ -43,4 +43,10 @@
     <string name="remove_library">从书库移除</string>
     <string name="remove_library_body">原始音频文件会保留。sovo. 保存的离线副本会被移除。</string>
     <string name="remove_library_failed">无法移除有声书。</string>
+    <string name="export_progress">导出进度</string>
+    <string name="import_progress">导入进度</string>
+    <string name="replace_progress">替换收听位置？</string>
+    <string name="replace_progress_body">现有书签将保留。此书将停止播放。</string>
+    <string name="progress_wrong_edition">导入进度前，请选择同一版本的有声书。</string>
+    <string name="progress_transfer_failed">无法传输收听进度。</string>
 </resources>

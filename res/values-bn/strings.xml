@@ -43,4 +43,10 @@
     <string name="remove_library">লাইব্রেরি থেকে সরান</string>
     <string name="remove_library_body">মূল অডিও ফাইলগুলো রাখা হবে। sovo. যে অফলাইন কপি রেখেছে তা সরানো হবে।</string>
     <string name="remove_library_failed">অডিওবুকটি সরানো যায়নি।</string>
+    <string name="export_progress">অগ্রগতি রপ্তানি করুন</string>
+    <string name="import_progress">অগ্রগতি আমদানি করুন</string>
+    <string name="replace_progress">শোনার অবস্থান বদলাবেন?</string>
+    <string name="replace_progress_body">বিদ্যমান বুকমার্কগুলি থাকবে। এই বইয়ের প্লেব্যাক থামবে।</string>
+    <string name="progress_wrong_edition">অগ্রগতি আমদানির আগে অডিওবুকের একই সংস্করণ বেছে নিন।</string>
+    <string name="progress_transfer_failed">শোনার অগ্রগতি স্থানান্তর করা যায়নি।</string>
 </resources>

@@ -43,4 +43,10 @@
     <string name="remove_library">ライブラリから削除</string>
     <string name="remove_library_body">元の音声ファイルは残ります。sovo. が保存したオフライン用コピーは削除されます。</string>
     <string name="remove_library_failed">オーディオブックを削除できませんでした。</string>
+    <string name="export_progress">進捗を書き出す</string>
+    <string name="import_progress">進捗を読み込む</string>
+    <string name="replace_progress">再生位置を置き換えますか？</string>
+    <string name="replace_progress_body">既存のブックマークは保持されます。この本の再生は停止します。</string>
+    <string name="progress_wrong_edition">進捗を読み込む前に、同じ版のオーディオブックを選択してください。</string>
+    <string name="progress_transfer_failed">再生の進捗を転送できませんでした。</string>
 </resources>

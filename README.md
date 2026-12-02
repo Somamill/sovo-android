@@ -21,6 +21,10 @@ Use **Speed** to choose a narration pace for each book. **Bookmarks** saves a ch
 
 **Chapters** shows embedded M4B chapter titles and jumps to their start. **Sleep timer** offers 15–60 minute presets, an end-of-chapter option, and an optional fade. **Search books** filters by title and author. Long-press a book to remove it from your library. The source audio stays where you imported it from. See the [integrated playback notes](docs/ROADMAP_BUILD.md) for the tested flow and current scope.
 
+## Move listening progress
+
+Long-press an audiobook to export or import a small progress file. On Apple devices the same actions are in the audiobook's details. Import the matching audio separately. The file carries your listening position and bookmarks with notes. Importing preserves your existing bookmarks and asks before replacing your position. Save or share the file with the system picker.
+
 ## Build
 
 Use JDK 17, Android SDK Platform 35, Android Build Tools 35.0.1, and zip. Set `ANDROID_HOME` to your SDK if it is outside the default macOS path. Run `./build.sh` to generate `build/sovo-android-unsigned.apk`. For signing, set `SOVO_ANDROID_KEYSTORE` and `SOVO_ANDROID_STORE_PASS_FILE` to protected files for an existing signing key named `sovo`, then rerun the script to produce `build/sovo-android.apk`. Keep the signing key private and back it up. Upgrades must be signed with the same key.

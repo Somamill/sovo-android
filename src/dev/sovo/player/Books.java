@@ -35,9 +35,19 @@ final class Books {
 
     static final class Bookmark {
         final int track, position;
+        final String note;
         Bookmark(int track, int position) {
+            this(track, position, "");
+        }
+
+        Bookmark(int track, int position, String note) {
             this.track = track;
             this.position = position;
+            this.note = note;
+        }
+
+        boolean matches(Bookmark other) {
+            return track == other.track && position == other.position && note.equals(other.note);
         }
     }
 
@@ -185,7 +195,7 @@ final class Books {
             for (int i = 0; i < rows.length(); i++) {
                 JSONArray mark = rows.optJSONArray(i);
                 if (mark != null && mark.optInt(0, -1) >= 0 && mark.optInt(1, -1) >= 0) {
-                    marks.add(new Bookmark(mark.getInt(0), mark.getInt(1)));
+                    marks.add(new Bookmark(mark.getInt(0), mark.getInt(1), mark.optString(2, "")));
                 }
             }
         } catch (JSONException ignored) {
@@ -196,23 +206,30 @@ final class Books {
     }
 
     void addBookmark(String id, Bookmark bookmark) {
+        mergeBookmarks(id, java.util.Collections.singletonList(bookmark));
+    }
+
+    void mergeBookmarks(String id, List<Bookmark> incoming) {
         List<Bookmark> marks = bookmarks(id);
-        for (Bookmark mark : marks) {
-            if (mark.track == bookmark.track && mark.position == bookmark.position) return;
+        boolean changed = false;
+        for (Bookmark candidate : incoming) {
+            if (marks.stream().noneMatch(candidate::matches)) {
+                marks.add(candidate);
+                changed = true;
+            }
         }
-        marks.add(bookmark);
-        saveBookmarks(id, marks);
+        if (changed) saveBookmarks(id, marks);
     }
 
     void removeBookmark(String id, Bookmark bookmark) {
         List<Bookmark> marks = bookmarks(id);
-        marks.removeIf(mark -> mark.track == bookmark.track && mark.position == bookmark.position);
+        marks.removeIf(bookmark::matches);
         saveBookmarks(id, marks);
     }
 
     private void saveBookmarks(String id, List<Bookmark> marks) {
         JSONArray rows = new JSONArray();
-        for (Bookmark mark : marks) rows.put(new JSONArray().put(mark.track).put(mark.position));
+        for (Bookmark mark : marks) rows.put(new JSONArray().put(mark.track).put(mark.position).put(mark.note));
         savedBookmarks.edit().putString(id, rows.toString()).apply();
     }
 

@@ -43,4 +43,10 @@
     <string name="remove_library">Удалить из библиотеки</string>
     <string name="remove_library_body">Исходные аудиофайлы сохраняются. Локальная копия sovo. удаляется.</string>
     <string name="remove_library_failed">Не удалось удалить аудиокнигу.</string>
+    <string name="export_progress">Экспортировать прогресс</string>
+    <string name="import_progress">Импортировать прогресс</string>
+    <string name="replace_progress">Заменить позицию прослушивания?</string>
+    <string name="replace_progress_body">Существующие закладки сохранятся. Воспроизведение этой книги будет остановлено.</string>
+    <string name="progress_wrong_edition">Перед импортом прогресса выберите то же издание аудиокниги.</string>
+    <string name="progress_transfer_failed">Не удалось перенести прогресс прослушивания.</string>
 </resources>

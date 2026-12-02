@@ -8,6 +8,10 @@ import android.content.res.ColorStateList;
 import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.media.MediaMetadataRetriever;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.io.IOException;
 import android.net.Uri;
 import android.os.*;
 import android.provider.DocumentsContract;
@@ -20,7 +24,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.regex.Pattern;
 
 public final class LibraryActivity extends Activity {
-    private static final int IMPORT = 1, IMPORT_FILES = 2;
+    private static final int IMPORT = 1, IMPORT_FILES = 2, EXPORT_PROGRESS = 3, IMPORT_PROGRESS = 4;
+    private String progressBookId;
     private static final String[] CLOUD_NAMES = {"Google Drive", "OneDrive", "Dropbox", "Box", "MEGA", "iCloud Drive"};
     private static final int ICLOUD_DRIVE = CLOUD_NAMES.length - 1;
     private static final String[] CLOUD_URLS = {"https://drive.google.com/", "https://onedrive.live.com/",
@@ -49,8 +54,14 @@ public final class LibraryActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        if (state != null) progressBookId = state.getString("progressBookId");
         books = new Books(this);
         draw();
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putString("progressBookId", progressBookId);
     }
 
     @Override public void onStart() {
@@ -190,20 +201,7 @@ public final class LibraryActivity extends Activity {
                 setPlayerOpen(true, true);
             });
             row.setOnLongClickListener(view -> {
-                new AlertDialog.Builder(this).setTitle(book.title).setMessage(R.string.remove_library_body)
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .setPositiveButton(R.string.remove_library, (dialog, which) -> {
-                        PlaybackService.stopIfPlaying(book.id);
-                        io.execute(() -> {
-                            try {
-                                books.remove(book);
-                                OfflineImport.discardCopies(this, book);
-                                runOnUiThread(() -> { if (!isDestroyed()) draw(); });
-                            } catch (Exception failure) {
-                                runOnUiThread(() -> message(R.string.remove_library_failed));
-                            }
-                        });
-                    }).show();
+                showBookActions(book);
                 return true;
             });
             row.setTag(book.id);
@@ -484,7 +482,8 @@ public final class LibraryActivity extends Activity {
         String time = seconds >= 3600
             ? String.format(locale, "%d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60)
             : String.format(locale, "%d:%02d", seconds / 60, seconds % 60);
-        return getString(R.string.bookmark_location, mark.track + 1, time);
+        String location = getString(R.string.bookmark_location, mark.track + 1, time);
+        return mark.note.isEmpty() ? location : location + "\n" + mark.note;
     }
 
     private void bookmarkActions(String id, Books.Bookmark mark) {
@@ -538,8 +537,135 @@ public final class LibraryActivity extends Activity {
         }
     }
 
+    private void showBookActions(Books.Book book) {
+        String[] actions = {getString(R.string.export_progress), getString(R.string.import_progress),
+            getString(R.string.remove_library)};
+        new AlertDialog.Builder(this).setTitle(book.title).setItems(actions, (dialog, choice) -> {
+            if (choice == 2) confirmRemoval(book);
+            else chooseProgressDocument(book, choice == 0);
+        }).show();
+    }
+
+    private void confirmRemoval(Books.Book book) {
+        new AlertDialog.Builder(this).setTitle(book.title).setMessage(R.string.remove_library_body)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.remove_library, (dialog, which) -> {
+                PlaybackService.stopIfPlaying(book.id);
+                io.execute(() -> {
+                    try {
+                        books.remove(book);
+                        OfflineImport.discardCopies(this, book);
+                        runOnUiThread(() -> { if (!isDestroyed()) draw(); });
+                    } catch (Exception failure) {
+                        runOnUiThread(() -> message(R.string.remove_library_failed));
+                    }
+                });
+            }).show();
+    }
+
+    private void chooseProgressDocument(Books.Book book, boolean export) {
+        Intent picker = new Intent(export ? Intent.ACTION_CREATE_DOCUMENT : Intent.ACTION_OPEN_DOCUMENT)
+            .setType("application/json").addCategory(Intent.CATEGORY_OPENABLE);
+        if (export) picker.putExtra(Intent.EXTRA_TITLE, "sovo-progress.json");
+        progressBookId = book.id;
+        try {
+            startActivityForResult(picker, export ? EXPORT_PROGRESS : IMPORT_PROGRESS);
+        } catch (ActivityNotFoundException failure) {
+            progressBookId = null;
+            message(R.string.progress_transfer_failed);
+        }
+    }
+
+    private void transferProgress(int request, Uri uri, Books.Book book) {
+        PlaybackService.State active = PlaybackService.snapshot();
+        boolean current = book.id.equals(active.id);
+        int track = current ? active.chapter - 1 : books.track(book.id);
+        int position = current ? PlaybackService.playbackPosition() : books.position(book.id);
+        List<Books.Bookmark> bookmarks = books.bookmarks(book.id);
+        io.execute(() -> {
+            try {
+                PortableProgress incoming = null;
+                if (request == IMPORT_PROGRESS) {
+                    try (InputStream input = getContentResolver().openInputStream(uri)) {
+                        if (input == null) throw new IOException("File unavailable");
+                        incoming = PortableProgress.read(input);
+                    }
+                }
+                PortableProgress.Timeline timeline = progressTimeline(book);
+                if (request == EXPORT_PROGRESS) {
+                    List<PortableProgress.Mark> marks = new ArrayList<>();
+                    for (Books.Bookmark mark : bookmarks) {
+                        marks.add(new PortableProgress.Mark(timeline.offset(mark.track, mark.position), mark.note));
+                    }
+                    PortableProgress payload = new PortableProgress(book.title, timeline.duration(),
+                        timeline.offset(track, position), marks);
+                    byte[] bytes = payload.encode();
+                    try (OutputStream output = getContentResolver().openOutputStream(uri, "wt")) {
+                        if (output == null) throw new IOException("File unavailable");
+                        output.write(bytes);
+                    }
+                } else {
+                    PortableProgress payload = incoming;
+                    runOnUiThread(() -> reviewProgress(book, timeline, payload));
+                }
+            } catch (Exception failure) {
+                runOnUiThread(() -> { if (!isDestroyed()) message(R.string.progress_transfer_failed); });
+            }
+        });
+    }
+
+    private PortableProgress.Timeline progressTimeline(Books.Book book) throws IOException {
+        long[] durations = new long[book.tracks.size()];
+        for (int i = 0; i < durations.length; i++) {
+            MediaMetadataRetriever retriever = new MediaMetadataRetriever();
+            try {
+                retriever.setDataSource(this, book.tracks.get(i));
+                durations[i] = Long.parseLong(retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION));
+            } finally {
+                retriever.release();
+            }
+        }
+        return new PortableProgress.Timeline(durations);
+    }
+
+    private void reviewProgress(Books.Book book, PortableProgress.Timeline timeline, PortableProgress payload) {
+        if (isDestroyed() || isFinishing()) return;
+        if (!payload.matches(book.title, timeline.duration())) {
+            message(R.string.progress_wrong_edition);
+            return;
+        }
+        new AlertDialog.Builder(this).setTitle(R.string.replace_progress)
+            .setMessage(R.string.replace_progress_body)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.import_progress, (dialog, which) -> {
+                boolean stillExists = books.all().stream().anyMatch(item ->
+                    item.id.equals(book.id) && item.title.equals(book.title) && item.tracks.equals(book.tracks));
+                if (!stillExists) {
+                    message(R.string.progress_transfer_failed);
+                    return;
+                }
+                PlaybackService.stopIfPlaying(book.id);
+                List<Books.Bookmark> marks = new ArrayList<>();
+                for (PortableProgress.Mark mark : payload.bookmarks) marks.add(timeline.locate(mark.position, mark.note));
+                Books.Bookmark position = timeline.locate(payload.position, "");
+                books.mergeBookmarks(book.id, marks);
+                books.save(book.id, position.track, position.position);
+                draw();
+            }).show();
+    }
+
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
+        if (request == IMPORT_PROGRESS || request == EXPORT_PROGRESS) {
+            String id = progressBookId;
+            progressBookId = null;
+            if (result == RESULT_OK && data != null && data.getData() != null && id != null) {
+                Books.Book book = books.all().stream().filter(item -> item.id.equals(id)).findFirst().orElse(null);
+                if (book != null) transferProgress(request, data.getData(), book);
+                else message(R.string.progress_transfer_failed);
+            }
+            return;
+        }
         if (result != RESULT_OK || data == null) return;
         if (request == IMPORT_FILES) {
             importAudioFiles(data);

@@ -43,4 +43,10 @@
     <string name="remove_library">Hapus dari pustaka</string>
     <string name="remove_library_body">File audio asli tetap tersimpan. Salinan offline dari sovo. dihapus.</string>
     <string name="remove_library_failed">Buku audio tidak dapat dihapus.</string>
+    <string name="export_progress">Ekspor progres</string>
+    <string name="import_progress">Impor progres</string>
+    <string name="replace_progress">Ganti posisi mendengarkan?</string>
+    <string name="replace_progress_body">Markah yang ada tetap tersimpan. Pemutaran buku ini akan berhenti.</string>
+    <string name="progress_wrong_edition">Pilih edisi buku audio yang sama sebelum mengimpor progres.</string>
+    <string name="progress_transfer_failed">Progres mendengarkan tidak dapat dipindahkan.</string>
 </resources>

@@ -43,4 +43,10 @@
     <string name="remove_library">Retirer de la bibliothèque</string>
     <string name="remove_library_body">Les fichiers audio d’origine sont conservés. La copie hors connexion de sovo. est supprimée.</string>
     <string name="remove_library_failed">Impossible de retirer le livre audio.</string>
+    <string name="export_progress">Exporter la progression</string>
+    <string name="import_progress">Importer la progression</string>
+    <string name="replace_progress">Remplacer la position d’écoute ?</string>
+    <string name="replace_progress_body">Les signets existants sont conservés. La lecture de ce livre s’arrêtera.</string>
+    <string name="progress_wrong_edition">Choisissez la même édition du livre audio avant d’importer la progression.</string>
+    <string name="progress_transfer_failed">Impossible de transférer la progression de l’écoute.</string>
 </resources>

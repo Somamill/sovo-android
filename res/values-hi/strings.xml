@@ -43,4 +43,10 @@
     <string name="remove_library">लाइब्रेरी से हटाएँ</string>
     <string name="remove_library_body">मूल ऑडियो फ़ाइलें बनी रहती हैं। sovo. की ऑफ़लाइन कॉपी हट जाती है।</string>
     <string name="remove_library_failed">ऑडियोबुक हटाई नहीं जा सकी।</string>
+    <string name="export_progress">प्रगति निर्यात करें</string>
+    <string name="import_progress">प्रगति आयात करें</string>
+    <string name="replace_progress">सुनने की जगह बदलें?</string>
+    <string name="replace_progress_body">मौजूदा बुकमार्क बने रहेंगे। इस किताब का प्लेबैक रुक जाएगा।</string>
+    <string name="progress_wrong_edition">प्रगति आयात करने से पहले ऑडियोबुक का वही संस्करण चुनें।</string>
+    <string name="progress_transfer_failed">सुनने की प्रगति स्थानांतरित नहीं हो सकी।</string>
 </resources>

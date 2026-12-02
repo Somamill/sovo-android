@@ -43,4 +43,10 @@
     <string name="remove_library">إزالة من المكتبة</string>
     <string name="remove_library_body">تبقى ملفات الصوت الأصلية محفوظة. تُزال النسخة التي حفظها sovo. للاستماع دون اتصال.</string>
     <string name="remove_library_failed">تعذرت إزالة الكتاب الصوتي.</string>
+    <string name="export_progress">تصدير التقدم</string>
+    <string name="import_progress">استيراد التقدم</string>
+    <string name="replace_progress">هل تريد استبدال موضع الاستماع؟</string>
+    <string name="replace_progress_body">ستُحفظ العلامات المرجعية الحالية. سيتوقف تشغيل هذا الكتاب.</string>
+    <string name="progress_wrong_edition">اختر الإصدار نفسه من الكتاب الصوتي قبل استيراد التقدم.</string>
+    <string name="progress_transfer_failed">تعذر نقل تقدم الاستماع.</string>
 </resources>

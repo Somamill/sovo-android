@@ -43,4 +43,10 @@
     <string name="remove_library">Remover da biblioteca</string>
     <string name="remove_library_body">Os arquivos de áudio originais são mantidos. A cópia offline do sovo. é removida.</string>
     <string name="remove_library_failed">Não foi possível remover o audiolivro.</string>
+    <string name="export_progress">Exportar progresso</string>
+    <string name="import_progress">Importar progresso</string>
+    <string name="replace_progress">Substituir a posição de escuta?</string>
+    <string name="replace_progress_body">Os marcadores existentes serão mantidos. A reprodução deste livro será interrompida.</string>
+    <string name="progress_wrong_edition">Escolha a mesma edição do audiolivro antes de importar o progresso.</string>
+    <string name="progress_transfer_failed">Não foi possível transferir o progresso da escuta.</string>
 </resources>
