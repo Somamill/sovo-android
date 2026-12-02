@@ -36,6 +36,7 @@ public final class LibraryActivity extends Activity {
     private float dragStart;
     private String lastRender = "";
     private SeekBar playbackSeek;
+    private TextView playbackChapter;
     private TextView libraryHeading;
     private Button miniPlayer;
     private boolean seeking;
@@ -284,14 +285,22 @@ public final class LibraryActivity extends Activity {
         if (now.title != null && !now.title.contentEquals(miniPlayer.getText())) miniPlayer.setText(now.title);
         String key = now.id + ":" + now.chapter + ":" + now.playing + ":" + now.duration + ":" + now.speed
             + ":" + now.chapters.size() + ":" + now.sleepActive;
+        int position = PlaybackService.playbackPosition();
         if (key.equals(lastRender)) {
-            if (playbackSeek != null && !seeking && now.playing) {
-                int position = PlaybackService.playbackPosition();
-                if (position / 5000 != playbackSeek.getProgress() / 5000) playbackSeek.setProgress(position);
+            if (playbackSeek != null && !seeking) {
+                int shown = playbackSeek.getProgress();
+                if (now.playing ? position / 5000 != shown / 5000 : position != shown) {
+                    playbackSeek.setProgress(position);
+                }
+            }
+            if (playbackChapter != null) {
+                String title = chapterLabel(now, position);
+                if (!title.contentEquals(playbackChapter.getText())) playbackChapter.setText(title);
             }
             return;
         }
         playbackSeek = null;
+        playbackChapter = null;
         seeking = false;
         lastRender = key;
         if (!playerOpen && now.playing) drawLibraryOrder();
@@ -328,7 +337,8 @@ public final class LibraryActivity extends Activity {
         if (now.id == null) return;
         playerCard.addView(label(getString(R.string.player), 22, true));
         playerCard.addView(label(now.title, 18, false));
-        playerCard.addView(label(getString(R.string.chapter, now.chapter, now.count), 15, false));
+        playbackChapter = label(chapterLabel(now, position), 15, false);
+        playerCard.addView(playbackChapter);
         LinearLayout controls = new LinearLayout(this);
         addControl(controls, R.string.back, PlaybackService.SKIP, -15000);
         addControl(controls, now.playing ? R.string.pause : R.string.play, PlaybackService.TOGGLE, 0);
@@ -369,6 +379,13 @@ public final class LibraryActivity extends Activity {
             tools.addView(sleep, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             playerCard.addView(tools);
         }
+    }
+
+    private String chapterLabel(PlaybackService.State now, int position) {
+        int chapter = PlaybackService.embeddedChapter(now.chapters, position);
+        if (chapter < 0) return getString(R.string.chapter, now.chapter, now.count);
+        String title = now.chapters.get(chapter).title;
+        return title.isEmpty() ? getString(R.string.chapter, chapter + 1, now.chapters.size()) : title;
     }
 
     private void showChapters(PlaybackService.State now) {
