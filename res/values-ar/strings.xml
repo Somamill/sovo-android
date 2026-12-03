@@ -12,4 +12,6 @@
     <string name="playback_error">تعذر تشغيل هذا الملف الصوتي.</string>
     <string name="import_error">تعذر استيراد هذا المجلد.</string>
     <string name="no_audio">لا توجد ملفات صوتية مدعومة في هذا المجلد.</string>
+    <string name="compact_library">مكتبة مضغوطة</string>
+    <string name="close_player">إغلاق المشغّل</string>
 </resources>

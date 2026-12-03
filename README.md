@@ -11,7 +11,7 @@ App interface resources cover 12 languages. Android 13 and later can choose an a
 A local audiobook player for your own DRM-free books. The tablet layout uses high contrast and updates the playback slider in five-second steps to limit e-ink redraws.
 
 1. Open **Import audiobook folder** and select one book folder. The app reads the original files in place.
-2. Tap the book to play. Files within a folder are ordered by name with numeric sorting, and playback advances to the next file at the end of each chapter.
+2. Tap the book to open the player. Pull down on its top handle to return to the library while audio continues. Tap the current book shortcut to reopen the player. The most recently played book appears first. Enable **Compact library** for shorter rows. Files within a folder are ordered by name with numeric sorting, and playback advances to the next file at the end of each chapter.
 3. Use the in-app controls or the Android media notification to pause, skip or resume. The app remembers the current file and position for every book.
 
 Supports Android 8.0 and newer. Android's built-in audio decoders determine which files can play. A single M4B plays as one track. The first release does not read embedded chapters, convert files, fetch metadata, sync libraries between devices, or connect to Goodreads. It uses local storage access granted by Android's folder picker, requires no account, and declares no internet permission. Interface strings follow supported system languages with English fallback. Android 13 and up also offer an app language in Android Settings.

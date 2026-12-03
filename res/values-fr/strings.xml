@@ -12,4 +12,6 @@
     <string name="playback_error">Impossible de lire ce fichier audio.</string>
     <string name="import_error">Impossible d’importer ce dossier.</string>
     <string name="no_audio">Ce dossier ne contient aucun fichier audio compatible.</string>
+    <string name="compact_library">Bibliothèque compacte</string>
+    <string name="close_player">Fermer le lecteur</string>
 </resources>

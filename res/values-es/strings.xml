@@ -12,4 +12,6 @@
     <string name="playback_error">No se ha podido reproducir el archivo.</string>
     <string name="import_error">No se ha podido importar la carpeta.</string>
     <string name="no_audio">No hay archivos de audio compatibles en esta carpeta.</string>
+    <string name="compact_library">Biblioteca compacta</string>
+    <string name="close_player">Cerrar reproductor</string>
 </resources>

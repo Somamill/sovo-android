@@ -12,4 +12,6 @@
     <string name="playback_error">यह ऑडियो फ़ाइल नहीं चलाई जा सकी।</string>
     <string name="import_error">यह फ़ोल्डर आयात नहीं किया जा सका।</string>
     <string name="no_audio">इस फ़ोल्डर में कोई समर्थित ऑडियो फ़ाइल नहीं है।</string>
+    <string name="compact_library">संक्षिप्त पुस्तकालय</string>
+    <string name="close_player">प्लेयर बंद करें</string>
 </resources>

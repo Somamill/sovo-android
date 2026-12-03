@@ -12,4 +12,6 @@
     <string name="playback_error">无法播放此音频文件。</string>
     <string name="import_error">无法导入此文件夹。</string>
     <string name="no_audio">此文件夹中没有受支持的音频文件。</string>
+    <string name="compact_library">紧凑书库</string>
+    <string name="close_player">关闭播放器</string>
 </resources>

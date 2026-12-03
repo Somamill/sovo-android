@@ -66,7 +66,10 @@ final class Books {
     int position(String id) { return progress.getInt(id + ".position", 0); }
     long lastPlayed(String id) { return progress.getLong(id + ".last", 0); }
     void save(String id, int track, int position) {
-        progress.edit().putInt(id + ".track", track).putInt(id + ".position", position)
-            .putLong(id + ".last", System.currentTimeMillis()).apply();
+        progress.edit().putInt(id + ".track", track).putInt(id + ".position", position).apply();
+    }
+
+    void markPlayed(String id) {
+        progress.edit().putLong(id + ".last", System.currentTimeMillis()).apply();
     }
 }

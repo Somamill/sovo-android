@@ -12,4 +12,6 @@
     <string name="playback_error">এই অডিও ফাইলটি চালানো যায়নি।</string>
     <string name="import_error">এই ফোল্ডারটি আমদানি করা যায়নি।</string>
     <string name="no_audio">এই ফোল্ডারে সমর্থিত অডিও ফাইল নেই।</string>
+    <string name="compact_library">সংক্ষিপ্ত লাইব্রেরি</string>
+    <string name="close_player">প্লেয়ার বন্ধ করুন</string>
 </resources>
