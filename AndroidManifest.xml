@@ -3,7 +3,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
-    <application android:label="sovo." android:icon="@drawable/icon" android:theme="@style/AppTheme"
+    <application android:label="sovo." android:icon="@drawable/launcher" android:theme="@style/AppTheme"
         android:localeConfig="@xml/locales" android:supportsRtl="true" android:allowBackup="false">
         <activity android:name=".LibraryActivity" android:exported="true">
             <intent-filter>
