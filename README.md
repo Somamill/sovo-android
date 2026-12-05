@@ -1,5 +1,7 @@
 # sovo. for Android
 
+<img src="res/drawable-nodpi/launcher.png" width="80" height="80" alt="sovo. app icon">
+
 Local audiobook player for Android phones and BOOX e-ink tablets. Import DRM-free folders and resume offline.
 
 [Android APK releases](https://github.com/Somamill/sovo-android/releases) · [Build instructions](README.md#build)
