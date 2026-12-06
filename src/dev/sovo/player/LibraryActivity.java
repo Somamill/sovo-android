@@ -83,20 +83,27 @@ public final class LibraryActivity extends Activity {
     }
 
     private void draw() {
+        LinearLayout root = column();
+        root.setBackgroundColor(PAPER);
         ScrollView scroll = new ScrollView(this);
+        scroll.setId(android.R.id.list);
         scroll.setFillViewport(true);
         LinearLayout page = column();
-        page.setPadding(dp(24), dp(20), dp(24), dp(24));
+        page.setPadding(dp(24), dp(8), dp(24), dp(24));
         page.setBackgroundColor(PAPER);
-        if (Build.VERSION.SDK_INT >= 30) scroll.setOnApplyWindowInsetsListener((view, insets) -> {
+        if (Build.VERSION.SDK_INT >= 30) root.setOnApplyWindowInsetsListener((view, insets) -> {
             android.graphics.Insets system = insets.getInsets(WindowInsets.Type.systemBars());
             view.setPadding(system.left, system.top, system.right, system.bottom);
             return insets;
         });
         scroll.addView(page);
-        TextView title = label("sovo.", 34, true);
-        if (Build.VERSION.SDK_INT >= 28) title.setAccessibilityHeading(true);
-        page.addView(title);
+        Button home = button("sovo.", false);
+        home.setTextSize(26);
+        home.setGravity(android.view.Gravity.START | android.view.Gravity.CENTER_VERTICAL);
+        home.setContentDescription(getString(R.string.library));
+        home.setOnClickListener(view -> scroll.smoothScrollTo(0, 0));
+        root.addView(home, new LinearLayout.LayoutParams(-1, -2));
+        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         Button add = button(getString(R.string.import_folder), true);
         add.setOnClickListener(v -> startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
             .putExtra(DocumentsContract.EXTRA_INITIAL_URI, DocumentsContract.buildDocumentUri(
@@ -119,7 +126,7 @@ public final class LibraryActivity extends Activity {
                 .setAction(PlaybackService.OPEN).putExtra("id", book.id)));
             page.addView(row);
         }
-        setContentView(scroll);
+        setContentView(root);
     }
 
     private void renderPlayer() {
