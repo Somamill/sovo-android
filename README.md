@@ -27,3 +27,11 @@ To install a signed build over USB, enable Android USB debugging, authorize your
 sovo. is part of the [dot. suite](https://github.com/Somamill/dot-brand-kit). For feedback, contact [Max Miller](mailto:max@miller-max.com).
 
 [Support on Ko-fi](https://ko-fi.com/somamill)
+
+## Development roadmap
+
+The Android app has a foreground playback service and a scrollable Library. The [feature roadmap](https://github.com/Somamill/sovo-android/pull/7) and [integrated player candidate](https://github.com/Somamill/sovo-android/pull/10) cover chapters, speed, bookmarks and sleep.
+
+- **Resume on a phone and BOOX.** Import a DRM-free audiobook, seek into the second chapter, lock, interrupt audio focus, and restart the process. Check that the same book and position return, that audio plays once, and that Library re-selection preserves playback.
+- **Offline import.** Try an unavailable provider, revoked folder access and insufficient space. After access or storage returns, retry once. Expect one playable local copy and a clear recovery action. [Android product flow](PRODUCT_FLOW.md)
+- **Playback cost.** Measure idle wakeups while paused and time to resume from the notification. Exercise the candidate’s speed, bookmark and sleep controls before moving on to the [Play bundle](https://github.com/Somamill/sovo-android/pull/2). Keep the proposed ads experiment test-only and the BOOX listening experience ad-free.
