@@ -145,7 +145,10 @@ public final class LibraryActivity extends Activity {
         playerCard.removeAllViews();
         if (now.id == null) return;
         playerCard.addView(label(getString(R.string.player), 22, true));
-        playerCard.addView(label(now.title, 18, false));
+        TextView title = label(now.title, 18, false);
+        title.setMinHeight(dp(48));
+        enableTitleSwipe(title);
+        playerCard.addView(title);
         playerCard.addView(label(getString(R.string.chapter, now.chapter, now.count), 15, false));
         LinearLayout controls = new LinearLayout(this);
         addControl(controls, R.string.back, PlaybackService.SKIP, -15000);
@@ -169,6 +172,41 @@ public final class LibraryActivity extends Activity {
             });
             playerCard.addView(seek);
         }
+    }
+
+    private void enableTitleSwipe(TextView title) {
+        title.setOnTouchListener(new View.OnTouchListener() {
+            private float startX, startY;
+            private boolean tracking;
+
+            @Override public boolean onTouch(View view, MotionEvent event) {
+                switch (event.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        startX = event.getX();
+                        startY = event.getY();
+                        tracking = true;
+                        return true;
+                    case MotionEvent.ACTION_POINTER_DOWN:
+                    case MotionEvent.ACTION_CANCEL:
+                        tracking = false;
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                        if (tracking) {
+                            float dx = event.getX() - startX;
+                            float dy = event.getY() - startY;
+                            if (Math.abs(dx) >= dp(56) && Math.abs(dx) > 1.5f * Math.abs(dy)) {
+                                boolean forward = view.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL ? dx > 0 : dx < 0;
+                                startService(new Intent(LibraryActivity.this, PlaybackService.class)
+                                    .setAction(PlaybackService.SKIP).putExtra("offset", forward ? 30000 : -15000));
+                            }
+                        }
+                        tracking = false;
+                        return true;
+                    default:
+                        return true;
+                }
+            }
+        });
     }
 
     private void addControl(LinearLayout row, int label, String action, int offset) {
