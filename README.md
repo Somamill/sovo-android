@@ -14,13 +14,15 @@ A local audiobook player for your own DRM-free books. The tablet layout uses hig
 
 1. Open **Import audiobook folder** and select one book folder. The app reads the original files in place.
 2. Tap the book to play. Files within a folder are ordered by name with numeric sorting, and playback advances to the next file at the end of each chapter.
-3. Use the in-app controls or the Android media notification to pause, skip or resume. Drag the position slider, focus it and press an arrow key, or use the accessibility adjustment action to seek. The slider reflects skips made while paused. The app remembers the current file and position for every book.
+3. Use the in-app controls or the Android media notification to pause, skip or resume. Headset next and previous buttons use the same 30-second forward and 15-second back skips as the player. A forward skip that reaches the end of a file lands at the start of the next file, preserving the playing or paused state. The app remembers the current file and position for every book. Keyboard and accessibility adjustments on the progress slider seek within the current chapter; touch gestures seek once on release.
 
 Supports Android 8.0 and newer. Android's built-in audio decoders determine which files can play. A single M4B plays as one track. The first release does not read embedded chapters, convert files, fetch metadata, sync libraries between devices, or connect to Goodreads. It uses local storage access granted by Android's folder picker, requires no account, and declares no internet permission. Interface strings follow supported system languages with English fallback. Android 13 and up also offer an app language in Android Settings.
 
 ## Build
 
-Use JDK 17, Android SDK Platform 35, Android Build Tools 35.0.1, and zip. Set `ANDROID_HOME` to your SDK if it is outside the default macOS path. Run `./build.sh` to generate `build/sovo-android-unsigned.apk`. For signing, set `SOVO_ANDROID_KEYSTORE` and `SOVO_ANDROID_STORE_PASS_FILE` to protected files for an existing signing key named `sovo`, then rerun the script to produce `build/sovo-android.apk`. Keep the signing key private and back it up. Upgrades must be signed with the same key.
+Use JDK 17, Android SDK Platform 36, Android Build Tools 36.0.0, zip and unzip. Set `ANDROID_HOME` to your SDK if it is outside the default macOS path. Run `./build.sh` to generate `build/sovo-android-unsigned.apk`. For signing, set `SOVO_ANDROID_KEYSTORE` and `SOVO_ANDROID_STORE_PASS_FILE` to protected files for an existing signing key named `sovo`, then rerun the script to produce `build/sovo-android.apk`. Keep the signing key private and back it up. Upgrades must be signed with the same key.
+
+To build a Play App Bundle, point `BUNDLETOOL_JAR` to the [official bundletool release](https://github.com/google/bundletool/releases/tag/1.18.3) and run `bash build.sh aab`. This validates the unsigned bundle and writes `build/sovo-android-unsigned.aab` for signing with the Play upload key.
 
 To check chapter ordering with the JDK, run the following commands from the repository root.
 
@@ -42,4 +44,4 @@ The Android app has a foreground playback service and a scrollable Library. The 
 
 - **Resume on a phone and BOOX.** Import a DRM-free audiobook, seek into the second chapter, lock, interrupt audio focus, and restart the process. Check that the same book and position return, that audio plays once, and that Library re-selection preserves playback.
 - **Offline import.** Try an unavailable provider, revoked folder access and insufficient space. After access or storage returns, retry once. Expect one playable local copy and a clear recovery action. [Android product flow](PRODUCT_FLOW.md)
-- **Playback cost.** Measure idle wakeups while paused and time to resume from the notification. Exercise the candidate’s speed, bookmark and sleep controls before moving on to the [Play bundle](https://github.com/Somamill/sovo-android/pull/2). Keep the proposed ads experiment test-only and the BOOX listening experience ad-free.
+- **Playback cost.** Measure idle wakeups while paused and time to resume from the notification. Exercise the candidate’s speed, bookmark and sleep controls on a phone and BOOX device. Keep the proposed ads experiment test-only and the BOOX listening experience ad-free.
