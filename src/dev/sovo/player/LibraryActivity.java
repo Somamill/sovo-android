@@ -151,9 +151,9 @@ public final class LibraryActivity extends Activity {
         playerCard.addView(title);
         playerCard.addView(label(getString(R.string.chapter, now.chapter, now.count), 15, false));
         LinearLayout controls = new LinearLayout(this);
-        addControl(controls, R.string.back, PlaybackService.SKIP, -15000);
+        addControl(controls, R.string.back, PlaybackService.SKIP, SkipTarget.BACK);
         addControl(controls, now.playing ? R.string.pause : R.string.play, PlaybackService.TOGGLE, 0);
-        addControl(controls, R.string.forward, PlaybackService.SKIP, 30000);
+        addControl(controls, R.string.forward, PlaybackService.SKIP, SkipTarget.FORWARD);
         playerCard.addView(controls);
         if (now.duration > 0) {
             SeekBar seek = new SeekBar(this);
@@ -197,7 +197,7 @@ public final class LibraryActivity extends Activity {
                             if (Math.abs(dx) >= dp(56) && Math.abs(dx) > 1.5f * Math.abs(dy)) {
                                 boolean forward = view.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL ? dx > 0 : dx < 0;
                                 startService(new Intent(LibraryActivity.this, PlaybackService.class)
-                                    .setAction(PlaybackService.SKIP).putExtra("offset", forward ? 30000 : -15000));
+                                    .setAction(PlaybackService.SKIP).putExtra("offset", forward ? SkipTarget.FORWARD : SkipTarget.BACK));
                             }
                         }
                         tracking = false;

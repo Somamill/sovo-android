@@ -54,8 +54,10 @@ public final class PlaybackService extends Service {
             @Override public void onPlay() { play(); }
             @Override public void onPause() { pause(); }
             @Override public void onStop() { stopSelf(); }
-            @Override public void onFastForward() { jump(current() + 30000); }
-            @Override public void onRewind() { jump(current() - 15000); }
+            @Override public void onFastForward() { skip(SkipTarget.FORWARD); }
+            @Override public void onRewind() { skip(SkipTarget.BACK); }
+            @Override public void onSkipToNext() { skip(SkipTarget.FORWARD); }
+            @Override public void onSkipToPrevious() { skip(SkipTarget.BACK); }
             @Override public void onSeekTo(long position) { jump((int) position); }
         });
         session.setActive(true);
@@ -78,29 +80,30 @@ public final class PlaybackService extends Service {
                 save();
                 book = next;
                 track = Math.min(books.track(next.id), next.tracks.size() - 1);
-                load(books.position(next.id));
+                load(books.position(next.id), true);
             }
         } else if (TOGGLE.equals(action)) {
             if (playing() || wantsPlay) pause(); else play();
         } else if (STOP.equals(action)) stopSelf();
         else if (SEEK.equals(action)) jump(intent.getIntExtra("position", 0));
-        else if (SKIP.equals(action)) jump(current() + intent.getIntExtra("offset", 0));
+        else if (SKIP.equals(action)) skip(intent.getIntExtra("offset", 0));
         return START_NOT_STICKY;
     }
 
-    private void load(int saved) {
+    private void load(int saved, boolean autoplay) {
         releasePlayer();
         position = saved;
         ready = false;
         end = false;
-        wantsPlay = true;
+        wantsPlay = autoplay;
         publish();
-        enterForeground();
+        if (autoplay) enterForeground();
         player = new MediaPlayer();
         player.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK);
         player.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
         player.setOnPreparedListener(mp -> {
+            if (mp != player) return;
             ready = true;
             if (position >= mp.getDuration()) position = 0;
             mp.seekTo(position);
@@ -108,10 +111,11 @@ public final class PlaybackService extends Service {
             else publish();
         });
         player.setOnCompletionListener(mp -> {
+            if (mp != player) return;
             if (track + 1 < book.tracks.size()) {
                 track++;
                 books.save(book.id, track, 0);
-                load(0);
+                load(0, true);
             } else {
                 end = true;
                 position = 0;
@@ -119,7 +123,10 @@ public final class PlaybackService extends Service {
                 pause();
             }
         });
-        player.setOnErrorListener((mp, what, extra) -> { failed(); return true; });
+        player.setOnErrorListener((mp, what, extra) -> {
+            if (mp == player) failed();
+            return true;
+        });
         try {
             player.setDataSource(this, book.tracks.get(track));
             player.prepareAsync();
@@ -140,7 +147,7 @@ public final class PlaybackService extends Service {
         wantsPlay = true;
         if (end) {
             track = 0;
-            load(0);
+            load(0, true);
             return;
         }
         enterForeground();
@@ -169,6 +176,19 @@ public final class PlaybackService extends Service {
     private boolean playing() { return ready && player != null && player.isPlaying(); }
     private int current() { return ready && player != null ? player.getCurrentPosition() : position; }
 
+    private void skip(int offset) {
+        if (!ready || end) return;
+        SkipTarget target = SkipTarget.from(track, book.tracks.size(), current(), player.getDuration(), offset);
+        if (target.track == track) {
+            jump(target.position);
+            return;
+        }
+        boolean autoplay = playing();
+        track = target.track;
+        books.save(book.id, track, target.position);
+        load(target.position, autoplay);
+    }
+
     private void jump(int next) {
         if (!ready || end) return;
         position = Math.max(0, Math.min(next, player.getDuration() - 1));
@@ -195,10 +215,10 @@ public final class PlaybackService extends Service {
         return new Notification.Builder(this, "playback").setSmallIcon(android.R.drawable.ic_media_play)
             .setContentTitle(book.title).setContentIntent(content).setOnlyAlertOnce(true)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
-            .addAction(new Notification.Action.Builder(android.R.drawable.ic_media_rew, getString(R.string.back), serviceAction(SKIP, 1, -15000)).build())
+            .addAction(new Notification.Action.Builder(android.R.drawable.ic_media_rew, getString(R.string.back), serviceAction(SKIP, 1, SkipTarget.BACK)).build())
             .addAction(new Notification.Action.Builder(playing() ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play,
                 getString(playing() ? R.string.pause : R.string.play), serviceAction(TOGGLE, 2, 0)).build())
-            .addAction(new Notification.Action.Builder(android.R.drawable.ic_media_ff, getString(R.string.forward), serviceAction(SKIP, 3, 30000)).build())
+            .addAction(new Notification.Action.Builder(android.R.drawable.ic_media_ff, getString(R.string.forward), serviceAction(SKIP, 3, SkipTarget.FORWARD)).build())
             .setDeleteIntent(serviceAction(STOP, 4, 0))
             .setStyle(new Notification.MediaStyle().setMediaSession(session.getSessionToken()).setShowActionsInCompactView(0, 1, 2))
             .build();
@@ -225,6 +245,7 @@ public final class PlaybackService extends Service {
                 .putLong(MediaMetadata.METADATA_KEY_DURATION, next.duration).build());
             session.setPlaybackState(new PlaybackState.Builder()
                 .setActions(PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE |
+                    PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS |
                     PlaybackState.ACTION_STOP | PlaybackState.ACTION_SEEK_TO | PlaybackState.ACTION_FAST_FORWARD | PlaybackState.ACTION_REWIND)
                 .setState(next.playing ? PlaybackState.STATE_PLAYING : wantsPlay ? PlaybackState.STATE_BUFFERING : PlaybackState.STATE_PAUSED,
                     next.position, next.playing ? 1 : 0).build());
