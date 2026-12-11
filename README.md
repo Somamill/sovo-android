@@ -20,7 +20,9 @@ Supports Android 8.0 and newer. Android's built-in audio decoders determine whic
 
 ## Build
 
-Use JDK 17, Android SDK Platform 35, Android Build Tools 35.0.1, and zip. Set `ANDROID_HOME` to your SDK if it is outside the default macOS path. Run `./build.sh` to generate `build/sovo-android-unsigned.apk`. For signing, set `SOVO_ANDROID_KEYSTORE` and `SOVO_ANDROID_STORE_PASS_FILE` to protected files for an existing signing key named `sovo`, then rerun the script to produce `build/sovo-android.apk`. Keep the signing key private and back it up. Upgrades must be signed with the same key.
+Use JDK 17, Android SDK Platform 36, Android Build Tools 36.0.0, zip and unzip. Set `ANDROID_HOME` to your SDK if it is outside the default macOS path. Run `./build.sh` to generate `build/sovo-android-unsigned.apk`. For signing, set `SOVO_ANDROID_KEYSTORE` and `SOVO_ANDROID_STORE_PASS_FILE` to protected files for an existing signing key named `sovo`, then rerun the script to produce `build/sovo-android.apk`. Keep the signing key private and back it up. Upgrades must be signed with the same key.
+
+To build a Play App Bundle, point `BUNDLETOOL_JAR` to the [official bundletool release](https://github.com/google/bundletool/releases/tag/1.18.3) and run `bash build.sh aab`. This validates the unsigned bundle and writes `build/sovo-android-unsigned.aab` for signing with the Play upload key.
 
 To install a signed build over USB, enable Android USB debugging, authorize your computer, and run `adb install -r build/sovo-android.apk`. The APK is also installable from its GitHub Release via Android's package installer.
 
@@ -34,4 +36,4 @@ The Android app has a foreground playback service and a scrollable Library. The 
 
 - **Resume on a phone and BOOX.** Import a DRM-free audiobook, seek into the second chapter, lock, interrupt audio focus, and restart the process. Check that the same book and position return, that audio plays once, and that Library re-selection preserves playback.
 - **Offline import.** Try an unavailable provider, revoked folder access and insufficient space. After access or storage returns, retry once. Expect one playable local copy and a clear recovery action. [Android product flow](PRODUCT_FLOW.md)
-- **Playback cost.** Measure idle wakeups while paused and time to resume from the notification. Exercise the candidate’s speed, bookmark and sleep controls before moving on to the [Play bundle](https://github.com/Somamill/sovo-android/pull/2). Keep the proposed ads experiment test-only and the BOOX listening experience ad-free.
+- **Playback cost.** Measure idle wakeups while paused and time to resume from the notification. Exercise the candidate’s speed, bookmark and sleep controls on a phone and BOOX device. Keep the proposed ads experiment test-only and the BOOX listening experience ad-free.
