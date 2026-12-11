@@ -36,7 +36,12 @@ final class SpeechClarity {
     }
 
     void release() {
-        if (effect != null) {
+        if (effect == null) return;
+        try {
+            if (effect.hasControl()) effect.setEnabled(false);
+        } catch (RuntimeException unavailable) {
+            // A disconnected audio route can invalidate the effect before the player closes.
+        } finally {
             effect.release();
             effect = null;
         }
