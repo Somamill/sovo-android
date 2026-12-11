@@ -13,5 +13,5 @@
     <string name="import_error">Impossible d’importer ce dossier.</string>
     <string name="no_audio">Ce dossier ne contient aucun fichier audio compatible.</string>
     <string name="speech_clarity">Clarté de la voix</string>
-    <string name="clarity_unavailable">La clarté de la voix est indisponible pour cet enregistrement.</string>
+    <string name="clarity_unavailable">La clarté de la voix est indisponible sur cette sortie audio.</string>
 </resources>

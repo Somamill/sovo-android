@@ -13,5 +13,5 @@
     <string name="import_error">Не удалось импортировать эту папку.</string>
     <string name="no_audio">В этой папке нет поддерживаемых аудиофайлов.</string>
     <string name="speech_clarity">Чёткость речи</string>
-    <string name="clarity_unavailable">Для этой записи функция чёткости речи недоступна.</string>
+    <string name="clarity_unavailable">Для этого аудиовыхода функция чёткости речи недоступна.</string>
 </resources>

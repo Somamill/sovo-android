@@ -13,5 +13,5 @@
     <string name="import_error">This folder could not be imported.</string>
     <string name="no_audio">No supported audio files in this folder.</string>
     <string name="speech_clarity">Speech clarity</string>
-    <string name="clarity_unavailable">Speech clarity is unavailable for this audio.</string>
+    <string name="clarity_unavailable">Speech clarity is unavailable on this audio output.</string>
 </resources>

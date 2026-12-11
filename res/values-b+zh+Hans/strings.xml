@@ -13,5 +13,5 @@
     <string name="import_error">无法导入此文件夹。</string>
     <string name="no_audio">此文件夹中没有受支持的音频文件。</string>
     <string name="speech_clarity">人声清晰度</string>
-    <string name="clarity_unavailable">此音频无法使用人声清晰度功能。</string>
+    <string name="clarity_unavailable">当前音频输出不支持人声清晰度。</string>
 </resources>

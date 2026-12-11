@@ -1,59 +1,81 @@
 package dev.sovo.player;
 
+import android.annotation.TargetApi;
 import android.media.audiofx.AudioEffect;
+import android.media.audiofx.DynamicsProcessing;
 import android.media.audiofx.Equalizer;
+import android.os.Build;
 
-/** One optional equalizer on the active player's audio session. */
+/** An optional effect on this player's session. Unsupported routes keep the original audio. */
 final class SpeechClarity {
-    private Equalizer effect;
-
-    boolean enable(int sessionId) {
-        if (effect != null) return true;
-        if (sessionId <= 0) return false;
-        Equalizer candidate = null;
-        try {
-            candidate = new Equalizer(0, sessionId);
-            if (!candidate.hasControl()) return false;
-            short[] range = candidate.getBandLevelRange();
-            if (range[0] >= 0 || range[1] < 0) return false;
-            boolean shaped = false;
-            short count = candidate.getNumberOfBands();
-            for (short band = 0; band < count; band++) {
-                short level = levelFor(candidate.getCenterFreq(band), range[0]);
-                candidate.setBandLevel(band, level);
-                shaped |= level < 0;
+    static AudioEffect attach(int sessionId) {
+        if (sessionId <= 0) return null;
+        if (Build.VERSION.SDK_INT >= 28) {
+            try {
+                AudioEffect effect = Dynamics.attach(sessionId);
+                if (effect != null) return effect;
+            } catch (RuntimeException unavailable) {
+                // The Android version supports the API; the device may lack its effect engine.
             }
-            if (!shaped || candidate.setEnabled(true) != AudioEffect.SUCCESS) return false;
-            effect = candidate;
-            candidate = null;
-            return true;
-        } catch (RuntimeException unavailable) {
-            // Some devices or output routes do not provide a session equalizer.
-            return false;
-        } finally {
-            if (candidate != null) candidate.release();
         }
+        Equalizer eq = null;
+        try {
+            eq = new Equalizer(0, sessionId);
+            short[] limits = eq.getBandLevelRange();
+            if (!eq.hasControl() || !SpeechProfile.supportsCuts(limits[0], limits[1])) {
+                eq.release();
+                return null;
+            }
+            boolean cuts = false;
+            for (short b = 0; b < eq.getNumberOfBands(); b++) {
+                short level = SpeechProfile.basicLevel(eq.getCenterFreq(b) / 1000, limits[0], limits[1]);
+                eq.setBandLevel(b, level);
+                cuts |= level < 0;
+            }
+            if (cuts && eq.setEnabled(true) == AudioEffect.SUCCESS) return eq;
+        } catch (RuntimeException unavailable) {
+            // No usable equalizer for this session. Continue playing dry.
+        }
+        release(eq);
+        return null;
     }
 
-    void release() {
+    static void release(AudioEffect effect) {
         if (effect == null) return;
         try {
-            if (effect.hasControl()) effect.setEnabled(false);
+            if (effect.hasControl() && effect.getEnabled()) effect.setEnabled(false);
         } catch (RuntimeException unavailable) {
-            // A disconnected audio route can invalidate the effect before the player closes.
+            // Disconnecting the audio route can invalidate the effect before the player closes.
         } finally {
             effect.release();
-            effect = null;
         }
     }
 
-    boolean enabled() { return effect != null; }
-
-    // Equalizer frequencies are millihertz, levels are millibels. Keep voice bands at unity.
-    static short levelFor(int centerMilliHz, short minimum) {
-        double hz = centerMilliHz / 1000.0;
-        double bass = Math.max(0, Math.min(1, (500 - hz) / 350));
-        double hiss = Math.max(0, Math.min(1, (hz - 4000) / 5000));
-        return (short) Math.max(minimum, Math.round(-600 * bass - 350 * hiss));
+    @TargetApi(28)
+    private static final class Dynamics {
+        static AudioEffect attach(int sessionId) {
+            int bands = SpeechProfile.bandCount();
+            DynamicsProcessing.Eq eq = new DynamicsProcessing.Eq(true, true, bands);
+            for (int b = 0; b < bands; b++) {
+                eq.setBand(b, new DynamicsProcessing.EqBand(true, SpeechProfile.cutoff(b), SpeechProfile.gain(b)));
+            }
+            DynamicsProcessing.Config config = new DynamicsProcessing.Config.Builder(
+                DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION, 2, true, bands, false, 0, false, 0, true)
+                .setPreEqAllChannelsTo(eq)
+                .setLimiterAllChannelsTo(new DynamicsProcessing.Limiter(
+                    true, true, 0, 1f, 90f, 20f, SpeechProfile.LIMIT_DB, 0f))
+                .build();
+            DynamicsProcessing effect = new DynamicsProcessing(0, sessionId, config);
+            try {
+                if (effect.setEnabled(true) == AudioEffect.SUCCESS) return effect;
+            } catch (RuntimeException unavailable) {
+                release(effect);
+                throw unavailable;
+            }
+            release(effect);
+            return null;
+        }
     }
+
+    private SpeechClarity() {}
 }

@@ -13,5 +13,5 @@
     <string name="import_error">Folder ini tidak dapat diimpor.</string>
     <string name="no_audio">Tidak ada file audio yang didukung di folder ini.</string>
     <string name="speech_clarity">Kejernihan suara</string>
-    <string name="clarity_unavailable">Kejernihan suara tidak tersedia untuk audio ini.</string>
+    <string name="clarity_unavailable">Kejernihan suara tidak tersedia pada keluaran audio ini.</string>
 </resources>

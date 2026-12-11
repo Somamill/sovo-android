@@ -23,7 +23,10 @@ public final class LibraryActivity extends Activity {
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private Books books;
     private LinearLayout playerCard;
-    private String lastRender = "";
+    private PlaybackService.State lastLayout;
+    private Button playControl;
+    private Switch clarityControl;
+    private TextView clarityStatus;
     private SeekBar playbackSeek;
     private boolean seeking;
     private final Runnable refresh = new Runnable() {
@@ -113,7 +116,7 @@ public final class LibraryActivity extends Activity {
 
         playerCard = column();
         page.addView(playerCard);
-        lastRender = "";
+        lastLayout = null;
         renderPlayer();
         TextView library = label(getString(R.string.library), 22, true);
         if (Build.VERSION.SDK_INT >= 28) library.setAccessibilityHeading(true);
@@ -131,8 +134,15 @@ public final class LibraryActivity extends Activity {
 
     private void renderPlayer() {
         PlaybackService.State now = PlaybackService.snapshot();
-        String key = now.id + ":" + now.chapter + ":" + now.playing + ":" + now.duration + ":" + now.clarityUnavailable;
-        if (key.equals(lastRender)) {
+        if (lastLayout != null && Objects.equals(lastLayout.id, now.id)
+                && lastLayout.chapter == now.chapter && lastLayout.duration == now.duration) {
+            if (playControl != null && now.playing != lastLayout.playing)
+                playControl.setText(now.playing ? R.string.pause : R.string.play);
+            if (clarityControl != null && clarityControl.isChecked() != now.clarityEnabled)
+                clarityControl.setChecked(now.clarityEnabled);
+            if (clarityStatus != null && lastLayout.clarityUnavailable != now.clarityUnavailable)
+                clarityStatus.setVisibility(now.clarityUnavailable ? View.VISIBLE : View.GONE);
+            lastLayout = now;
             if (playbackSeek != null && !seeking) {
                 int position = PlaybackService.playbackPosition();
                 int step = now.playing ? 5000 : 1;
@@ -142,7 +152,10 @@ public final class LibraryActivity extends Activity {
         }
         playbackSeek = null;
         seeking = false;
-        lastRender = key;
+        lastLayout = now;
+        playControl = null;
+        clarityControl = null;
+        clarityStatus = null;
         playerCard.removeAllViews();
         if (now.id == null) return;
         playerCard.addView(label(getString(R.string.player), 22, true));
@@ -153,13 +166,12 @@ public final class LibraryActivity extends Activity {
         playerCard.addView(label(getString(R.string.chapter, now.chapter, now.count), 15, false));
         LinearLayout controls = new LinearLayout(this);
         addControl(controls, R.string.back, PlaybackService.SKIP, SkipTarget.BACK);
-        addControl(controls, now.playing ? R.string.pause : R.string.play, PlaybackService.TOGGLE, 0);
+        playControl = addControl(controls, now.playing ? R.string.pause : R.string.play, PlaybackService.TOGGLE, 0);
         addControl(controls, R.string.forward, PlaybackService.SKIP, SkipTarget.FORWARD);
         playerCard.addView(controls);
         if (now.duration > 0) {
             SeekBar seek = new SeekBar(this);
             playbackSeek = seek;
-            seek.setMinHeight(dp(48));
             seek.setMax(now.duration);
             seek.setProgress(PlaybackService.playbackPosition());
             seek.setContentDescription(getString(R.string.position));
@@ -173,18 +185,19 @@ public final class LibraryActivity extends Activity {
                     seekTo(bar.getProgress());
                 }
             });
-            playerCard.addView(seek);
-
-            Switch clarity = new Switch(this);
-            clarity.setText(now.clarityUnavailable ? R.string.clarity_unavailable : R.string.speech_clarity);
-            clarity.setTextColor(INK);
-            clarity.setMinHeight(dp(48));
-            clarity.setEnabled(!now.clarityUnavailable);
-            clarity.setChecked(now.clarity);
-            clarity.setOnCheckedChangeListener((button, enabled) -> startService(
-                new Intent(this, PlaybackService.class).setAction(PlaybackService.CLARITY)
-                    .putExtra("id", now.id).putExtra("enabled", enabled)));
-            playerCard.addView(clarity);
+            playerCard.addView(seek, new LinearLayout.LayoutParams(-1, dp(48)));
+            clarityControl = new Switch(this);
+            clarityControl.setText(R.string.speech_clarity);
+            clarityControl.setMinHeight(dp(48));
+            clarityControl.setChecked(now.clarityEnabled);
+            clarityControl.setOnClickListener(view -> startService(new Intent(this, PlaybackService.class)
+                .setAction(PlaybackService.SPEECH_CLARITY).putExtra("id", now.id)
+                .putExtra("enabled", ((Switch) view).isChecked())));
+            playerCard.addView(clarityControl);
+            clarityStatus = label(getString(R.string.clarity_unavailable), 15, false);
+            clarityStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            clarityStatus.setVisibility(now.clarityUnavailable ? View.VISIBLE : View.GONE);
+            playerCard.addView(clarityStatus);
         }
     }
 
@@ -228,11 +241,12 @@ public final class LibraryActivity extends Activity {
         });
     }
 
-    private void addControl(LinearLayout row, int label, String action, int offset) {
+    private Button addControl(LinearLayout row, int label, String action, int offset) {
         Button control = button(getString(label), action.equals(PlaybackService.TOGGLE));
         control.setOnClickListener(v -> startService(new Intent(this, PlaybackService.class)
             .setAction(action).putExtra("offset", offset)));
         row.addView(control, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        return control;
     }
 
     @Override protected void onActivityResult(int request, int result, Intent data) {
