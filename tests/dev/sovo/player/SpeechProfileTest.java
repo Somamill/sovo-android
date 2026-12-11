@@ -6,10 +6,19 @@ public final class SpeechProfileTest {
     }
 
     public static void main(String[] args) {
+        if (args.length == 1 && args[0].equals("--reference-settings")) {
+            System.out.println(SpeechProfile.bandCount());
+            for (int i = 0; i < SpeechProfile.bandCount(); i++)
+                System.out.println(SpeechProfile.cutoff(i) + " " + SpeechProfile.gain(i));
+            System.out.println(SpeechProfile.LIMIT_DB + " " + SpeechProfile.OUTPUT_TRIM_DB);
+            return;
+        }
         int previousCutoff = 0;
         for (int i = 0; i < SpeechProfile.bandCount(); i++) {
             check(SpeechProfile.cutoff(i) > previousCutoff, "cutoffs must increase");
             check(Float.isFinite(SpeechProfile.gain(i)), "gain must be finite");
+            check(SpeechProfile.gain(i) + SpeechProfile.OUTPUT_TRIM_DB <= -1f,
+                "full-scale speech-band signals need headroom even before the limiter responds");
             previousCutoff = SpeechProfile.cutoff(i);
         }
         check(previousCutoff >= 20000, "full audible band covered");
