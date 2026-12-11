@@ -22,6 +22,10 @@ final class SpeechClarity {
         try {
             eq = new Equalizer(0, sessionId);
             short[] limits = eq.getBandLevelRange();
+            if (!eq.hasControl() || !SpeechProfile.supportsCuts(limits[0], limits[1])) {
+                eq.release();
+                return null;
+            }
             boolean cuts = false;
             for (short b = 0; b < eq.getNumberOfBands(); b++) {
                 short level = SpeechProfile.basicLevel(eq.getCenterFreq(b) / 1000, limits[0], limits[1]);
@@ -37,7 +41,14 @@ final class SpeechClarity {
     }
 
     static void release(AudioEffect effect) {
-        if (effect != null) effect.release();
+        if (effect == null) return;
+        try {
+            if (effect.hasControl() && effect.getEnabled()) effect.setEnabled(false);
+        } catch (RuntimeException unavailable) {
+            // Disconnecting the audio route can invalidate the effect before the player closes.
+        } finally {
+            effect.release();
+        }
     }
 
     @TargetApi(28)

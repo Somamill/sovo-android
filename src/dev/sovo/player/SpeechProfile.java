@@ -12,6 +12,10 @@ final class SpeechProfile {
     static int cutoff(int band) { return CUTOFFS[band]; }
     static float gain(int band) { return GAINS[band]; }
 
+    static boolean supportsCuts(short minimum, short maximum) {
+        return minimum < 0 && maximum >= 0;
+    }
+
     /** A basic equalizer has no limiter. Leave its strongest band at unity. */
     static short basicLevel(int centerHz, short minimum, short maximum) {
         int band = 0;

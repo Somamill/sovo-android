@@ -26,6 +26,7 @@ public final class LibraryActivity extends Activity {
     private PlaybackService.State lastLayout;
     private Button playControl;
     private Switch clarityControl;
+    private TextView clarityStatus;
     private SeekBar playbackSeek;
     private boolean seeking;
     private final Runnable refresh = new Runnable() {
@@ -139,6 +140,8 @@ public final class LibraryActivity extends Activity {
                 playControl.setText(now.playing ? R.string.pause : R.string.play);
             if (clarityControl != null && clarityControl.isChecked() != now.clarityEnabled)
                 clarityControl.setChecked(now.clarityEnabled);
+            if (clarityStatus != null && lastLayout.clarityUnavailable != now.clarityUnavailable)
+                clarityStatus.setVisibility(now.clarityUnavailable ? View.VISIBLE : View.GONE);
             lastLayout = now;
             if (playbackSeek != null && !seeking) {
                 int position = PlaybackService.playbackPosition();
@@ -152,6 +155,7 @@ public final class LibraryActivity extends Activity {
         lastLayout = now;
         playControl = null;
         clarityControl = null;
+        clarityStatus = null;
         playerCard.removeAllViews();
         if (now.id == null) return;
         playerCard.addView(label(getString(R.string.player), 22, true));
@@ -168,7 +172,6 @@ public final class LibraryActivity extends Activity {
         if (now.duration > 0) {
             SeekBar seek = new SeekBar(this);
             playbackSeek = seek;
-            seek.setMinHeight(dp(48));
             seek.setMax(now.duration);
             seek.setProgress(PlaybackService.playbackPosition());
             seek.setContentDescription(getString(R.string.position));
@@ -182,7 +185,7 @@ public final class LibraryActivity extends Activity {
                     seekTo(bar.getProgress());
                 }
             });
-            playerCard.addView(seek);
+            playerCard.addView(seek, new LinearLayout.LayoutParams(-1, dp(48)));
             clarityControl = new Switch(this);
             clarityControl.setText(R.string.speech_clarity);
             clarityControl.setMinHeight(dp(48));
@@ -191,6 +194,10 @@ public final class LibraryActivity extends Activity {
                 .setAction(PlaybackService.SPEECH_CLARITY).putExtra("id", now.id)
                 .putExtra("enabled", ((Switch) view).isChecked())));
             playerCard.addView(clarityControl);
+            clarityStatus = label(getString(R.string.clarity_unavailable), 15, false);
+            clarityStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            clarityStatus.setVisibility(now.clarityUnavailable ? View.VISIBLE : View.GONE);
+            playerCard.addView(clarityStatus);
         }
     }
 

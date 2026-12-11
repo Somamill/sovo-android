@@ -23,6 +23,7 @@ public final class PlaybackService extends Service {
     private MediaPlayer player;
     private MediaSession session;
     private AudioEffect clarity;
+    private boolean clarityUnavailable;
     private AudioManager audio;
     private AudioFocusRequest focus;
     private Books.Book book;
@@ -35,7 +36,7 @@ public final class PlaybackService extends Service {
     static final class State {
         String id, title;
         int chapter, count, position, duration;
-        boolean playing, clarityEnabled;
+        boolean playing, clarityEnabled, clarityUnavailable;
     }
     private static volatile State state = new State();
     private static PlaybackService active;
@@ -90,7 +91,6 @@ public final class PlaybackService extends Service {
                 boolean enabled = intent.getBooleanExtra("enabled", false);
                 setClarity(enabled);
                 if (!enabled || clarity != null) books.setSpeechClarity(book.id, enabled);
-                else android.widget.Toast.makeText(this, R.string.clarity_unavailable, android.widget.Toast.LENGTH_SHORT).show();
                 publish();
             }
         } else if (TOGGLE.equals(action)) {
@@ -257,6 +257,7 @@ public final class PlaybackService extends Service {
             next.duration = ready ? player.getDuration() : 0;
             next.playing = playing();
             next.clarityEnabled = clarity != null;
+            next.clarityUnavailable = clarityUnavailable;
             session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, book.title)
                 .putLong(MediaMetadata.METADATA_KEY_DURATION, next.duration).build());
             session.setPlaybackState(new PlaybackState.Builder()
@@ -273,9 +274,11 @@ public final class PlaybackService extends Service {
     private void setClarity(boolean enabled) {
         if (enabled && clarity == null) {
             clarity = SpeechClarity.attach(player.getAudioSessionId());
+            clarityUnavailable = clarity == null;
         } else if (!enabled) {
             SpeechClarity.release(clarity);
             clarity = null;
+            clarityUnavailable = false;
         }
     }
 

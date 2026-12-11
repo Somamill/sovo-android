@@ -6,6 +6,9 @@ public final class SpeechProfileTest {
     }
 
     public static void main(String[] args) {
+        check(SpeechProfile.supportsCuts((short)-500, (short)0), "cut-only equalizer includes unity");
+        check(!SpeechProfile.supportsCuts((short)0, (short)500), "boost-only equalizer lacks cuts");
+        check(!SpeechProfile.supportsCuts((short)-500, (short)-100), "equalizer cannot preserve unity");
         if (args.length == 1 && args[0].equals("--reference-settings")) {
             System.out.println(SpeechProfile.bandCount());
             for (int i = 0; i < SpeechProfile.bandCount(); i++)
