@@ -133,9 +133,10 @@ public final class LibraryActivity extends Activity {
         PlaybackService.State now = PlaybackService.snapshot();
         String key = now.id + ":" + now.chapter + ":" + now.playing + ":" + now.duration;
         if (key.equals(lastRender)) {
-            if (playbackSeek != null && !seeking && now.playing) {
+            if (playbackSeek != null && !seeking) {
                 int position = PlaybackService.playbackPosition();
-                if (position / 5000 != playbackSeek.getProgress() / 5000) playbackSeek.setProgress(position);
+                int step = now.playing ? 5000 : 1;
+                if (position / step != playbackSeek.getProgress() / step) playbackSeek.setProgress(position);
             }
             return;
         }
@@ -158,20 +159,27 @@ public final class LibraryActivity extends Activity {
         if (now.duration > 0) {
             SeekBar seek = new SeekBar(this);
             playbackSeek = seek;
+            seek.setMinHeight(dp(48));
             seek.setMax(now.duration);
             seek.setProgress(PlaybackService.playbackPosition());
             seek.setContentDescription(getString(R.string.position));
             seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-                @Override public void onProgressChanged(SeekBar bar, int value, boolean user) {}
+                @Override public void onProgressChanged(SeekBar bar, int value, boolean user) {
+                    if (user && !seeking) seekTo(value);
+                }
                 @Override public void onStartTrackingTouch(SeekBar bar) { seeking = true; }
                 @Override public void onStopTrackingTouch(SeekBar bar) {
                     seeking = false;
-                    startService(new Intent(LibraryActivity.this, PlaybackService.class).setAction(PlaybackService.SEEK)
-                        .putExtra("position", bar.getProgress()));
+                    seekTo(bar.getProgress());
                 }
             });
             playerCard.addView(seek);
         }
+    }
+
+    private void seekTo(int position) {
+        startService(new Intent(this, PlaybackService.class).setAction(PlaybackService.SEEK)
+            .putExtra("position", position));
     }
 
     private void enableTitleSwipe(TextView title) {
@@ -250,28 +258,22 @@ public final class LibraryActivity extends Activity {
     }
 
     private static final Pattern AUDIO = Pattern.compile(".*\\.(mp3|m4b|m4a|aac|ogg|opus|flac|wav)$", Pattern.CASE_INSENSITIVE);
-    private static final Pattern TOKENS = Pattern.compile("[0-9]+|[^0-9]+");
+    private static final class Entry {
+        final String id, name, mimeType;
+        final ChapterOrder order;
 
-    private static int natural(String left, String right) {
-        java.util.regex.Matcher a = TOKENS.matcher(left), b = TOKENS.matcher(right);
-        while (a.find() && b.find()) {
-            String x = a.group(), y = b.group();
-            int order;
-            if (Character.isDigit(x.charAt(0)) && Character.isDigit(y.charAt(0))) {
-                x = x.replaceFirst("^0+(?!$)", "");
-                y = y.replaceFirst("^0+(?!$)", "");
-                order = Integer.compare(x.length(), y.length());
-                if (order == 0) order = x.compareTo(y);
-            } else order = x.compareToIgnoreCase(y);
-            if (order != 0) return order;
+        Entry(String id, String name, String mimeType) {
+            this.id = id;
+            this.name = name;
+            this.mimeType = mimeType;
+            this.order = new ChapterOrder(name);
         }
-        return left.compareToIgnoreCase(right);
     }
 
     private void scan(Uri tree, String id, List<Uri> tracks, int depth, int[] count) {
         if (depth > 12) throw new IllegalArgumentException();
         Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, id);
-        List<String[]> entries = new ArrayList<>();
+        List<Entry> entries = new ArrayList<>();
         try (Cursor cursor = getContentResolver().query(children, new String[]{
             DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME,
             DocumentsContract.Document.COLUMN_MIME_TYPE}, null, null, null)) {
@@ -279,13 +281,13 @@ public final class LibraryActivity extends Activity {
             while (cursor.moveToNext()) {
                 if (++count[0] > 5000) throw new IllegalArgumentException();
                 String name = cursor.getString(1);
-                if (name != null && !name.startsWith(".")) entries.add(new String[]{cursor.getString(0), name, cursor.getString(2)});
+                if (name != null && !name.startsWith(".")) entries.add(new Entry(cursor.getString(0), name, cursor.getString(2)));
             }
         }
-        entries.sort((a, b) -> natural(a[1], b[1]));
-        for (String[] entry : entries) {
-            if (DocumentsContract.Document.MIME_TYPE_DIR.equals(entry[2])) scan(tree, entry[0], tracks, depth + 1, count);
-            else if (AUDIO.matcher(entry[1]).matches()) tracks.add(DocumentsContract.buildDocumentUriUsingTree(tree, entry[0]));
+        entries.sort((a, b) -> a.order.compareTo(b.order));
+        for (Entry entry : entries) {
+            if (DocumentsContract.Document.MIME_TYPE_DIR.equals(entry.mimeType)) scan(tree, entry.id, tracks, depth + 1, count);
+            else if (AUDIO.matcher(entry.name).matches()) tracks.add(DocumentsContract.buildDocumentUriUsingTree(tree, entry.id));
         }
     }
 }
