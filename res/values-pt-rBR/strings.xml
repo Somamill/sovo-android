@@ -12,4 +12,6 @@
     <string name="playback_error">Não foi possível reproduzir este arquivo de áudio.</string>
     <string name="import_error">Não foi possível importar esta pasta.</string>
     <string name="no_audio">Esta pasta não contém arquivos de áudio compatíveis.</string>
+    <string name="speech_clarity">Clareza da voz</string>
+    <string name="clarity_unavailable">A clareza da voz não está disponível para este áudio.</string>
 </resources>

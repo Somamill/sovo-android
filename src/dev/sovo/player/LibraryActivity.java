@@ -131,7 +131,7 @@ public final class LibraryActivity extends Activity {
 
     private void renderPlayer() {
         PlaybackService.State now = PlaybackService.snapshot();
-        String key = now.id + ":" + now.chapter + ":" + now.playing + ":" + now.duration;
+        String key = now.id + ":" + now.chapter + ":" + now.playing + ":" + now.duration + ":" + now.clarityUnavailable;
         if (key.equals(lastRender)) {
             if (playbackSeek != null && !seeking) {
                 int position = PlaybackService.playbackPosition();
@@ -174,6 +174,17 @@ public final class LibraryActivity extends Activity {
                 }
             });
             playerCard.addView(seek);
+
+            Switch clarity = new Switch(this);
+            clarity.setText(now.clarityUnavailable ? R.string.clarity_unavailable : R.string.speech_clarity);
+            clarity.setTextColor(INK);
+            clarity.setMinHeight(dp(48));
+            clarity.setEnabled(!now.clarityUnavailable);
+            clarity.setChecked(now.clarity);
+            clarity.setOnCheckedChangeListener((button, enabled) -> startService(
+                new Intent(this, PlaybackService.class).setAction(PlaybackService.CLARITY)
+                    .putExtra("id", now.id).putExtra("enabled", enabled)));
+            playerCard.addView(clarity);
         }
     }
 

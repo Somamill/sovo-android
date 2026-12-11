@@ -12,4 +12,6 @@
     <string name="playback_error">This audio file could not be played.</string>
     <string name="import_error">This folder could not be imported.</string>
     <string name="no_audio">No supported audio files in this folder.</string>
+    <string name="speech_clarity">Speech clarity</string>
+    <string name="clarity_unavailable">Speech clarity is unavailable for this audio.</string>
 </resources>

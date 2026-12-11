@@ -8,6 +8,9 @@ import android.os.*;
 
 public final class PlaybackService extends Service {
     public static final String OPEN = "open", TOGGLE = "toggle", SKIP = "skip", STOP = "stop", SEEK = "seek";
+    static final String CLARITY = "speechClarity";
+    private final SpeechClarity clarity = new SpeechClarity();
+    private boolean clarityUnavailable;
     private static final int NOTICE = 1;
     private final Handler clock = new Handler(Looper.getMainLooper());
     private final Runnable checkpoint = new Runnable() {
@@ -31,7 +34,7 @@ public final class PlaybackService extends Service {
     static final class State {
         String id, title;
         int chapter, count, position, duration;
-        boolean playing;
+        boolean playing, clarity, clarityUnavailable;
     }
     private static volatile State state = new State();
     private static PlaybackService active;
@@ -85,6 +88,14 @@ public final class PlaybackService extends Service {
         } else if (TOGGLE.equals(action)) {
             if (playing() || wantsPlay) pause(); else play();
         } else if (STOP.equals(action)) stopSelf();
+        else if (CLARITY.equals(action) && ready && book != null
+                && book.id.equals(intent.getStringExtra("id"))) {
+            boolean enabled = intent.getBooleanExtra("enabled", false);
+            configureClarity(enabled);
+            if (!clarityUnavailable) getSharedPreferences("playback", MODE_PRIVATE).edit()
+                .putBoolean(CLARITY, enabled).apply();
+            publish();
+        }
         else if (SEEK.equals(action)) jump(intent.getIntExtra("position", 0));
         else if (SKIP.equals(action)) skip(intent.getIntExtra("offset", 0));
         return START_NOT_STICKY;
@@ -105,6 +116,7 @@ public final class PlaybackService extends Service {
         player.setOnPreparedListener(mp -> {
             if (mp != player) return;
             ready = true;
+            configureClarity(getSharedPreferences("playback", MODE_PRIVATE).getBoolean(CLARITY, false));
             if (position >= mp.getDuration()) position = 0;
             mp.seekTo(position);
             if (wantsPlay) play();
@@ -241,6 +253,8 @@ public final class PlaybackService extends Service {
             next.position = current();
             next.duration = ready ? player.getDuration() : 0;
             next.playing = playing();
+            next.clarity = clarity.enabled();
+            next.clarityUnavailable = clarityUnavailable;
             session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, book.title)
                 .putLong(MediaMetadata.METADATA_KEY_DURATION, next.duration).build());
             session.setPlaybackState(new PlaybackState.Builder()
@@ -254,7 +268,16 @@ public final class PlaybackService extends Service {
         state = next;
     }
 
-    private void releasePlayer() { if (player != null) { player.release(); player = null; } }
+    private void configureClarity(boolean enabled) {
+        clarityUnavailable = enabled && !clarity.enable(player.getAudioSessionId());
+        if (!enabled) clarity.release();
+    }
+
+    private void releasePlayer() {
+        clarity.release();
+        clarityUnavailable = false;
+        if (player != null) { player.release(); player = null; }
+    }
     @Override public IBinder onBind(Intent intent) { return null; }
     @Override public void onDestroy() {
         save();

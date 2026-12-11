@@ -12,4 +12,6 @@
     <string name="playback_error">এই অডিও ফাইলটি চালানো যায়নি।</string>
     <string name="import_error">এই ফোল্ডারটি আমদানি করা যায়নি।</string>
     <string name="no_audio">এই ফোল্ডারে সমর্থিত অডিও ফাইল নেই।</string>
+    <string name="speech_clarity">কথার স্পষ্টতা</string>
+    <string name="clarity_unavailable">এই অডিওর জন্য কথার স্পষ্টতা উপলভ্য নয়।</string>
 </resources>
