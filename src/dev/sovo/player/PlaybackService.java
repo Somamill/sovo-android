@@ -3,22 +3,26 @@ package dev.sovo.player;
 import android.app.*;
 import android.content.*;
 import android.media.*;
+import android.media.audiofx.AudioEffect;
 import android.media.session.*;
 import android.os.*;
 
 public final class PlaybackService extends Service {
     public static final String OPEN = "open", TOGGLE = "toggle", SKIP = "skip", STOP = "stop", SEEK = "seek";
+    static final String SPEECH_CLARITY = "speechClarity";
     private static final int NOTICE = 1;
     private final Handler clock = new Handler(Looper.getMainLooper());
     private final Runnable checkpoint = new Runnable() {
         @Override public void run() {
-            if (playing()) save();
+            if (!playing()) return;
+            save();
             clock.postDelayed(this, 5000);
         }
     };
     private Books books;
     private MediaPlayer player;
     private MediaSession session;
+    private AudioEffect clarity;
     private AudioManager audio;
     private AudioFocusRequest focus;
     private Books.Book book;
@@ -31,7 +35,7 @@ public final class PlaybackService extends Service {
     static final class State {
         String id, title;
         int chapter, count, position, duration;
-        boolean playing;
+        boolean playing, clarityEnabled;
     }
     private static volatile State state = new State();
     private static PlaybackService active;
@@ -66,7 +70,6 @@ public final class PlaybackService extends Service {
         IntentFilter filter = new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY);
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(noisy, filter, RECEIVER_NOT_EXPORTED);
         else registerReceiver(noisy, filter);
-        clock.postDelayed(checkpoint, 5000);
     }
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
@@ -81,6 +84,14 @@ public final class PlaybackService extends Service {
                 book = next;
                 track = Math.min(books.track(next.id), next.tracks.size() - 1);
                 load(books.position(next.id), true);
+            }
+        } else if (SPEECH_CLARITY.equals(action)) {
+            if (book != null && ready && book.id.equals(intent.getStringExtra("id"))) {
+                boolean enabled = intent.getBooleanExtra("enabled", false);
+                setClarity(enabled);
+                if (!enabled || clarity != null) books.setSpeechClarity(book.id, enabled);
+                else android.widget.Toast.makeText(this, R.string.clarity_unavailable, android.widget.Toast.LENGTH_SHORT).show();
+                publish();
             }
         } else if (TOGGLE.equals(action)) {
             if (playing() || wantsPlay) pause(); else play();
@@ -105,6 +116,7 @@ public final class PlaybackService extends Service {
         player.setOnPreparedListener(mp -> {
             if (mp != player) return;
             ready = true;
+            if (books.speechClarity(book.id)) setClarity(true);
             if (position >= mp.getDuration()) position = 0;
             mp.seekTo(position);
             if (wantsPlay) play();
@@ -153,6 +165,8 @@ public final class PlaybackService extends Service {
         enterForeground();
         if (ready && audio.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
             player.start();
+            clock.removeCallbacks(checkpoint);
+            clock.postDelayed(checkpoint, 5000);
             save();
         } else if (ready) {
             pause();
@@ -162,6 +176,7 @@ public final class PlaybackService extends Service {
     }
 
     private void pause() {
+        clock.removeCallbacks(checkpoint);
         wantsPlay = false;
         if (playing()) player.pause();
         save();
@@ -241,6 +256,7 @@ public final class PlaybackService extends Service {
             next.position = current();
             next.duration = ready ? player.getDuration() : 0;
             next.playing = playing();
+            next.clarityEnabled = clarity != null;
             session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, book.title)
                 .putLong(MediaMetadata.METADATA_KEY_DURATION, next.duration).build());
             session.setPlaybackState(new PlaybackState.Builder()
@@ -254,7 +270,20 @@ public final class PlaybackService extends Service {
         state = next;
     }
 
-    private void releasePlayer() { if (player != null) { player.release(); player = null; } }
+    private void setClarity(boolean enabled) {
+        if (enabled && clarity == null) {
+            clarity = SpeechClarity.attach(player.getAudioSessionId());
+        } else if (!enabled) {
+            SpeechClarity.release(clarity);
+            clarity = null;
+        }
+    }
+
+    private void releasePlayer() {
+        clock.removeCallbacks(checkpoint);
+        setClarity(false);
+        if (player != null) { player.release(); player = null; }
+    }
     @Override public IBinder onBind(Intent intent) { return null; }
     @Override public void onDestroy() {
         save();

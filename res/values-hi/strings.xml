@@ -12,4 +12,6 @@
     <string name="playback_error">यह ऑडियो फ़ाइल नहीं चलाई जा सकी।</string>
     <string name="import_error">यह फ़ोल्डर आयात नहीं किया जा सका।</string>
     <string name="no_audio">इस फ़ोल्डर में कोई समर्थित ऑडियो फ़ाइल नहीं है।</string>
+    <string name="speech_clarity">आवाज़ की स्पष्टता</string>
+    <string name="clarity_unavailable">इस ऑडियो आउटपुट पर आवाज़ की स्पष्टता उपलब्ध नहीं है।</string>
 </resources>

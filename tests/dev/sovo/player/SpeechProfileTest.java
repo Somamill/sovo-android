@@ -1,0 +1,26 @@
+package dev.sovo.player;
+
+public final class SpeechProfileTest {
+    private static void check(boolean valid, String message) {
+        if (!valid) throw new AssertionError(message);
+    }
+
+    public static void main(String[] args) {
+        int previousCutoff = 0;
+        for (int i = 0; i < SpeechProfile.bandCount(); i++) {
+            check(SpeechProfile.cutoff(i) > previousCutoff, "cutoffs must increase");
+            check(Float.isFinite(SpeechProfile.gain(i)), "gain must be finite");
+            previousCutoff = SpeechProfile.cutoff(i);
+        }
+        check(previousCutoff >= 20000, "full audible band covered");
+        check(SpeechProfile.LIMIT_DB < 0, "keep peak headroom");
+        check(SpeechProfile.basicLevel(60, (short)-1500, (short)1500) == -1100, "low rumble cut");
+        check(SpeechProfile.basicLevel(2500, (short)-1500, (short)1500) == 0, "speech presence");
+        check(SpeechProfile.basicLevel(12000, (short)-1500, (short)1500) == -500, "high hiss cut");
+        for (int hz = 20; hz <= 22000; hz += 5) {
+            short level = SpeechProfile.basicLevel(hz, (short)-600, (short)1200);
+            check(level >= -600 && level <= 0, "respect device limits without adding gain");
+        }
+        System.out.println("Speech profile, 4,397 equalizer frequency/range checks and peak headroom passed.");
+    }
+}
