@@ -34,6 +34,12 @@ javac --release 8 -d build/tests src/dev/sovo/player/ChapterOrder.java tests/Cha
 java -cp build/tests dev.sovo.player.ChapterOrderTest
 ```
 
+To measure Speech clarity on the Android reference DSP, point the check at the AOSP `frameworks/av/media/libeffects/dynamicsproc/dsp` directory and your Eigen 3 include directory. It uses a C++17 compiler and JDK 17 to measure speech, rumble, hiss and peak headroom at 44.1 and 48 kHz.
+
+```sh
+bash tests/reference/check-speech.sh "$AOSP_DYNAMICS_DSP" "$EIGEN_INCLUDE"
+```
+
 To install a signed build over USB, enable Android USB debugging, authorize your computer, and run `adb install -r build/sovo-android.apk`. The APK is also installable from its GitHub Release via Android's package installer.
 
 sovo. is part of the [dot. suite](https://github.com/Somamill/dot-brand-kit). For feedback, contact [Max Miller](mailto:max@miller-max.com).

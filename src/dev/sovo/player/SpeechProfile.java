@@ -5,6 +5,8 @@ final class SpeechProfile {
     private static final int[] CUTOFFS = {100, 350, 1200, 4500, 20000};
     private static final float[] GAINS = {-9f, -2f, 0f, 2f, -3f};
     static final float LIMIT_DB = -2f;
+    // Android limits the block envelope. Leave room for individual peaks after EQ.
+    static final float OUTPUT_TRIM_DB = -3f;
 
     static int bandCount() { return CUTOFFS.length; }
     static int cutoff(int band) { return CUTOFFS[band]; }
