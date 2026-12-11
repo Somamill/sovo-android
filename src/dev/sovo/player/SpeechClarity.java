@@ -52,7 +52,7 @@ final class SpeechClarity {
                 DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION, 2, true, bands, false, 0, false, 0, true)
                 .setPreEqAllChannelsTo(eq)
                 .setLimiterAllChannelsTo(new DynamicsProcessing.Limiter(
-                    true, true, 0, 1f, 90f, 20f, SpeechProfile.LIMIT_DB, 0f))
+                    true, true, 0, 1f, 90f, 20f, SpeechProfile.LIMIT_DB, SpeechProfile.OUTPUT_TRIM_DB))
                 .build();
             DynamicsProcessing effect = new DynamicsProcessing(0, sessionId, config);
             try {
