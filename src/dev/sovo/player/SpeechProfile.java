@@ -20,5 +20,14 @@ final class SpeechProfile {
         return (short) Math.max(minimum, Math.min(maximum, millibels));
     }
 
+    static float peak(java.nio.ByteBuffer samples, boolean floating, float peak) {
+        int width = floating ? Float.BYTES : Short.BYTES;
+        while (samples.remaining() >= width) {
+            float value = floating ? samples.getFloat() : samples.getShort() / 32768f;
+            if (Float.isFinite(value)) peak = Math.max(peak, Math.abs(value));
+        }
+        return peak;
+    }
+    static boolean quiet(float peak) { return peak > 0.008f && peak < 0.24f; }
     private SpeechProfile() {}
 }

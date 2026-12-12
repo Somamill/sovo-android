@@ -25,7 +25,6 @@ public final class LibraryActivity extends Activity {
     private LinearLayout playerCard;
     private PlaybackService.State lastLayout;
     private Button playControl;
-    private Switch clarityControl;
     private SeekBar playbackSeek;
     private boolean seeking;
     private final Runnable refresh = new Runnable() {
@@ -137,8 +136,6 @@ public final class LibraryActivity extends Activity {
                 && lastLayout.chapter == now.chapter && lastLayout.duration == now.duration) {
             if (playControl != null && now.playing != lastLayout.playing)
                 playControl.setText(now.playing ? R.string.pause : R.string.play);
-            if (clarityControl != null && clarityControl.isChecked() != now.clarityEnabled)
-                clarityControl.setChecked(now.clarityEnabled);
             lastLayout = now;
             if (playbackSeek != null && !seeking) {
                 int position = PlaybackService.playbackPosition();
@@ -151,7 +148,6 @@ public final class LibraryActivity extends Activity {
         seeking = false;
         lastLayout = now;
         playControl = null;
-        clarityControl = null;
         playerCard.removeAllViews();
         if (now.id == null) return;
         playerCard.addView(label(getString(R.string.player), 22, true));
@@ -183,14 +179,6 @@ public final class LibraryActivity extends Activity {
                 }
             });
             playerCard.addView(seek);
-            clarityControl = new Switch(this);
-            clarityControl.setText(R.string.speech_clarity);
-            clarityControl.setMinHeight(dp(48));
-            clarityControl.setChecked(now.clarityEnabled);
-            clarityControl.setOnClickListener(view -> startService(new Intent(this, PlaybackService.class)
-                .setAction(PlaybackService.SPEECH_CLARITY).putExtra("id", now.id)
-                .putExtra("enabled", ((Switch) view).isChecked())));
-            playerCard.addView(clarityControl);
         }
     }
 

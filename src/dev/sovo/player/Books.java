@@ -62,11 +62,6 @@ final class Books {
         library.edit().putString("books", rows.toString()).apply();
     }
 
-    boolean speechClarity(String id) { return progress.getBoolean(id + ".speechClarity", false); }
-    void setSpeechClarity(String id, boolean enabled) {
-        progress.edit().putBoolean(id + ".speechClarity", enabled).apply();
-    }
-
     int track(String id) { return progress.getInt(id + ".track", 0); }
     int position(String id) { return progress.getInt(id + ".position", 0); }
     long lastPlayed(String id) { return progress.getLong(id + ".last", 0); }
