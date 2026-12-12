@@ -13,6 +13,12 @@ public final class SpeechProfileTest {
             System.out.println(SpeechProfile.LIMIT_DB + " " + SpeechProfile.OUTPUT_TRIM_DB);
             return;
         }
+        java.nio.ByteBuffer pcm = java.nio.ByteBuffer.allocate(8);
+        pcm.putShort((short)0).putShort((short)-3200).flip();
+        check(SpeechProfile.quiet(SpeechProfile.peak(pcm, false, 0)), "quiet PCM");
+        pcm.clear(); pcm.putFloat(Float.NaN).putFloat(-0.8f).flip();
+        check(!SpeechProfile.quiet(SpeechProfile.peak(pcm, true, 0)), "mastered float PCM");
+        check(!SpeechProfile.quiet(0.002f), "leave silence and noise floor alone");
         int previousCutoff = 0;
         for (int i = 0; i < SpeechProfile.bandCount(); i++) {
             check(SpeechProfile.cutoff(i) > previousCutoff, "cutoffs must increase");
