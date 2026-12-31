@@ -81,6 +81,10 @@ final class Books {
         return result;
     }
 
+    Book latestPlayed() {
+        return ResumeSelection.latest(all(), book -> lastPlayed(book.id));
+    }
+
     Book get(String id) {
         for (Book book : all()) if (book.id.equals(id)) return book;
         return null;
@@ -121,6 +125,7 @@ final class Books {
             savedBookmarks.edit().remove(book.id).apply();
             progress.edit().remove(book.id + ".speed").remove(book.id + ".track")
                 .remove(book.id + ".position").remove(book.id + ".last").apply();
+            ResumeWidget.refresh(context);
             return;
         }
     }
@@ -241,6 +246,9 @@ final class Books {
     }
 
     void markPlayed(String id) {
+        boolean firstListen = lastPlayed(id) <= 0;
         progress.edit().putLong(id + ".last", System.currentTimeMillis()).apply();
+        // Generic widget changes only when a book first becomes resumable.
+        if (firstListen) ResumeWidget.refresh(context);
     }
 }

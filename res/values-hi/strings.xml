@@ -51,4 +51,5 @@
     <string name="replace_progress_body">मौजूदा बुकमार्क बने रहेंगे। इस किताब का प्लेबैक रुक जाएगा।</string>
     <string name="progress_wrong_edition">प्रगति आयात करने से पहले ऑडियोबुक का वही संस्करण चुनें।</string>
     <string name="progress_transfer_failed">सुनने की प्रगति स्थानांतरित नहीं हो सकी।</string>
+    <string name="widget_resume">सुनना जारी रखें</string>
 </resources>

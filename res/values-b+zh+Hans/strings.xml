@@ -51,4 +51,5 @@
     <string name="replace_progress_body">现有书签将保留。此书将停止播放。</string>
     <string name="progress_wrong_edition">导入进度前，请选择同一版本的有声书。</string>
     <string name="progress_transfer_failed">无法传输收听进度。</string>
+    <string name="widget_resume">继续收听</string>
 </resources>

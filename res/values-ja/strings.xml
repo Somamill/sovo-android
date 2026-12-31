@@ -51,4 +51,5 @@
     <string name="replace_progress_body">既存のブックマークは保持されます。この本の再生は停止します。</string>
     <string name="progress_wrong_edition">進捗を読み込む前に、同じ版のオーディオブックを選択してください。</string>
     <string name="progress_transfer_failed">再生の進捗を転送できませんでした。</string>
+    <string name="widget_resume">続きを聴く</string>
 </resources>

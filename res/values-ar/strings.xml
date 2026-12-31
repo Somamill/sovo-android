@@ -51,4 +51,5 @@
     <string name="replace_progress_body">ستُحفظ العلامات المرجعية الحالية. سيتوقف تشغيل هذا الكتاب.</string>
     <string name="progress_wrong_edition">اختر الإصدار نفسه من الكتاب الصوتي قبل استيراد التقدم.</string>
     <string name="progress_transfer_failed">تعذر نقل تقدم الاستماع.</string>
+    <string name="widget_resume">متابعة الاستماع</string>
 </resources>
