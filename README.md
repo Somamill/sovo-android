@@ -27,6 +27,8 @@ Use **Speed** to choose a narration pace for each book. **Bookmarks** saves a ch
 
 Long-press an audiobook to export or import a small progress file. On Apple devices the same actions are in the audiobook's details. Import the matching audio separately. The file carries your listening position and bookmarks with notes. Importing preserves your existing bookmarks and asks before replacing your position. Save or share the file with the system picker.
 
+See the [feature roadmap](ROADMAP.md) for planned improvements and how they will be verified.
+
 ## Build
 
 Use JDK 17, Android SDK Platform 36, Android Build Tools 36.0.0, zip and unzip. Set `ANDROID_HOME` to your SDK if it is outside the default macOS path. Run `./build.sh` to generate `build/sovo-android-unsigned.apk`. For signing, set `SOVO_ANDROID_KEYSTORE` and `SOVO_ANDROID_STORE_PASS_FILE` to protected files for an existing signing key named `sovo`, then rerun the script to produce `build/sovo-android.apk`. Keep the signing key private and back it up. Upgrades must be signed with the same key.
