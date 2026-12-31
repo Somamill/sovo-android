@@ -6,7 +6,11 @@ import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /** Reads Nero chapter lists and QuickTime chapter tracks without reading audio payloads. */
 final class Mp4Chapters {
@@ -62,16 +66,48 @@ final class Mp4Chapters {
         }
         if (!chapters.isEmpty()) return chapters;
         List<Box> tracks = children(movie, "trak");
+        Map<Integer, Box> byId = new HashMap<>();
         for (Box track : tracks) {
-            Box reference = child(child(track, "tref"), "chap");
-            if (reference == null || reference.end - reference.data < 4) continue;
-            int id = bytes(reference.data, 4).getInt();
-            for (Box candidate : tracks) {
-                Box header = child(candidate, "tkhd");
-                if (header == null) continue;
+            if (Thread.currentThread().isInterrupted()) return chapters;
+            try {
+                Box header = child(track, "tkhd");
+                if (header == null || header.end == header.data) continue;
                 int version = bytes(header.data, 1).get() & 255;
-                if (bytes(header.data + (version == 1 ? 20 : 12), 4).getInt() == id) {
-                    return textTrack(child(candidate, "mdia"), duration);
+                if (version != 0 && version != 1) continue;
+                int idOffset = version == 1 ? 20 : 12;
+                if (header.end - header.data < idOffset + 4) continue;
+                int id = bytes(header.data + idOffset, 4).getInt();
+                if (id != 0) byId.putIfAbsent(id, track);
+            } catch (IOException | RuntimeException invalidTrack) {
+                // A damaged unrelated track must not hide an intact chapter list.
+            }
+        }
+        Set<Integer> attempted = new HashSet<>();
+        int referenceBudget = MAX_CHAPTERS;
+        for (Box track : tracks) {
+            if (Thread.currentThread().isInterrupted() || referenceBudget == 0) return chapters;
+            ByteBuffer references;
+            try {
+                Box reference = child(child(track, "tref"), "chap");
+                if (reference == null || reference.end - reference.data > MAX_CHAPTERS * 4L) continue;
+                references = table(reference);
+                if (references.remaining() % 4 != 0) continue;
+            } catch (IOException | RuntimeException invalidReference) {
+                continue;
+            }
+            // QuickTime track reference atoms contain a list of 32-bit IDs.
+            // Preserve movie/reference order, returning the first usable list.
+            while (references.hasRemaining()) {
+                if (Thread.currentThread().isInterrupted() || referenceBudget == 0) return chapters;
+                referenceBudget--;
+                int id = references.getInt();
+                Box candidate = byId.get(id);
+                if (candidate == null || !attempted.add(id)) continue;
+                try {
+                    List<Chapter> found = textTrack(child(candidate, "mdia"), duration);
+                    if (!found.isEmpty()) return found;
+                } catch (IOException | RuntimeException invalidChapterTrack) {
+                    // Try later references before falling back to file-level playback.
                 }
             }
         }
