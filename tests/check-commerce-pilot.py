@@ -43,6 +43,9 @@ assert 'CommerceBuild.MOCK && CommercePilot.MOCK_PACKAGE.equals(host.getPackageN
 assert 'NET_CAPABILITY_VALIDATED' in ui and 'host.hasWindowFocus()' in ui
 assert 'MOCK ADVERTISEMENT' in ui and '¥999 MOCK' in ui
 assert 'CommercePilot.mayShowTestBanner(' in ui
+assert 'visible(remove, eligible)' in ui and 'if (!bannerEligible(online())) return;' in ui
+assert 'restore.setEnabled(connected && model.pendingAttempt() == null)' in ui
+assert 'imported && played && hasBooks' in ui
 assert 'commerce_mock_test_only' in ui and 'mockReceipt.' in ui
 assert 'new java.net' not in ui and 'HttpURLConnection' not in ui and 'WebView' not in ui
 print('PASS separate test manifest, no Internet/Billing, unsigned guard, exclusive package/build gate, idle Library wiring (static only)')

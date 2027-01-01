@@ -1,7 +1,9 @@
 # Android commerce — isolated MOCK pilot only
 
 This implements the first fake-provider UI/state experiment from the
-[dot. roadmap](https://github.com/Somamill/dot-brand-kit/blob/main/docs/ROADMAP.md).
+[dot. roadmap](https://github.com/Somamill/dot-brand-kit/blob/main/docs/ROADMAP.md)
+and the [shared test commerce policy draft #52](https://github.com/Somamill/dot-brand-kit/pull/52)
+(variant `sovo.android`, scope and placement only; no shared actual entitlement).
 It does **not** monetize the current app. No AdMob SDK, ad unit, server, Play
 Billing library, storefront SKU registration, account login, analytics,
 payment or production signing is included. The normal APK/AAB, direct-download APK
@@ -28,14 +30,17 @@ On a supported non-e-ink phone (test-only heuristic: telephony, less than
 600dp smallest width, known manufacturer/model/product and known e-ink
 makers excluded):
 
-1. Use disposable audio you own. Import a book and actually play it once.
-   No test commerce control appears before a completed import and observed
-   playback. Pause playback and return to the Library overview.
+1. On the isolated idle test Library, mock settings and explicit Restore
+   are available before the first task, including without consenting to ads.
+   Nothing is advertised or offered for purchase. Use disposable audio you
+   own. Import a book and actually play it once, then pause and return to
+   the Library overview.
 2. The mock panel says no real payment. Mock consent is off and entitlement
    unknown. Choose **Mock consent, accounts and scenarios**, grant mock
    consent explicitly, and choose **Restore / verify mock purchase** while
-   the test device has validated connectivity. The confirmed-free mock
-   account can show one labeled, locally rendered banner.
+   the test device has validated connectivity. Only after the first task,
+   the confirmed-free, consented mock account can show one local labeled
+   banner and its mock removal offer.
 3. **Remove Ads once · ¥999 MOCK** opens an explicit fake checkout. Choose a
    fake success, pending, cancellation or failure. No money changes hands.
    A success writes an isolated persistent local mock receipt and immediately
@@ -52,7 +57,9 @@ makers excluded):
    is eligible there. The view uses existing refresh/lifecycle callbacks;
    playback changes originating outside the Activity are observed at the
    existing 750ms refresh interval. BOOX, known e-readers, unknown devices,
-   tablets, empty libraries, and unsupported phones never get the panel.
+   tablets and unsupported phones never get the panel. Empty libraries
+   can only access the explicit test settings/Restore controls, never a
+   mock banner or removal offer.
 
 Only the local mock rendering view and the finite gate see consent,
 entitlement, connectivity, device/placement eligibility and completion flags.

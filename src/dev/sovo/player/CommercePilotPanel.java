@@ -86,7 +86,7 @@ final class CommercePilotPanel {
         panel.addView(banner);
         remove = button("Remove Ads once · ¥999 MOCK");
         remove.setOnClickListener(view -> {
-            if (!controlsAvailable() || !online()) return;
+            if (!bannerEligible(online())) return;
             CommercePilot.Attempt attempt = model.startMockPurchase(true);
             update();
             if (attempt != null) checkout(attempt);
@@ -151,8 +151,9 @@ final class CommercePilotPanel {
     }
 
     private boolean controlsAvailable() {
-        return enabled() && supportedPhone() && foreground && idle && host.hasWindowFocus()
-            && imported && played && hasBooks;
+        // Explicit restore/settings are available even before the first task.
+        // The banner and paid-removal offer each require the stricter gate.
+        return enabled() && supportedPhone() && foreground && idle && host.hasWindowFocus();
     }
 
     private static void visible(View view, boolean visible) {
@@ -160,18 +161,23 @@ final class CommercePilotPanel {
         if (view.getVisibility() != desired) view.setVisibility(desired);
     }
 
+    private boolean bannerEligible(boolean connected) {
+        return CommercePilot.mayShowTestBanner(
+            CommercePilot.MOCK_PACKAGE.equals(host.getPackageName()), CommerceBuild.MOCK,
+            consent, connected, supportedPhone(), imported && played && hasBooks,
+            controlsAvailable(), model.state(), model.cachedMockPaid());
+    }
+
     private void update() {
         if (panel == null) return;
         boolean controls = controlsAvailable();
         boolean connected = online();
         model.observeConnectivity(connected);
-        boolean eligible = CommercePilot.mayShowTestBanner(
-            CommercePilot.MOCK_PACKAGE.equals(host.getPackageName()), CommerceBuild.MOCK,
-            consent, connected, supportedPhone(), imported && played && hasBooks,
-            controls, model.state(), model.cachedMockPaid());
+        boolean eligible = bannerEligible(connected);
         // The local view is the entire fake provider. No identifier, title, book,
         // history, SDK call or network request is involved, even while eligible.
         visible(banner, eligible);
+        visible(remove, eligible); // shared policy: only show removal offer with eligible fake banner
         visible(panel, controls);
         if (controls) {
             String next = "Mock " + model.account().name() + " · " + model.state().name()
@@ -179,8 +185,7 @@ final class CommercePilotPanel {
                 + (consent ? " · mock consent granted" : " · consent not granted")
                 + (connected ? " · online" : " · offline");
             if (!next.contentEquals(status.getText())) status.setText(next);
-            remove.setEnabled(connected && model.state() == CommercePilot.Entitlement.VERIFIED_FREE
-                && !model.cachedMockPaid());
+            remove.setEnabled(eligible);
             restore.setEnabled(connected && model.pendingAttempt() == null);
         }
     }
