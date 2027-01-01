@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="billing_review_open">Vérification Play Billing</string>
+    <string name="billing_review_title">Test de facturation local · aucun paiement réel</string>
+    <string name="billing_review_fixture_price">Prix de test : %1$s (pas un prix Play)</string>
+    <string name="billing_review_restore">Restaurer le test</string>
+    <string name="billing_review_pending_action">Simuler un achat en attente</string>
+    <string name="billing_review_complete">Simuler un achat vérifié</string>
+    <string name="billing_review_cancel">Simuler une annulation</string>
+    <string name="billing_review_refund">Simuler un remboursement</string>
+    <string name="billing_review_switch">Changer de compte de test</string>
+    <string name="billing_review_free">Gratuit vérifié (test)</string>
+    <string name="billing_review_paid">Payé vérifié (test)</string>
+    <string name="billing_review_pending">En attente (test)</string>
+    <string name="billing_review_unknown">Inconnu · sans publicité</string>
+    <string name="billing_review_account_a">Compte de test A</string>
+    <string name="billing_review_account_b">Compte de test B</string>
+</resources>

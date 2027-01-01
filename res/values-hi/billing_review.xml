@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="billing_review_open">Play Billing समीक्षा</string>
+    <string name="billing_review_title">स्थानीय बिलिंग परीक्षण · वास्तविक शुल्क नहीं</string>
+    <string name="billing_review_fixture_price">परीक्षण मूल्य: %1$s (Play मूल्य नहीं)</string>
+    <string name="billing_review_restore">परीक्षण खरीद पुनर्स्थापित करें</string>
+    <string name="billing_review_pending_action">लंबित खरीद का अनुकरण</string>
+    <string name="billing_review_complete">सत्यापित खरीद का अनुकरण</string>
+    <string name="billing_review_cancel">रद्द करने का अनुकरण</string>
+    <string name="billing_review_refund">धनवापसी का अनुकरण</string>
+    <string name="billing_review_switch">परीक्षण खाता बदलें</string>
+    <string name="billing_review_free">सत्यापित निःशुल्क (परीक्षण)</string>
+    <string name="billing_review_paid">सत्यापित भुगतान (परीक्षण)</string>
+    <string name="billing_review_pending">लंबित (परीक्षण)</string>
+    <string name="billing_review_unknown">अज्ञात · विज्ञापन-मुक्त</string>
+    <string name="billing_review_account_a">परीक्षण खाता A</string>
+    <string name="billing_review_account_b">परीक्षण खाता B</string>
+</resources>

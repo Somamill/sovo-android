@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="billing_review_open">Play Billing 审查</string>
+    <string name="billing_review_title">本地结算测试 · 不会实际扣款</string>
+    <string name="billing_review_fixture_price">测试价格：%1$s（非 Play 价格）</string>
+    <string name="billing_review_restore">恢复测试购买</string>
+    <string name="billing_review_pending_action">模拟待处理</string>
+    <string name="billing_review_complete">模拟已验证购买</string>
+    <string name="billing_review_cancel">模拟取消</string>
+    <string name="billing_review_refund">模拟退款</string>
+    <string name="billing_review_switch">切换测试账号</string>
+    <string name="billing_review_free">已验证免费（测试）</string>
+    <string name="billing_review_paid">已验证付费（测试）</string>
+    <string name="billing_review_pending">待处理（测试）</string>
+    <string name="billing_review_unknown">未知 · 无广告</string>
+    <string name="billing_review_account_a">测试账号 A</string>
+    <string name="billing_review_account_b">测试账号 B</string>
+</resources>

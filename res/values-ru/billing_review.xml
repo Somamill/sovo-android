@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="billing_review_open">Проверка Play Billing</string>
+    <string name="billing_review_title">Локальный тест оплаты · без реальных платежей</string>
+    <string name="billing_review_fixture_price">Тестовая цена: %1$s (не цена Play)</string>
+    <string name="billing_review_restore">Восстановить тестовую покупку</string>
+    <string name="billing_review_pending_action">Смоделировать ожидание</string>
+    <string name="billing_review_complete">Смоделировать подтверждённую покупку</string>
+    <string name="billing_review_cancel">Смоделировать отмену</string>
+    <string name="billing_review_refund">Смоделировать возврат</string>
+    <string name="billing_review_switch">Сменить тестовый аккаунт</string>
+    <string name="billing_review_free">Бесплатно подтверждено (тест)</string>
+    <string name="billing_review_paid">Оплата подтверждена (тест)</string>
+    <string name="billing_review_pending">Ожидание (тест)</string>
+    <string name="billing_review_unknown">Неизвестно · без рекламы</string>
+    <string name="billing_review_account_a">Тестовый аккаунт A</string>
+    <string name="billing_review_account_b">Тестовый аккаунт B</string>
+</resources>

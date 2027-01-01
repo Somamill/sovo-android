@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="billing_review_open">Play Billing review</string>
+    <string name="billing_review_title">Local billing fixture · no real charge</string>
+    <string name="billing_review_fixture_price">Fixture price: %1$s (not a Play price)</string>
+    <string name="billing_review_restore">Restore fixture</string>
+    <string name="billing_review_pending_action">Simulate pending</string>
+    <string name="billing_review_complete">Simulate verified purchase</string>
+    <string name="billing_review_cancel">Simulate cancellation</string>
+    <string name="billing_review_refund">Simulate refund</string>
+    <string name="billing_review_switch">Switch test account</string>
+    <string name="billing_review_free">Verified free fixture</string>
+    <string name="billing_review_paid">Verified paid fixture</string>
+    <string name="billing_review_pending">Pending fixture</string>
+    <string name="billing_review_unknown">Unknown · ad-free</string>
+    <string name="billing_review_account_a">Test account A</string>
+    <string name="billing_review_account_b">Test account B</string>
+</resources>

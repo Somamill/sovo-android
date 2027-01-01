@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="billing_review_open">Tinjauan Play Billing</string>
+    <string name="billing_review_title">Uji tagihan lokal · tanpa biaya nyata</string>
+    <string name="billing_review_fixture_price">Harga uji: %1$s (bukan harga Play)</string>
+    <string name="billing_review_restore">Pulihkan pembelian uji</string>
+    <string name="billing_review_pending_action">Simulasikan tertunda</string>
+    <string name="billing_review_complete">Simulasikan pembelian terverifikasi</string>
+    <string name="billing_review_cancel">Simulasikan pembatalan</string>
+    <string name="billing_review_refund">Simulasikan pengembalian dana</string>
+    <string name="billing_review_switch">Ganti akun uji</string>
+    <string name="billing_review_free">Gratis terverifikasi (uji)</string>
+    <string name="billing_review_paid">Lunas terverifikasi (uji)</string>
+    <string name="billing_review_pending">Tertunda (uji)</string>
+    <string name="billing_review_unknown">Tidak diketahui · bebas iklan</string>
+    <string name="billing_review_account_a">Akun uji A</string>
+    <string name="billing_review_account_b">Akun uji B</string>
+</resources>

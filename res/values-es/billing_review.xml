@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="billing_review_open">Revisión de Play Billing</string>
+    <string name="billing_review_title">Prueba local de facturación · sin cargos reales</string>
+    <string name="billing_review_fixture_price">Precio de prueba: %1$s (no es precio de Play)</string>
+    <string name="billing_review_restore">Restaurar prueba</string>
+    <string name="billing_review_pending_action">Simular compra pendiente</string>
+    <string name="billing_review_complete">Simular compra verificada</string>
+    <string name="billing_review_cancel">Simular cancelación</string>
+    <string name="billing_review_refund">Simular reembolso</string>
+    <string name="billing_review_switch">Cambiar cuenta de prueba</string>
+    <string name="billing_review_free">Gratuito verificado (prueba)</string>
+    <string name="billing_review_paid">Pago verificado (prueba)</string>
+    <string name="billing_review_pending">Pendiente (prueba)</string>
+    <string name="billing_review_unknown">Desconocido · sin anuncios</string>
+    <string name="billing_review_account_a">Cuenta de prueba A</string>
+    <string name="billing_review_account_b">Cuenta de prueba B</string>
+</resources>
