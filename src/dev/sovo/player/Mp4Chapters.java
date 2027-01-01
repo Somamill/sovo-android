@@ -148,12 +148,16 @@ final class Mp4Chapters {
         sizes.position(4);
         int constantSize = sizes.getInt();
         int chapterCount = count(sizes);
+        if (constantSize == 0) limitEntries(sizes, chapterCount, 4);
         chunks.position(4);
         int chunkCount = count(chunks);
+        limitEntries(chunks, chunkCount, wide ? 8 : 4);
         mapping.position(4);
         int mappingCount = count(mapping);
+        limitEntries(mapping, mappingCount, 12);
         timing.position(4);
         int timingCount = count(timing);
+        limitEntries(timing, timingCount, 8);
         if (mappingCount == 0 || timingCount == 0) return Collections.emptyList();
 
         List<Chapter> result = new ArrayList<>();
@@ -247,6 +251,13 @@ final class Mp4Chapters {
         int value = table.getInt();
         if (value < 0 || value > MAX_CHAPTERS) throw new IOException("Invalid chapter table count");
         return value;
+    }
+
+    /** Read only declared entries; a truncated table must not win over a usable later track. */
+    private static void limitEntries(ByteBuffer table, int entries, int entryBytes) throws IOException {
+        int bytes = entries * entryBytes; // count() bounds entries to MAX_CHAPTERS.
+        if (bytes > table.remaining()) throw new IOException("Truncated chapter table");
+        table.limit(table.position() + bytes);
     }
 
     private static long unsigned(int value) {

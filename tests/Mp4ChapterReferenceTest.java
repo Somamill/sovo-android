@@ -58,13 +58,19 @@ public final class Mp4ChapterReferenceTest {
         int[] sizes = new int[titles.length + 3];
         sizes[2] = titles.length;
         for (int i = 0; i < titles.length; i++) sizes[i + 3] = titles[i].getBytes(StandardCharsets.UTF_8).length + 2;
+        return textTrackTables(id, timescale, step * titles.length, sizes, ints(0, 1, chunkOffset),
+                ints(0, 1, 1, titles.length, 1), ints(0, 1, titles.length, step));
+    }
+
+    private static byte[] textTrackTables(int id, int timescale, int duration, int[] sizes,
+            byte[] chunks, byte[] mapping, byte[] timing) throws Exception {
         return box("trak", trackHeader(id), box("mdia",
-            box("mdhd", ints(0, 0, 0, timescale, step * titles.length)),
+            box("mdhd", ints(0, 0, 0, timescale, duration)),
             box("minf", box("stbl",
                 box("stsz", ints(sizes)),
-                box("stco", ints(0, 1, chunkOffset)),
-                box("stsc", ints(0, 1, 1, titles.length, 1)),
-                box("stts", ints(0, 1, titles.length, step))))));
+                box("stco", chunks),
+                box("stsc", mapping),
+                box("stts", timing)))));
     }
 
     private static byte[] movie(byte[] media, byte[]... tracks) throws Exception {
@@ -133,6 +139,33 @@ public final class Mp4ChapterReferenceTest {
         byte[] misaligned = box("trak", trackHeader(1), box("tref", box("chap", join(ints(11), new byte[1]))));
         expect("misaligned references skipped", movie(media, misaligned, referringTrack(2, 20), broken, valid), 0, TITLES, 10_000);
         expect("first usable list wins", movie(both, referringTrack(1, 30, 20), valid, other), 0, alternative, 10_000);
+        int[] otherSizes = new int[alternative.length + 3];
+        otherSizes[2] = alternative.length;
+        for (int i = 0; i < alternative.length; i++)
+            otherSizes[i + 3] = alternative[i].getBytes(StandardCharsets.UTF_8).length + 2;
+        int otherOffset = 8 + media.length;
+        byte[] chunks = ints(0, 1, otherOffset);
+        byte[] mapping = ints(0, 1, 1, alternative.length, 1);
+        byte[] timing = ints(0, 1, alternative.length, 10_000);
+        byte[] truncatedMapping = textTrackTables(30, 1000, 30_000, otherSizes, chunks,
+                ints(0, 2, 1, alternative.length, 1), timing);
+        byte[] truncatedTiming = textTrackTables(30, 1000, 30_000, otherSizes, chunks,
+                mapping, ints(0, 2, alternative.length, 10_000));
+        byte[] truncatedChunks = textTrackTables(30, 1000, 30_000, otherSizes,
+                ints(0, 2, otherOffset), mapping, timing);
+        expect("declared mapping table truncated", movie(both, referringTrack(1, 30, 20),
+                truncatedMapping, valid), 0, TITLES, 10_000);
+        expect("declared timing table truncated", movie(both, referringTrack(1, 30, 20),
+                truncatedTiming, valid), 0, TITLES, 10_000);
+        expect("declared chunk table truncated", movie(both, referringTrack(1, 30, 20),
+                truncatedChunks, valid), 0, TITLES, 10_000);
+        // A complete two-chunk track with two timing runs remains supported.
+        int firstSampleSize = otherSizes[3];
+        byte[] split = textTrackTables(30, 1000, 30_000, otherSizes,
+                ints(0, 2, otherOffset, otherOffset + firstSampleSize),
+                ints(0, 2, 1, 1, 1, 2, 2, 1), ints(0, 2, 1, 10_000, 2, 10_000));
+        expect("complete multi-chunk and timing table", movie(both, referringTrack(1, 30, 20),
+                split, valid), 0, alternative, 10_000);
         expect("Nero takes priority", movie(media, nero("Nero list"), referringTrack(1, 20), valid), 0, new String[]{"Nero list"}, 0);
         expect("no usable chapter list", movie(media, referringTrack(1, 10, 11, 999), empty, broken), 0, none, 0);
         expect("no chapter reference", movie(media, valid), 0, none, 0);
