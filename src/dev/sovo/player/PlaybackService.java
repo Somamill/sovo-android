@@ -112,8 +112,14 @@ public final class PlaybackService extends Service {
         if (OPEN.equals(action)) {
             Books.Book next = books.get(intent.getStringExtra("id"));
             if (next == null) { stopSelf(); return START_NOT_STICKY; }
-            if (book != null && book.id.equals(next.id) && ready && !end) play();
-            else {
+            if (book != null && book.id.equals(next.id) && player != null && !end) {
+                // Reuse the same in-flight MediaPlayer. A Preparing player must not be
+                // released/reopened just because the user taps the same book again.
+                // OPEN is also a foreground-service entry point; promote before a
+                // possible expired sleep timer causes play() to pause immediately.
+                enterForeground();
+                play();
+            } else {
                 save();
                 clearSleep();
                 book = next;
@@ -294,6 +300,13 @@ public final class PlaybackService extends Service {
             jump(targetPosition);
             return;
         }
+        navigateToTrack(targetTrack, targetPosition);
+    }
+
+    // Manual file navigation preserves the user's playback intent even when
+    // isPlaying() is briefly false during a seek or buffering. A chapter-end
+    // sleep boundary belongs to its original file; a wall-time deadline survives.
+    private void navigateToTrack(int targetTrack, int targetPosition) {
         boolean autoplay = wantsPlay;
         if (sleepChapterEnd > 0) clearSleep();
         track = targetTrack;
@@ -385,10 +398,7 @@ public final class PlaybackService extends Service {
             jump(target.position);
             return;
         }
-        boolean autoplay = playing();
-        track = target.track;
-        books.save(book.id, track, target.position);
-        load(target.position, autoplay);
+        navigateToTrack(target.track, target.position);
     }
 
     private void jump(int next) {

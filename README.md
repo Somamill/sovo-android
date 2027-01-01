@@ -41,6 +41,14 @@ javac --release 8 -d build/tests src/dev/sovo/player/ChapterOrder.java tests/Cha
 java -cp build/tests dev.sovo.player.ChapterOrderTest
 ```
 
+To run host-only playback navigation regression cases (actual service method bodies with controlled Android boundaries, no device/SDK required):
+
+```sh
+python3 tests/check-playback-navigation.py
+```
+
+The test uses a JDK compiler (`javac` or the `jdk.compiler` module); the native Android build still requires the pinned SDK above. See [navigation candidate evidence](docs/ROADMAP_BUILD.md#playback-navigation-candidate--2027-01-01) for the separate device acceptance checks.
+
 To measure Speech clarity on the Android reference DSP, point the check at the AOSP `frameworks/av/media/libeffects/dynamicsproc/dsp` directory and your Eigen 3 include directory. It uses a C++17 compiler and JDK 17 to measure speech, rumble, hiss and peak headroom at 44.1 and 48 kHz.
 
 ```sh
