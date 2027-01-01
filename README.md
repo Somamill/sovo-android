@@ -1,12 +1,18 @@
 # sovo. for Android
 
-<img src="res/drawable-nodpi/launcher.png" width="80" height="80" alt="sovo. app icon">
+[![Release: APK](https://img.shields.io/badge/Release-APK-26374D?style=flat&logo=github&logoColor=white)](https://github.com/Somamill/sovo-android/releases) [![Docs: Build](https://img.shields.io/badge/Docs-Build-26374D?style=flat&logo=github&logoColor=white)](#build) [![Support: Issues](https://img.shields.io/badge/Support-Issues-26374D?style=flat&logo=github&logoColor=white)](https://github.com/Somamill/sovo-android/issues)
 
-Local audiobook player for Android phones and BOOX e-ink tablets. Import DRM-free folders and resume offline.
+[Download APK](https://github.com/Somamill/sovo-android/releases/latest) | [Build](#build) | [Playback notes](docs/PLAYBACK_MILESTONE.md) | [Support](https://github.com/Somamill/sovo-android/issues) | [Support on Ko-fi](https://ko-fi.com/somamill)
 
-[Android APK releases](https://github.com/Somamill/sovo-android/releases) · [Build instructions](README.md#build)
+<img src="res/drawable-nodpi/launcher.png" width="96" alt="sovo. Android app icon">
+
+Local audiobook player for Android phones and BOOX e-ink tablets. Import your own DRM-free books and resume offline.
+
+**Published APK:** [v0.1.0](https://github.com/Somamill/sovo-android/releases/tag/v0.1.0) supports Android 8.0+ and local folder playback; it was exercised on a BOOX Note Air. The current source includes additional features described below, including cloud-file import and embedded chapter navigation. Those features are not promises about the published APK.
 
 **Documentation:** English · [日本語](OVERVIEW.ja.md) · [Deutsch](OVERVIEW.de.md)
+
+## Current source workflow
 
 App interface resources cover 12 languages. Android 13 and later can choose an app language in Settings.
 
