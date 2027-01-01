@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ads_review_app">sovo. Uji iklan</string>
+    <string name="ads_review_notice">Khusus uji coba. Permintaan contoh mengirim data ke Google. Tanpa iklan nyata, pembayaran, akses buku, atau akun. Verifikasi status uji lokal sebelum menjalankan. Hanya ponsel Android 13 ke atas yang didukung.</string>
+    <string name="ads_review_run">Jalankan banner contoh</string>
+    <string name="ads_review_stop">Hentikan uji coba</string>
+    <string name="ads_review_privacy">Opsi privasi</string>
+    <string name="ads_review_blocked">Tanpa iklan. Pulihkan status uji gratis pada ponsel daring yang didukung.</string>
+    <string name="ads_review_consent">Memeriksa persetujuan…</string>
+    <string name="ads_review_initializing">Menyiapkan SDK uji…</string>
+    <string name="ads_review_loading">Memuat banner contoh…</string>
+    <string name="ads_review_visible">Banner terlihat (berakhir otomatis)</string>
+    <string name="ads_review_stopped">Uji berhenti · tanpa iklan</string>
+    <string name="ads_review_failed">Contoh tidak tersedia · tanpa iklan</string>
+    <string name="ads_review_label">IKLAN UJI · tanpa pembayaran</string>
+</resources>

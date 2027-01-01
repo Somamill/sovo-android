@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ads_review_app">sovo. اختبار الإعلانات</string>
+    <string name="ads_review_notice">للاختبار فقط. يرسل طلب العينة بيانات إلى Google. لا إعلانات حقيقية أو دفع أو وصول إلى الكتب أو الحسابات. تحقّق من حالة الاختبار المحلية ثم شغّل العينة. للهواتف المدعومة بنظام Android 13 فأحدث فقط.</string>
+    <string name="ads_review_run">تشغيل إعلان بانر تجريبي</string>
+    <string name="ads_review_stop">إيقاف الاختبار</string>
+    <string name="ads_review_privacy">خيارات الخصوصية</string>
+    <string name="ads_review_blocked">بلا إعلانات. استعد حالة الاختبار المجانية على هاتف مدعوم متصل بالإنترنت.</string>
+    <string name="ads_review_consent">جارٍ التحقق من الموافقة…</string>
+    <string name="ads_review_initializing">جارٍ إعداد حزمة الاختبار…</string>
+    <string name="ads_review_loading">جارٍ تحميل إعلان البانر…</string>
+    <string name="ads_review_visible">البانر ظاهر (ينتهي تلقائيًا)</string>
+    <string name="ads_review_stopped">توقف الاختبار · بلا إعلانات</string>
+    <string name="ads_review_failed">العينة غير متاحة · بلا إعلانات</string>
+    <string name="ads_review_label">إعلان تجريبي · دون دفع</string>
+</resources>

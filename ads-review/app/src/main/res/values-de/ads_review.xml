@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ads_review_app">sovo. Werbe-TEST</string>
+    <string name="ads_review_notice">Nur Test. Eine Beispielanfrage sendet Daten an Google. Keine echte Werbung, Zahlung, Buch- oder Kontodaten. Lokalen Testzustand prüfen, dann starten. Nur unterstützte Smartphones ab Android 13.</string>
+    <string name="ads_review_run">Testbanner starten</string>
+    <string name="ads_review_stop">Test beenden</string>
+    <string name="ads_review_privacy">Datenschutzoptionen</string>
+    <string name="ads_review_blocked">Werbefrei. Testzustand ohne Kauf auf einem unterstützten Online-Smartphone wiederherstellen.</string>
+    <string name="ads_review_consent">Einwilligung wird geprüft…</string>
+    <string name="ads_review_initializing">Test-SDK wird vorbereitet…</string>
+    <string name="ads_review_loading">Testbanner wird geladen…</string>
+    <string name="ads_review_visible">Testbanner sichtbar (endet automatisch)</string>
+    <string name="ads_review_stopped">Test beendet · werbefrei</string>
+    <string name="ads_review_failed">Test nicht verfügbar · werbefrei</string>
+    <string name="ads_review_label">TESTWERBUNG · keine Zahlung</string>
+</resources>
