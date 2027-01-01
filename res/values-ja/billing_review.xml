@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="billing_review_open">Play Billing 確認</string>
+    <string name="billing_review_title">ローカル課金テスト・実際の請求なし</string>
+    <string name="billing_review_fixture_price">テスト価格: %1$s（Play の価格ではありません）</string>
+    <string name="billing_review_restore">テスト購入を復元</string>
+    <string name="billing_review_pending_action">保留をシミュレート</string>
+    <string name="billing_review_complete">確認済み購入をシミュレート</string>
+    <string name="billing_review_cancel">キャンセルをシミュレート</string>
+    <string name="billing_review_refund">返金をシミュレート</string>
+    <string name="billing_review_switch">テストアカウントを切り替える</string>
+    <string name="billing_review_free">無料確認済み（テスト）</string>
+    <string name="billing_review_paid">購入確認済み（テスト）</string>
+    <string name="billing_review_pending">保留中（テスト）</string>
+    <string name="billing_review_unknown">不明・広告なし</string>
+    <string name="billing_review_account_a">テストアカウント A</string>
+    <string name="billing_review_account_b">テストアカウント B</string>
+</resources>

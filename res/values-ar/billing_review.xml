@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="billing_review_open">مراجعة فوترة Play</string>
+    <string name="billing_review_title">اختبار فوترة محلي · دون رسوم فعلية</string>
+    <string name="billing_review_fixture_price">سعر الاختبار: %1$s (ليس سعر Play)</string>
+    <string name="billing_review_restore">استعادة الاختبار</string>
+    <string name="billing_review_pending_action">محاكاة شراء معلّق</string>
+    <string name="billing_review_complete">محاكاة شراء متحقق منه</string>
+    <string name="billing_review_cancel">محاكاة الإلغاء</string>
+    <string name="billing_review_refund">محاكاة الاسترداد</string>
+    <string name="billing_review_switch">تبديل حساب الاختبار</string>
+    <string name="billing_review_free">مجاني متحقق منه (اختبار)</string>
+    <string name="billing_review_paid">مدفوع متحقق منه (اختبار)</string>
+    <string name="billing_review_pending">معلّق (اختبار)</string>
+    <string name="billing_review_unknown">غير معروف · بلا إعلانات</string>
+    <string name="billing_review_account_a">حساب الاختبار A</string>
+    <string name="billing_review_account_b">حساب الاختبار B</string>
+</resources>

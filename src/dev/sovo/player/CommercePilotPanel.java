@@ -21,6 +21,7 @@ final class CommercePilotPanel {
     private final CommercePilot model;
     private boolean foreground, idle, hasBooks, consent, imported, played;
     private LinearLayout panel;
+    private AlertDialog billingReview;
     private TextView banner, status;
     private Button remove, restore;
     private static final int INK = 0xff17241b;
@@ -102,6 +103,13 @@ final class CommercePilotPanel {
         Button settings = button("Mock consent, accounts and scenarios");
         settings.setOnClickListener(view -> { if (controlsAvailable()) settings(); });
         panel.addView(settings);
+        Button review = button(host.getString(R.string.billing_review_open));
+        review.setOnClickListener(v -> {
+            if (!controlsAvailable() || (billingReview != null && billingReview.isShowing())) return;
+            billingReview = BillingReviewPanel.show(host);
+            if (billingReview != null) billingReview.setOnDismissListener(dialog -> { billingReview = null; update(); });
+        });
+        panel.addView(review);
         return panel;
     }
 
@@ -144,6 +152,7 @@ final class CommercePilotPanel {
 
     void updatePlacement(boolean resumed, boolean libraryIdle, boolean nonemptyLibrary) {
         foreground = resumed;
+        if ((!resumed || !libraryIdle) && billingReview != null) billingReview.dismiss();
         if (!resumed) model.observeConnectivity(false); // re-verify FREE after background
         idle = libraryIdle;
         hasBooks = nonemptyLibrary;

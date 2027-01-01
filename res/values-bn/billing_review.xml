@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="billing_review_open">Play Billing পর্যালোচনা</string>
+    <string name="billing_review_title">স্থানীয় বিলিং পরীক্ষা · আসল টাকা কাটা হবে না</string>
+    <string name="billing_review_fixture_price">পরীক্ষার মূল্য: %1$s (Play-এর মূল্য নয়)</string>
+    <string name="billing_review_restore">পরীক্ষার ক্রয় পুনরুদ্ধার</string>
+    <string name="billing_review_pending_action">মুলতুবি ক্রয় অনুকরণ</string>
+    <string name="billing_review_complete">যাচাইকৃত ক্রয় অনুকরণ</string>
+    <string name="billing_review_cancel">বাতিল অনুকরণ</string>
+    <string name="billing_review_refund">ফেরত অনুকরণ</string>
+    <string name="billing_review_switch">পরীক্ষার অ্যাকাউন্ট বদলান</string>
+    <string name="billing_review_free">যাচাইকৃত বিনামূল্যে (পরীক্ষা)</string>
+    <string name="billing_review_paid">যাচাইকৃত পরিশোধিত (পরীক্ষা)</string>
+    <string name="billing_review_pending">মুলতুবি (পরীক্ষা)</string>
+    <string name="billing_review_unknown">অজানা · বিজ্ঞাপনমুক্ত</string>
+    <string name="billing_review_account_a">পরীক্ষার অ্যাকাউন্ট A</string>
+    <string name="billing_review_account_b">পরীক্ষার অ্যাকাউন্ট B</string>
+</resources>
