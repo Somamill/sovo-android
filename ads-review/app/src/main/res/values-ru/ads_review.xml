@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ads_review_app">sovo. Проверка рекламы</string>
+    <string name="ads_review_notice">Только тест. Пробный запрос отправляет данные Google. Нет реальной рекламы, платежей, доступа к книгам или аккаунтам. Проверьте локальное тестовое состояние перед запуском. Только совместимые телефоны с Android 13 и выше.</string>
+    <string name="ads_review_run">Запустить пробный баннер</string>
+    <string name="ads_review_stop">Остановить тест</string>
+    <string name="ads_review_privacy">Настройки конфиденциальности</string>
+    <string name="ads_review_blocked">Без рекламы. Восстановите бесплатное тестовое состояние на совместимом телефоне с интернетом.</string>
+    <string name="ads_review_consent">Проверка согласия…</string>
+    <string name="ads_review_initializing">Подготовка тестового SDK…</string>
+    <string name="ads_review_loading">Загрузка пробного баннера…</string>
+    <string name="ads_review_visible">Баннер виден (завершится автоматически)</string>
+    <string name="ads_review_stopped">Тест остановлен · без рекламы</string>
+    <string name="ads_review_failed">Пробный баннер недоступен · без рекламы</string>
+    <string name="ads_review_label">ТЕСТОВАЯ РЕКЛАМА · без оплаты</string>
+</resources>

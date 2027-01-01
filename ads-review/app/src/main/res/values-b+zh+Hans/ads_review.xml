@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ads_review_app">sovo. 广告测试</string>
+    <string name="ads_review_notice">仅供测试。示例请求会向 Google 发送数据。不含真实广告、付款、书籍或听众账号访问。先验证本地测试状态，再运行。仅支持 Android 13 及以上的兼容手机。</string>
+    <string name="ads_review_run">运行示例横幅</string>
+    <string name="ads_review_stop">停止测试</string>
+    <string name="ads_review_privacy">隐私选项</string>
+    <string name="ads_review_blocked">无广告。请在联网的兼容手机上恢复免费测试状态。</string>
+    <string name="ads_review_consent">正在检查同意状态…</string>
+    <string name="ads_review_initializing">正在准备测试 SDK…</string>
+    <string name="ads_review_loading">正在加载示例横幅…</string>
+    <string name="ads_review_visible">示例横幅已显示（自动结束）</string>
+    <string name="ads_review_stopped">测试已停止 · 无广告</string>
+    <string name="ads_review_failed">示例不可用 · 无广告</string>
+    <string name="ads_review_label">测试广告 · 无付款</string>
+</resources>

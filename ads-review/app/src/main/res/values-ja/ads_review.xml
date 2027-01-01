@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ads_review_app">sovo. 広告テスト</string>
+    <string name="ads_review_notice">テスト専用。サンプルリクエストは Google にデータを送信します。実広告・支払い・書籍や利用者アカウントへのアクセスはありません。ローカルのテスト状態を確認してから開始してください。Android 13 以上の対応スマートフォンのみ。</string>
+    <string name="ads_review_run">サンプルバナーを開始</string>
+    <string name="ads_review_stop">テストを終了</string>
+    <string name="ads_review_privacy">プライバシー設定</string>
+    <string name="ads_review_blocked">広告なし。対応スマートフォンをオンラインにして無料のテスト状態を復元してください。</string>
+    <string name="ads_review_consent">同意を確認中…</string>
+    <string name="ads_review_initializing">テスト SDK を準備中…</string>
+    <string name="ads_review_loading">サンプルバナーを読み込み中…</string>
+    <string name="ads_review_visible">サンプルバナー表示中（自動終了）</string>
+    <string name="ads_review_stopped">テスト終了 · 広告なし</string>
+    <string name="ads_review_failed">テスト利用不可 · 広告なし</string>
+    <string name="ads_review_label">テスト広告 · 支払いなし</string>
+</resources>

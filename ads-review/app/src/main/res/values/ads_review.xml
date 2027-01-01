@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ads_review_app">sovo. Ads REVIEW</string>
+    <string name="ads_review_notice">Test only. A sample request sends data to Google. No real ads, payment, book access or listener account. Verify the local fixture, then choose Run. Android 13+ supported phones only.</string>
+    <string name="ads_review_run">Run sample banner</string>
+    <string name="ads_review_stop">Stop test</string>
+    <string name="ads_review_privacy">Privacy options</string>
+    <string name="ads_review_blocked">Ad-free. Restore a free fixture on a supported online phone.</string>
+    <string name="ads_review_consent">Checking consent…</string>
+    <string name="ads_review_initializing">Preparing sample SDK…</string>
+    <string name="ads_review_loading">Loading sample banner…</string>
+    <string name="ads_review_visible">Sample banner visible (ends automatically)</string>
+    <string name="ads_review_stopped">Test stopped · ad-free</string>
+    <string name="ads_review_failed">Sample unavailable · ad-free</string>
+    <string name="ads_review_label">TEST ADVERTISEMENT · no payment</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ads_review_app">sovo. विज्ञापन परीक्षण</string>
+    <string name="ads_review_notice">सिर्फ परीक्षण। नमूना अनुरोध Google को डेटा भेजता है। वास्तविक विज्ञापन, भुगतान, किताबों या खाते तक पहुँच नहीं। पहले स्थानीय परीक्षण स्थिति सत्यापित करें, फिर चलाएँ। केवल समर्थित Android 13 या नए फ़ोन।</string>
+    <string name="ads_review_run">नमूना बैनर चलाएँ</string>
+    <string name="ads_review_stop">परीक्षण रोकें</string>
+    <string name="ads_review_privacy">गोपनीयता विकल्प</string>
+    <string name="ads_review_blocked">विज्ञापन रहित। समर्थित ऑनलाइन फ़ोन पर मुफ़्त परीक्षण स्थिति पुनर्स्थापित करें।</string>
+    <string name="ads_review_consent">सहमति जाँची जा रही है…</string>
+    <string name="ads_review_initializing">परीक्षण SDK तैयार हो रहा है…</string>
+    <string name="ads_review_loading">नमूना बैनर लोड हो रहा है…</string>
+    <string name="ads_review_visible">नमूना बैनर दिख रहा है (स्वतः समाप्त होगा)</string>
+    <string name="ads_review_stopped">परीक्षण समाप्त · विज्ञापन रहित</string>
+    <string name="ads_review_failed">नमूना उपलब्ध नहीं · विज्ञापन रहित</string>
+    <string name="ads_review_label">परीक्षण विज्ञापन · भुगतान नहीं</string>
+</resources>

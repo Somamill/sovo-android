@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ads_review_app">sovo. Test publicitaire</string>
+    <string name="ads_review_notice">Test uniquement. Une demande exemple envoie des données à Google. Aucune publicité réelle, aucun paiement, accès aux livres ou compte. Vérifiez l’état local avant de lancer. Téléphones compatibles Android 13 ou ultérieur uniquement.</string>
+    <string name="ads_review_run">Lancer la bannière de test</string>
+    <string name="ads_review_stop">Arrêter le test</string>
+    <string name="ads_review_privacy">Options de confidentialité</string>
+    <string name="ads_review_blocked">Sans publicité. Restaurez l’état gratuit sur un téléphone compatible connecté.</string>
+    <string name="ads_review_consent">Vérification du consentement…</string>
+    <string name="ads_review_initializing">Préparation du SDK de test…</string>
+    <string name="ads_review_loading">Chargement de la bannière…</string>
+    <string name="ads_review_visible">Bannière visible (arrêt automatique)</string>
+    <string name="ads_review_stopped">Test arrêté · sans publicité</string>
+    <string name="ads_review_failed">Exemple indisponible · sans publicité</string>
+    <string name="ads_review_label">PUBLICITÉ DE TEST · sans paiement</string>
+</resources>

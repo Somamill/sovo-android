@@ -92,3 +92,13 @@ Host evidence: 238 reconciliation assertions, 19 actual dialog-scenario model as
 cloud JDK 21 compiler module lacked `--release 8` resources; it compiled
 with `-source 8 -target 8` and ran both Java entry points. The project-pinned
 JDK/Android device remain the native build gate.
+
+
+## Separate actual SDK sample review
+
+The isolated [Google test-banner review](../ads-review/README.md) extends this
+local reconciliation fixture into a separate debug-only QA project. It does
+not add a dependency or network request to this billing dialog, player,
+normal direct APK/AAB, or mock commerce app. No fixture is a production
+entitlement, no real ad account or live payment is used, and the SDK/device
+and merged-manifest gate remains unverified until an authorized native build.

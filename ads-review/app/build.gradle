@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+// Only these own repository fixture classes and localization resources enter
+// the isolated QA app; never compile the player, media service or the Library.
+def stageReviewModels = tasks.register('stageReviewModels', Sync) {
+    from('../../src/dev/sovo/player') {
+        include 'BillingReconciliation.java', 'BillingReviewScenarios.java', 'CommercePilot.java'
+    }
+    into(layout.buildDirectory.dir('generated/review-java/dev/sovo/player'))
+}
+def stageReviewLabels = tasks.register('stageReviewLabels', Sync) {
+    from('../../res') { include '**/billing_review.xml' }
+    into(layout.buildDirectory.dir('generated/review-res'))
+}
+android {
+    namespace 'dev.sovo.player'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'dev.sovo.player.adsreview'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '0.2.0-ads-review'
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets {
+        main {
+            java.srcDir(layout.buildDirectory.dir('generated/review-java'))
+            res.srcDir(layout.buildDirectory.dir('generated/review-res'))
+        }
+    }
+}
+androidComponents {
+    // No release variant or production signing/upload configuration.
+    beforeVariants(selector().withBuildType('release')) { variantBuilder ->
+        variantBuilder.enable = false
+    }
+}
+tasks.configureEach { task ->
+    if (task.name == 'preBuild') task.dependsOn(stageReviewModels, stageReviewLabels)
+}
+dependencies {
+    implementation 'com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0'
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+}

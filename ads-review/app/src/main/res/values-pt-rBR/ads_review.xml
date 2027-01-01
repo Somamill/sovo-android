@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ads_review_app">sovo. Teste de anúncios</string>
+    <string name="ads_review_notice">Apenas teste. Uma solicitação de exemplo envia dados ao Google. Sem anúncios reais, pagamentos, acesso a livros ou contas. Verifique o estado local antes de executar. Somente celulares compatíveis com Android 13 ou superior.</string>
+    <string name="ads_review_run">Executar banner de exemplo</string>
+    <string name="ads_review_stop">Parar teste</string>
+    <string name="ads_review_privacy">Opções de privacidade</string>
+    <string name="ads_review_blocked">Sem anúncios. Restaure o estado gratuito em um celular compatível conectado.</string>
+    <string name="ads_review_consent">Verificando consentimento…</string>
+    <string name="ads_review_initializing">Preparando SDK de teste…</string>
+    <string name="ads_review_loading">Carregando banner de exemplo…</string>
+    <string name="ads_review_visible">Banner visível (encerra automaticamente)</string>
+    <string name="ads_review_stopped">Teste encerrado · sem anúncios</string>
+    <string name="ads_review_failed">Exemplo indisponível · sem anúncios</string>
+    <string name="ads_review_label">ANÚNCIO DE TESTE · sem pagamento</string>
+</resources>

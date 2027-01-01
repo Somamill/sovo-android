@@ -35,6 +35,8 @@ final class BillingReviewScenarios {
     Entitlement status() { return model.entitlement(); }
     boolean accountB() { return "fixture-B".equals(account); }
     boolean acknowledged() { return model.acknowledgementComplete(); }
+    // Separate QA app invalidates freshness on offline/background; fixture receipts remain.
+    void invalidateFixture() { model.invalidate(); }
     void toggleAccount() {
         account = accountB() ? "fixture-A" : "fixture-B";
         model.invalidate();
