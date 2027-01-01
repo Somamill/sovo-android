@@ -141,8 +141,12 @@ final class Mp4Chapters {
         ByteBuffer chunks = table(chunksBox);
         ByteBuffer mapping = table(child(samples, "stsc"));
         ByteBuffer timing = table(child(samples, "stts"));
+        if (header == null || header.end <= header.data) return Collections.emptyList();
         int version = bytes(header.data, 1).get() & 255;
-        long timescale = unsigned(bytes(header.data + (version == 1 ? 20 : 12), 4).getInt());
+        if (version != 0 && version != 1) return Collections.emptyList();
+        int timescaleOffset = version == 1 ? 20 : 12;
+        if (header.end - header.data < timescaleOffset + 4) return Collections.emptyList();
+        long timescale = unsigned(bytes(header.data + timescaleOffset, 4).getInt());
         if (timescale == 0) return Collections.emptyList();
 
         sizes.position(4);

@@ -64,11 +64,21 @@ public final class Mp4ChapterReferenceTest {
 
     private static byte[] textTrackTables(int id, int timescale, int duration, int[] sizes,
             byte[] chunks, byte[] mapping, byte[] timing) throws Exception {
+        return textTrackHeader(id, ints(0, 0, 0, timescale, duration), sizes, chunks, mapping, timing);
+    }
+
+    private static byte[] textTrackHeader(int id, byte[] header, int[] sizes, byte[] chunks,
+            byte[] mapping, byte[] timing) throws Exception {
+        return textTrackHeader(id, header, sizes, chunks, mapping, timing, false);
+    }
+
+    private static byte[] textTrackHeader(int id, byte[] header, int[] sizes, byte[] chunks,
+            byte[] mapping, byte[] timing, boolean wide) throws Exception {
         return box("trak", trackHeader(id), box("mdia",
-            box("mdhd", ints(0, 0, 0, timescale, duration)),
+            box("mdhd", header),
             box("minf", box("stbl",
                 box("stsz", ints(sizes)),
-                box("stco", chunks),
+                box(wide ? "co64" : "stco", chunks),
                 box("stsc", mapping),
                 box("stts", timing)))));
     }
@@ -159,6 +169,29 @@ public final class Mp4ChapterReferenceTest {
                 truncatedTiming, valid), 0, TITLES, 10_000);
         expect("declared chunk table truncated", movie(both, referringTrack(1, 30, 20),
                 truncatedChunks, valid), 0, TITLES, 10_000);
+        byte[] unsupportedHeader = textTrackHeader(30, ints(2 << 24, 0, 0, 1000, 30_000),
+                otherSizes, chunks, mapping, timing);
+        // The old timescale read extends outside this 12-byte mdhd payload into the sibling minf
+        // size; that nonzero word can look like a timescale and mask a later valid reference.
+        byte[] truncatedHeader = textTrackHeader(30, ints(0, 0, 0),
+                otherSizes, chunks, mapping, timing);
+        expect("unsupported media header version falls back", movie(both, referringTrack(1, 30, 20),
+                unsupportedHeader, valid), 0, TITLES, 10_000);
+        expect("truncated media header cannot read sibling bytes", movie(both, referringTrack(1, 30, 20),
+                truncatedHeader, valid), 0, TITLES, 10_000);
+        byte[] wideHeader = textTrackHeader(30, ints(1 << 24, 0, 0, 0, 0, 1000, 0, 30_000),
+                otherSizes, chunks, mapping, timing);
+        expect("valid version-one media header", movie(both, referringTrack(1, 30, 20),
+                wideHeader, valid), 0, alternative, 10_000);
+        byte[] header = ints(0, 0, 0, 1000, 30_000);
+        byte[] wideChunks = ByteBuffer.allocate(16).putInt(0).putInt(1).putLong(otherOffset).array();
+        byte[] wideTrack = textTrackHeader(30, header, otherSizes, wideChunks, mapping, timing, true);
+        expect("valid co64 chunk offset with nonzero asset offset", movie(both, referringTrack(1, 30, 20),
+                wideTrack, valid), 31, alternative, 10_000);
+        byte[] badWideChunks = ByteBuffer.allocate(16).putInt(0).putInt(2).putLong(otherOffset).array();
+        byte[] badWideTrack = textTrackHeader(30, header, otherSizes, badWideChunks, mapping, timing, true);
+        expect("declared co64 chunk table truncated", movie(both, referringTrack(1, 30, 20),
+                badWideTrack, valid), 31, TITLES, 10_000);
         // A complete two-chunk track with two timing runs remains supported.
         int firstSampleSize = otherSizes[3];
         byte[] split = textTrackTables(30, 1000, 30_000, otherSizes,
