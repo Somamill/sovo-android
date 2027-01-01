@@ -120,13 +120,12 @@ public final class PlaybackService extends Service {
                 stopSelf();
                 return START_NOT_STICKY;
             }
-            if (book != null && book.id.equals(next.id) && ready && !end) {
-                // A widget starts the foreground-service entry point, even if
-                // a sleep deadline means play() will immediately pause again.
-                if (widgetResume) enterForeground();
+            if (book != null && book.id.equals(next.id) && player != null && !end) {
+                // Reuse an in-flight player for either foreground-service entry point.
+                // Promote before play() can immediately pause for an expired sleep deadline.
+                enterForeground();
                 play();
-            }
-            else {
+            } else {
                 save();
                 clearSleep();
                 book = next;
@@ -307,6 +306,13 @@ public final class PlaybackService extends Service {
             jump(targetPosition);
             return;
         }
+        navigateToTrack(targetTrack, targetPosition);
+    }
+
+    // Manual file navigation preserves the user's playback intent even when
+    // isPlaying() is briefly false during a seek or buffering. A chapter-end
+    // sleep boundary belongs to its original file; a wall-time deadline survives.
+    private void navigateToTrack(int targetTrack, int targetPosition) {
         boolean autoplay = wantsPlay;
         if (sleepChapterEnd > 0) clearSleep();
         track = targetTrack;
@@ -398,10 +404,7 @@ public final class PlaybackService extends Service {
             jump(target.position);
             return;
         }
-        boolean autoplay = playing();
-        track = target.track;
-        books.save(book.id, track, target.position);
-        load(target.position, autoplay);
+        navigateToTrack(target.track, target.position);
     }
 
     private void jump(int next) {
