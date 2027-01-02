@@ -139,8 +139,16 @@ final class PortableProgress {
 
         Books.Bookmark locate(long position, String note) {
             long clamped = Math.max(0, Math.min(position, duration()));
-            int track = 0;
-            while (track + 2 < endpoints.length && clamped >= endpoints[track + 1]) track++;
+            // Find the last track whose start does not exceed the requested time.
+            // Keep the final endpoint on the final track; exact internal boundaries
+            // continue to identify the beginning of the next track.
+            int low = 0, high = endpoints.length - 2;
+            while (low < high) {
+                int mid = low + (high - low + 1) / 2;
+                if (endpoints[mid] <= clamped) low = mid;
+                else high = mid - 1;
+            }
+            int track = low;
             return new Books.Bookmark(track, (int) (clamped - endpoints[track]), note);
         }
     }

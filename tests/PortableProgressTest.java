@@ -23,6 +23,25 @@ public final class PortableProgressTest {
         } catch (java.io.IOException | org.json.JSONException expected) { }
     }
 
+    private static void scaleTimeline() throws Exception {
+      long[] lengths=new long[100000]; java.util.Arrays.fill(lengths,10000L);
+   PortableProgress.Timeline t=new PortableProgress.Timeline(lengths);
+   long start=System.nanoTime(); long sum=0;
+   for(int repetition=0;repetition<50000;repetition++){
+      long pos = (repetition * 19999L) % t.duration();
+      int track=(int)(pos/10000);
+      int offset=(int)(pos%10000);
+      Books.Bookmark actual=t.locate(pos,"");
+      if(actual.track!=track || actual.position!=offset) throw new AssertionError(actual.track+" "+actual.position);
+      sum+=actual.track;
+   }
+   for(long pos: new long[]{-1,0,9999,10000,t.duration()-1,t.duration(),t.duration()+1}){
+      long clamped=Math.max(0,Math.min(pos,t.duration())); int track=(int)Math.min(lengths.length-1,clamped/10000);int offset=(int)(clamped-track*10000L);
+      Books.Bookmark actual=t.locate(pos,"");if(actual.track!=track || actual.position!=offset) throw new AssertionError("boundary");
+      if(t.offset(actual.track,actual.position)!=clamped) throw new AssertionError("round trip");
+   }
+    }
+
     public static void main(String[] args) throws Exception {
         PortableProgress data = decode(FIXTURE);
         PortableProgress.Timeline timeline = new PortableProgress.Timeline(new long[]{10_000, 3_000, 17_000});
@@ -43,6 +62,7 @@ public final class PortableProgressTest {
         reject(FIXTURE.replace("12500", "\"12500\""));
         reject(FIXTURE + " trailing");
         reject(FIXTURE + new String(new char[PortableProgress.SIZE_LIMIT]).replace('\0', ' '));
+        scaleTimeline();
         System.out.println("Portable progress checks passed");
     }
 }
