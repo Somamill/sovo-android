@@ -32,3 +32,7 @@ See [LLM_PRODUCT_HANDOFF.md](LLM_PRODUCT_HANDOFF.md) for the implementation and 
 ## Competitor field research (January 2, 2027)
 
 See [COMPETITOR_FIELD_NOTES.md](COMPETITOR_FIELD_NOTES.md) for observed competitor screenshots, publicly indexed YouTube walkthrough metadata, anecdotal Reddit friction, step-by-step workflow design and concrete additional acceptance tests. Resolve any overlapping candidates before coding; no new feature or runtime claim follows from these notes.
+
+## BookPlayer and Apple Books audiobook study
+
+See [BOOKPLAYER_APPLE_BOOKS_DEEP_DIVE.md](BOOKPLAYER_APPLE_BOOKS_DEEP_DIVE.md) for official visual evidence, GPLv3 behavior-only reference, independent feedback, source-gap matrix and exact implementation/acceptance gates. Prioritize playback correctness and native gesture UX before features; reconcile existing candidates, no release claims.
