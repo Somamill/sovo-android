@@ -51,4 +51,5 @@
     <string name="replace_progress_body">Se conservan los marcadores existentes. Se detendrá la reproducción de este libro.</string>
     <string name="progress_wrong_edition">Elige la misma edición del audiolibro antes de importar el progreso.</string>
     <string name="progress_transfer_failed">No se pudo transferir el progreso de escucha.</string>
+    <string name="widget_resume">Seguir escuchando</string>
 </resources>

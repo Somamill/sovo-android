@@ -52,4 +52,5 @@
     <string name="replace_progress_body">Existing bookmarks are kept. Playback of this book will stop.</string>
     <string name="progress_wrong_edition">Choose the same audiobook edition before importing progress.</string>
     <string name="progress_transfer_failed">Could not transfer listening progress.</string>
+    <string name="widget_resume">Continue listening</string>
 </resources>

@@ -18,6 +18,7 @@ public final class PlaybackService extends Service {
     public static final String OPEN = "open", TOGGLE = "toggle", SKIP = "skip", STOP = "stop", SEEK = "seek";
     private final java.util.concurrent.ExecutorService analysis = java.util.concurrent.Executors.newSingleThreadExecutor();
     private java.util.concurrent.Future<?> pendingAnalysis;
+    static final String RESUME_LATEST = "resume_latest";
     static final String SPEED = "speed", OPEN_BOOKMARK = "open_bookmark";
     static final String SLEEP = "sleep";
     static final int CHAPTER_END = -1;
@@ -109,10 +110,22 @@ public final class PlaybackService extends Service {
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
         if (intent == null) return START_NOT_STICKY;
         String action = intent.getAction();
-        if (OPEN.equals(action)) {
-            Books.Book next = books.get(intent.getStringExtra("id"));
-            if (next == null) { stopSelf(); return START_NOT_STICKY; }
-            if (book != null && book.id.equals(next.id) && ready && !end) play();
+        if (OPEN.equals(action) || RESUME_LATEST.equals(action)) {
+            boolean widgetResume = RESUME_LATEST.equals(action);
+            // A repeated widget tap must not restart active playback or seek.
+            if (widgetResume && book != null && (playing() || wantsPlay)) return START_NOT_STICKY;
+            Books.Book next = widgetResume ? books.latestPlayed() : books.get(intent.getStringExtra("id"));
+            if (next == null) {
+                if (widgetResume) ResumeWidget.refresh(this);
+                stopSelf();
+                return START_NOT_STICKY;
+            }
+            if (book != null && book.id.equals(next.id) && ready && !end) {
+                // A widget starts the foreground-service entry point, even if
+                // a sleep deadline means play() will immediately pause again.
+                if (widgetResume) enterForeground();
+                play();
+            }
             else {
                 save();
                 clearSleep();

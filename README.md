@@ -23,6 +23,22 @@ Use **Speed** to choose a narration pace for each book. **Bookmarks** saves a ch
 
 **Chapters** shows embedded M4B chapter titles and jumps to their start. **Sleep timer** offers 15–60 minute presets, an end-of-chapter option, and an optional fade. **Search books** filters by title and author. Long-press a book to remove it from your library. The source audio stays where you imported it from. See the [integrated playback notes](docs/ROADMAP_BUILD.md) for the tested flow and current scope.
 
+## Home screen widget (development candidate)
+
+Add **Continue listening** from a supported launcher’s widget picker. The widget is generic for privacy: it shows no title, author, cover, location or listening position. Tap its action to resume the most recently played local audiobook from the saved position; tap the sovo. heading for the library. Before any playback history exists, the action opens the library instead. It has no periodic refresh or background autoplay. No network or new permission is required. Launcher support, rendering and tap behavior require native device verification, including BOOX.
+
+Apple editions already have WidgetKit Continue, Recent Books and Player widgets; this Android candidate is a separate native implementation with the same resume purpose, not live cross-device sync. Windows/Linux desktop previews use their existing in-app player and library, not operating-system widgets.
+
+### Widget acceptance checks
+
+On a phone and supported BOOX launcher: add two widget instances, launch the empty library, import a book without playing (still Library), play and pause, tap Continue after process death, compare saved chapter/position, tap again during playback (no restart), remove the latest book (fall back to earlier listened book), remove the last listened book (Library), remove/re-add widget, verify offline and launcher restart, RTL, font scaling, TalkBack and e-ink legibility. No title/cover/position should appear in launcher content. Do not claim native parity until these pass.
+
+```sh
+mkdir -p build/tests
+javac --release 8 -d build/tests src/dev/sovo/player/ResumeSelection.java tests/ResumeSelectionTest.java
+java -cp build/tests dev.sovo.player.ResumeSelectionTest
+```
+
 ## Move listening progress
 
 Long-press an audiobook to export or import a small progress file. On Apple devices the same actions are in the audiobook's details. Import the matching audio separately. The file carries your listening position and bookmarks with notes. Importing preserves your existing bookmarks and asks before replacing your position. Save or share the file with the system picker.
