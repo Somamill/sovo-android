@@ -22,3 +22,9 @@ Use README project-pinned JDK17, Android SDK36/build tools36 and `./build.sh`; s
 ## Required output
 
 Return a table: slice, source/PR SHA, before/after observed result, test commands and results, unsupported devices/platforms, release blockers. Include sample output and local QA artifact location only when safe, with no private media, credentials or account information. Use the linked current issues/PRs rather than creating duplicate work. Continue next independent slice only after documenting the prior result and preserving owner edits.
+
+## Code candidate: scalable portable progress timeline (2027-01-02)
+
+- [sovo-android #32](https://github.com/Somamill/sovo-android/pull/32), head `972f3323dc7c79eeb630ea5dcefd0e21c4384fa8`, main `356f5db0`. Refines ANDSOVO-05: binary search over cumulative endpoints instead of linear track scans when locating portable positions/bookmarks. Internal boundaries still select the next track; final boundary stays at final track end; input clamping unchanged.
+- Actual Java source-file runner JDK21 with SDK36 type definitions and minimal bookmark fixture: 50,007 exact cases on 100,000 synthetic tracks, same checksum 2499800005; 483ms baseline→10ms candidate (illustrative host measurement, no physical performance claim). Existing JSON suite and Android native import/seek/device playback remain gate.
+- Reconcile with #30 integrated widget/playback and current main, run `PortableProgressTest` on the project's supported host/Android SDK and actual portable import with multiple editions; no APK delivery, CI, or store ad/billing activation.
