@@ -32,6 +32,9 @@ public final class LibraryActivity extends Activity {
         "https://www.dropbox.com/home", "https://app.box.com/", "https://mega.nz/fm", "https://www.icloud.com/iclouddrive/"};
     private TextView importStatus;
     private boolean copying;
+    private boolean commerceResumed, commerceHasBooks, commerceSearchActive;
+    private int importingFolders, commerceLibraryWork;
+    private CommercePilotPanel commercePilot;
     private static final int INK = 0xff17241b, PAPER = 0xfffaf8f4, ACCENT = 0xff304e38;
     private final Handler clock = new Handler(Looper.getMainLooper());
     private final ExecutorService io = Executors.newSingleThreadExecutor();
@@ -56,6 +59,8 @@ public final class LibraryActivity extends Activity {
         super.onCreate(state);
         if (state != null) progressBookId = state.getString("progressBookId");
         books = new Books(this);
+        if (CommerceBuild.MOCK && CommercePilot.MOCK_PACKAGE.equals(getPackageName()))
+            commercePilot = new CommercePilotPanel(this);
         draw();
     }
 
@@ -67,6 +72,32 @@ public final class LibraryActivity extends Activity {
     @Override public void onStart() {
         super.onStart();
         clock.post(refresh);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        commerceResumed = true;
+        refreshCommerce();
+    }
+
+    @Override protected void onPause() {
+        commerceResumed = false;
+        refreshCommerce();
+        super.onPause();
+    }
+
+    @Override public void onWindowFocusChanged(boolean focused) {
+        super.onWindowFocusChanged(focused);
+        refreshCommerce();
+    }
+
+    private void refreshCommerce() {
+        if (commercePilot == null) return;
+        PlaybackService.State state = PlaybackService.snapshot();
+        commercePilot.observedPlayback(state.playing);
+        commercePilot.updatePlacement(commerceResumed,
+            !playerOpen && !copying && importingFolders == 0 && commerceLibraryWork == 0
+                && !commerceSearchActive && !state.playing, commerceHasBooks);
     }
 
     @Override public void onStop() {
@@ -153,6 +184,7 @@ public final class LibraryActivity extends Activity {
             draw();
         });
         libraryCard.addView(compact);
+        if (commercePilot != null) libraryCard.addView(commercePilot.newView());
         miniPlayer = button("", false);
         miniPlayer.setOnClickListener(v -> setPlayerOpen(true, true));
         miniPlayer.setOnTouchListener((v, event) -> {
@@ -181,10 +213,16 @@ public final class LibraryActivity extends Activity {
         search.setSingleLine();
         search.setHint(R.string.search_books);
         search.setTextColor(INK);
+        commerceSearchActive = false;
+        search.setOnFocusChangeListener((view, focused) -> {
+            commerceSearchActive = focused || search.length() > 0;
+            refreshCommerce();
+        });
         libraryCard.addView(search);
         libraryHeading = library;
         libraryCard.addView(library);
         List<Books.Book> rows = books.all();
+        commerceHasBooks = !rows.isEmpty();
         if (rows.isEmpty()) libraryCard.addView(label(getString(R.string.empty), 17, false));
         for (Books.Book book : rows) {
             Button row = button(book.author.isEmpty() ? book.title : book.title + "\n" + book.author, false);
@@ -219,6 +257,8 @@ public final class LibraryActivity extends Activity {
             @Override public void afterTextChanged(android.text.Editable value) {}
             @Override public void onTextChanged(CharSequence value, int start, int before, int count) {
                 String query = fold(value.toString()).trim();
+                commerceSearchActive = search.hasFocus() || value.length() > 0;
+                refreshCommerce();
                 for (int i = 0; i < libraryCard.getChildCount(); i++) {
                     View child = libraryCard.getChildAt(i);
                     if (child.getTag() instanceof String && child instanceof Button) {
@@ -258,6 +298,7 @@ public final class LibraryActivity extends Activity {
             entering.setAlpha(1);
         }
         if (!open) drawLibraryOrder();
+        refreshCommerce();
     }
 
     private void drawLibraryOrder() {
@@ -286,6 +327,7 @@ public final class LibraryActivity extends Activity {
 
     private void renderPlayer() {
         PlaybackService.State now = PlaybackService.snapshot();
+        refreshCommerce();
         miniPlayer.setVisibility(now.id == null ? View.GONE : View.VISIBLE);
         if (now.title != null && !now.title.contentEquals(miniPlayer.getText())) miniPlayer.setText(now.title);
         String key = now.id + ":" + now.chapter + ":" + now.duration + ":" + now.speed
@@ -608,6 +650,7 @@ public final class LibraryActivity extends Activity {
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.remove_library, (dialog, which) -> {
                 PlaybackService.stopIfPlaying(book.id);
+                beginCommerceLibraryWork();
                 io.execute(() -> {
                     try {
                         books.remove(book);
@@ -615,9 +658,25 @@ public final class LibraryActivity extends Activity {
                         runOnUiThread(() -> { if (!isDestroyed()) draw(); });
                     } catch (Exception failure) {
                         runOnUiThread(() -> message(R.string.remove_library_failed));
+                    } finally {
+                        runOnUiThread(this::endCommerceLibraryWork);
                     }
                 });
             }).show();
+    }
+
+    private void beginCommerceLibraryWork() {
+        if (commercePilot != null) {
+            commerceLibraryWork++;
+            refreshCommerce();
+        }
+    }
+
+    private void endCommerceLibraryWork() {
+        if (commercePilot != null && !isDestroyed()) {
+            commerceLibraryWork = Math.max(0, commerceLibraryWork - 1);
+            refreshCommerce();
+        }
     }
 
     private void chooseProgressDocument(Books.Book book, boolean export) {
@@ -639,6 +698,7 @@ public final class LibraryActivity extends Activity {
         int track = current ? active.chapter - 1 : books.track(book.id);
         int position = current ? PlaybackService.playbackPosition() : books.position(book.id);
         List<Books.Bookmark> bookmarks = books.bookmarks(book.id);
+        beginCommerceLibraryWork();
         io.execute(() -> {
             try {
                 PortableProgress incoming = null;
@@ -667,6 +727,8 @@ public final class LibraryActivity extends Activity {
                 }
             } catch (Exception failure) {
                 runOnUiThread(() -> { if (!isDestroyed()) message(R.string.progress_transfer_failed); });
+            } finally {
+                runOnUiThread(this::endCommerceLibraryWork);
             }
         });
     }
@@ -736,19 +798,35 @@ public final class LibraryActivity extends Activity {
             message(R.string.import_error);
             return;
         }
+        importingFolders++;
+        refreshCommerce();
         io.execute(() -> {
             try {
                 String root = DocumentsContract.getTreeDocumentId(tree);
                 List<Uri> files = new ArrayList<>();
                 String title = filename(DocumentsContract.buildDocumentUriUsingTree(tree, root), root);
                 scan(tree, root, files, 0, new int[]{0});
-                if (files.isEmpty()) { runOnUiThread(() -> message(R.string.no_audio)); return; }
+                if (files.isEmpty()) {
+                    runOnUiThread(() -> finishFolderImport(R.string.no_audio)); return;
+                }
                 books.add(new Books.Book(tree.toString(), title, files));
-                runOnUiThread(() -> { if (!isDestroyed()) draw(); });
+                runOnUiThread(() -> finishFolderImport(0));
             } catch (Exception error) {
-                runOnUiThread(() -> message(R.string.import_error));
+                runOnUiThread(() -> finishFolderImport(R.string.import_error));
             }
         });
+    }
+
+    private void finishFolderImport(int error) {
+        if (isDestroyed()) return;
+        importingFolders = Math.max(0, importingFolders - 1);
+        if (error == 0) {
+            if (commercePilot != null) commercePilot.imported();
+            draw();
+        } else {
+            message(error);
+            refreshCommerce();
+        }
     }
 
     private void importAudioFiles(Intent data) {
@@ -765,6 +843,7 @@ public final class LibraryActivity extends Activity {
         if (selected.isEmpty()) return;
         copying = true;
         importStatus.setVisibility(View.VISIBLE);
+        refreshCommerce();
         io.execute(() -> {
             int result;
             try {
@@ -776,6 +855,7 @@ public final class LibraryActivity extends Activity {
             runOnUiThread(() -> {
                 if (isDestroyed()) return;
                 copying = false;
+                if (commercePilot != null && feedback == R.string.import_ready) commercePilot.imported();
                 message(feedback);
                 draw();
             });
