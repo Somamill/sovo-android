@@ -36,3 +36,31 @@ See [COMPETITOR_FIELD_NOTES.md](COMPETITOR_FIELD_NOTES.md) for observed competit
 ## BookPlayer and Apple Books audiobook study
 
 See [BOOKPLAYER_APPLE_BOOKS_DEEP_DIVE.md](BOOKPLAYER_APPLE_BOOKS_DEEP_DIVE.md) for official visual evidence, GPLv3 behavior-only reference, independent feedback, source-gap matrix and exact implementation/acceptance gates. Prioritize playback correctness and native gesture UX before features; reconcile existing candidates, no release claims.
+
+## Implementation queue (agent-ready, January 2, 2027)
+
+This is the next work queue, not completed work. IDs are stable; the coding agent selects the first unblocked P0 task, then P1. Start by reading the current main, AGENTS.md, repo instructions, current open PR heads and review state. Reproduce against the exact source, pull relevant reviewed candidate changes into one isolated branch, don't double-apply a stack. Each task must produce a failing test or measurable baseline, implementation, passing regression, actual platform evidence where specified, and one scoped pushed PR. Do not work on Max's active checkout, run concurrent shared simulator/signing lanes, enable hosted CI, release/upload, use personal media, or change ads/payment/store settings. Authorized local or synthetic fixtures only. Record evidence in this same roadmap after completion: status (proposed/in progress/blocked/source-tested/native-tested/merged/released), base and final SHA, PR, exact command + result and test count, device/OS, before/after measurement, residual blocked gates and next task. Never label host-only or source checks native or production-ready. Update only the completed task status after verification; don't merge other people's work. Keep changes reversible and accessible.
+
+### ANDSOVO-01 — P0, unify playback and private widget stack
+- Main `356f5db0b7fb0eb865ba5eb898c638e316795f70`; #30 `47a763fe11281d70fd75db8f354a07d99805275d` stacked #23, alternative incorporates #28, 13/13 navigation + 9 widget host, actual unsigned SDK36/JDK21. Do not double-apply #28. `PlaybackService.java` OPEN/RESUME_LATEST/load/navigateToTrack, `LibraryActivity.java`, ResumeSelection candidate. 
+- Implement/verify native actual route: empty widget opens library without title/cover, latest resumed after process death, paused chapter navigation stays paused, repeated widget tap doesn't restart, stale callback cannot advance. Run candidate `python3 tests/check-playback-navigation.py`, README javac ResumeSelectionTest, `bash build.sh` per documented SDK/JDK invocation; physical Android8/9/current + BOOX launcher and focus, no attached APK.
+
+### ANDSOVO-02 — P0, focus, sleep and exact timeline
+- Dep 01. `PlaybackService.java` ready/wantsPlay, load, play/pause/navigateToTrack, setSleep/checkSleep/pauseForSleep; existing track-boundary sleep guard. Add explicit origin/generation, duck vs route loss, no timer rearm from focus restore, stale prepare cannot resume wrong book. Chapter boundary inside same MP4 exact, no bleed next audio; terminated service persists.
+- Deterministic host sequences: 100 interruption/seek/pause races, three tracks, audio boundary waveform, deliberate re-listen vs passive restore, BOOX low redraw. Actual native headset/phone call and Android media-service process kill with accurate resume; existing ChapterOrderTest and SkipTargetTest + candidate navigation regression.
+
+### ANDSOVO-03 — P0, resilient chapter parser and SAF import
+- Review #24 `cc06d8b6c33ece9ccefbc48b1edfebf24d61e224` first usable QuickTime chapter reference 14/14 host, #22 ordering. `Mp4Chapters.java`, `ChapterOrder.java`, `Books.java`, `OfflineImport.java`. Validate all candidate references bounded, malformed zero markers fall back playable no chapters, import review group multi-disc order natural, per-item failure/relink stable identity, no file mutation.
+- README `javac --release 8 -d build/tests src/dev/sovo/player/ChapterOrder.java tests/ChapterOrderTest.java` then `java -cp build/tests dev.sovo.player.ChapterOrderTest`; existing Mp4ChaptersTest plus #24 fixtures, physical SAF revoked mid-copy, zero length/20+ files/low disk. No source deletion.
+
+### ANDSOVO-04 — P1, player and library UX
+- Dep 01/02. `LibraryActivity.java` main player, MediaSession state; one dominant transport, one scrubber, chapter/total remaining, explicit Undo/seek history, playback speed increments tested range/reset, new independent listen-through and private manual bookmarks. No duplicate labels/competing gestures. 
+- Test 20h synthetic book, 3 separate books and narrators, chapter previous threshold, paused seek, reload exact position, escape Back, TalkBack, RTL, screen text scaling, BOOX no animation/high contrast. Measure input latency/resume and idle wakeups before/after; native not inferred.
+
+### ANDSOVO-05 — P1, stable portable progress and editions
+- Dep 03. `Books.java` IDs and `PortableProgress.java` existing progress JSON import/export (asks before replacing). Add versioned stable edition/content fingerprint, explicit unknown, source relink, event revision/conflict choice with deliberate rewind, never auto-reset or wrong narrator merge. Apple/desktop schema agreement.
+- PortableProgressTest + new golden shared vectors, duplicate title/different narrators, SD card moved, stale/offline events, bookmark retention, cancellation/restore; actual two-device portable roundtrip only authorized files, no forced sync account.
+
+### ANDSOVO-06 — P2, platform-safe polish
+- Dep 01/04. Implement widget and Wear/car only with platform support (no availability claim yet), settings locally and accessibility; existing #29 ad QA/#27 billing remain separate test-only, BOOX permanently ad-free. No APK deliveries/no release.
+- Run README candidate build and existing tests, local physical notification/headset/launcher, speech quality test `bash tests/reference/check-speech.sh "$AOSP_DYNAMICS_DSP" "$EIGEN_INCLUDE"` only with reviewed local dependencies; test restore no ads in player, log supported platform/unknowns.
