@@ -64,3 +64,7 @@ This is the next work queue, not completed work. IDs are stable; the coding agen
 ### ANDSOVO-06 — P2, platform-safe polish
 - Dep 01/04. Implement widget and Wear/car only with platform support (no availability claim yet), settings locally and accessibility; existing #29 ad QA/#27 billing remain separate test-only, BOOX permanently ad-free. No APK deliveries/no release.
 - Run README candidate build and existing tests, local physical notification/headset/launcher, speech quality test `bash tests/reference/check-speech.sh "$AOSP_DYNAMICS_DSP" "$EIGEN_INCLUDE"` only with reviewed local dependencies; test restore no ads in player, log supported platform/unknowns.
+
+## Android execution roadmap (2027-01-02)
+
+See [Android product engine and native acceptance gates](ANDROID_PRODUCT_ROADMAP.md) for source-audited native priorities, exact candidate boundaries, Material/adaptive UI, device and Play gates. Existing numbered tasks remain authoritative; Android subtask suffixes refine them, no duplicate implementation. No Play publication or live commerce verified.
