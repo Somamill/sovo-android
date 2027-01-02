@@ -34,6 +34,8 @@
     <string name="go_to_bookmark">Ir para o marcador</string>
     <string name="remove_bookmark">Remover marcador</string>
     <string name="search_books">Buscar audiolivros</string>
+    <string name="search_chapters">Buscar capítulos</string>
+    <string name="no_matching_chapters">Nenhum capítulo correspondente</string>
     <string name="chapters">Capítulos</string>
     <string name="sleep_timer">Timer de sono</string>
     <string name="sleep_active">Timer ligado</string>

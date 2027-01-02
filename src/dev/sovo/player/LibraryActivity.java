@@ -403,19 +403,66 @@ public final class LibraryActivity extends Activity {
     }
 
     private void showChapters(PlaybackService.State now) {
-        CharSequence[] labels = new CharSequence[now.chapters.size()];
-        for (int i = 0; i < labels.length; i++) {
+        String[] titles = new String[now.chapters.size()];
+        for (int i = 0; i < titles.length; i++) {
             String title = now.chapters.get(i).title;
-            labels[i] = title.isEmpty() ? getString(R.string.chapter, i + 1, labels.length) : title;
+            titles[i] = title.isEmpty() ? getString(R.string.chapter, i + 1, titles.length) : title;
         }
-        int selected = PlaybackService.embeddedChapter(now.chapters, PlaybackService.playbackPosition());
-        new AlertDialog.Builder(this).setTitle(R.string.chapters)
-            .setSingleChoiceItems(labels, selected, (dialog, index) -> {
-                startService(new Intent(this, PlaybackService.class).setAction(PlaybackService.OPEN_BOOKMARK)
-                    .putExtra("id", now.id).putExtra("track", now.chapter - 1)
-                    .putExtra("position", now.chapters.get(index).start));
-                dialog.dismiss();
-            }).show();
+        LinearLayout content = column();
+        content.setPadding(dp(16), 0, dp(16), 0);
+        EditText search = new EditText(this);
+        search.setHint(R.string.search_chapters);
+        search.setSingleLine(true);
+        content.addView(search);
+        ListView chapters = new ListView(this);
+        chapters.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
+        content.addView(chapters, new LinearLayout.LayoutParams(-1, 0, 1));
+        TextView empty = label(getString(R.string.no_matching_chapters), 15, false);
+        content.addView(empty);
+        chapters.setEmptyView(empty);
+        content.setMinimumHeight(dp(240));
+
+        List<String> keys = new ArrayList<>();
+        for (String title : titles) keys.add(fold(title));
+        List<Integer> visible = new ArrayList<>();
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_single_choice);
+        adapter.setNotifyOnChange(false);
+        chapters.setAdapter(adapter);
+        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(R.string.chapters)
+            .setView(content).setNegativeButton(android.R.string.cancel, null).create();
+
+        Runnable refreshChapters = () -> {
+            String query = fold(search.getText().toString()).trim();
+            visible.clear();
+            adapter.clear();
+            int selected = PlaybackService.embeddedChapter(now.chapters, PlaybackService.playbackPosition());
+            int checked = -1;
+            for (int index = 0; index < titles.length; index++) {
+                if (!keys.get(index).contains(query)) continue;
+                if (index == selected) checked = visible.size();
+                visible.add(index);
+                adapter.add(titles[index]);
+            }
+            chapters.clearChoices();
+            adapter.notifyDataSetChanged();
+            if (checked >= 0) chapters.setItemChecked(checked, true);
+        };
+        search.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence value, int start, int count, int after) {}
+            @Override public void afterTextChanged(android.text.Editable value) { refreshChapters.run(); }
+            @Override public void onTextChanged(CharSequence value, int start, int before, int count) {}
+        });
+        chapters.setOnItemClickListener((list, view, position, id) -> {
+            if (position >= visible.size()) return;
+            int index = visible.get(position);
+            startService(new Intent(this, PlaybackService.class).setAction(PlaybackService.OPEN_BOOKMARK)
+                .putExtra("id", now.id).putExtra("track", now.chapter - 1)
+                .putExtra("position", now.chapters.get(index).start));
+            dialog.dismiss();
+        });
+        refreshChapters.run();
+        dialog.show();
+        dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
     }
 
     private void showSleep(PlaybackService.State now) {

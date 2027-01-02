@@ -34,6 +34,8 @@
     <string name="go_to_bookmark">انتقل إلى الإشارة المرجعية</string>
     <string name="remove_bookmark">إزالة الإشارة المرجعية</string>
     <string name="search_books">البحث عن الكتب</string>
+    <string name="search_chapters">البحث عن الفصول</string>
+    <string name="no_matching_chapters">لا توجد فصول مطابقة</string>
     <string name="chapters">الفصول</string>
     <string name="sleep_timer">مؤقت النوم</string>
     <string name="sleep_active">مؤقت النوم نشط</string>

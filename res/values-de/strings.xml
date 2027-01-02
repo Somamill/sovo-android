@@ -34,6 +34,8 @@
     <string name="go_to_bookmark">Zum Lesezeichen springen</string>
     <string name="remove_bookmark">Lesezeichen entfernen</string>
     <string name="search_books">Hörbücher suchen</string>
+    <string name="search_chapters">Kapitel suchen</string>
+    <string name="no_matching_chapters">Keine passenden Kapitel</string>
     <string name="chapters">Kapitel</string>
     <string name="sleep_timer">Schlaftimer</string>
     <string name="sleep_active">Schlaftimer aktiv</string>

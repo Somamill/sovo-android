@@ -34,6 +34,8 @@
     <string name="go_to_bookmark">ブックマークへ移動</string>
     <string name="remove_bookmark">ブックマークを削除</string>
     <string name="search_books">本を検索</string>
+    <string name="search_chapters">チャプターを検索</string>
+    <string name="no_matching_chapters">一致するチャプターがありません</string>
     <string name="chapters">チャプター</string>
     <string name="sleep_timer">スリープタイマー</string>
     <string name="sleep_active">タイマー作動中</string>

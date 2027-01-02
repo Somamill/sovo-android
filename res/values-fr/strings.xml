@@ -34,6 +34,8 @@
     <string name="go_to_bookmark">Aller au signet</string>
     <string name="remove_bookmark">Supprimer le signet</string>
     <string name="search_books">Rechercher des livres</string>
+    <string name="search_chapters">Rechercher des chapitres</string>
+    <string name="no_matching_chapters">Aucun chapitre ne correspond</string>
     <string name="chapters">Chapitres</string>
     <string name="sleep_timer">Minuteur de veille</string>
     <string name="sleep_active">Minuteur actif</string>

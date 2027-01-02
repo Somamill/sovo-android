@@ -26,3 +26,16 @@ env -u SOVO_ANDROID_KEYSTORE -u SOVO_ANDROID_STORE_PASS_FILE bash build.sh apk
 ```
 
 Before any release, review the two source PRs and this alternative integration stack as a single set. If #23 lands first, this branch carries the reconciled #28 executable behavior; avoid subsequently merging #28 independently without comparison. If #28 lands first, replay #23 against main and resolve the same conflict using this verified result. Documentation from #28 may be reconciled separately. A physical supported Android/BOOX device must still verify cold/warm widget launch, paused preparing resume, duplicate taps, audio focus, expired sleep timer, per-book checkpoint recovery, launcher privacy and RTL. Do not treat local compilation as launcher/runtime validation.
+
+## Chapter search
+
+The existing Chapters dialog filters embedded chapter titles without changing
+track order or chapter timestamps. Search is case- and accent-insensitive.
+Selecting a filtered row seeks to the original chapter, and Cancel leaves the
+current book playing.
+
+Local Android 16 emulator verification used an original silent M4B with three
+chapters. Searching “cafe” found “Café 旅行” and selected its exact 60,000 ms
+offset. A query with no match displayed the empty state, and Cancel returned
+to the player. SDK 36 build and 13 controlled playback checks passed. BOOX
+layout and accessibility still require device QA.

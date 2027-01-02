@@ -34,6 +34,8 @@
     <string name="go_to_bookmark">বুকমার্কে যান</string>
     <string name="remove_bookmark">বুকমার্ক সরান</string>
     <string name="search_books">বই খুঁজুন</string>
+    <string name="search_chapters">অধ্যায় খুঁজুন</string>
+    <string name="no_matching_chapters">কোনো মিল পাওয়া যায়নি</string>
     <string name="chapters">অধ্যায়</string>
     <string name="sleep_timer">স্লিপ টাইমার</string>
     <string name="sleep_active">স্লিপ টাইমার চালু</string>

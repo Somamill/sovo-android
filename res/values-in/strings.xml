@@ -34,6 +34,8 @@
     <string name="go_to_bookmark">Ke penanda</string>
     <string name="remove_bookmark">Hapus penanda</string>
     <string name="search_books">Cari buku</string>
+    <string name="search_chapters">Cari bab</string>
+    <string name="no_matching_chapters">Tidak ada bab yang cocok</string>
     <string name="chapters">Bab</string>
     <string name="sleep_timer">Pengatur waktu tidur</string>
     <string name="sleep_active">Pengatur waktu aktif</string>

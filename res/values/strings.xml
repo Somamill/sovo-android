@@ -35,6 +35,8 @@
     <string name="remove_bookmark">Remove bookmark</string>
     <string name="speed_multiplier" translatable="false">%1$s×</string>
     <string name="search_books">Search books</string>
+    <string name="search_chapters">Search chapters</string>
+    <string name="no_matching_chapters">No matching chapters</string>
     <string name="chapters">Chapters</string>
     <string name="sleep_timer">Sleep timer</string>
     <string name="sleep_active">Sleep timer on</string>

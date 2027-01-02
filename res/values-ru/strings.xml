@@ -34,6 +34,8 @@
     <string name="go_to_bookmark">Перейти к закладке</string>
     <string name="remove_bookmark">Удалить закладку</string>
     <string name="search_books">Поиск книг</string>
+    <string name="search_chapters">Поиск глав</string>
+    <string name="no_matching_chapters">Подходящих глав нет</string>
     <string name="chapters">Главы</string>
     <string name="sleep_timer">Таймер сна</string>
     <string name="sleep_active">Таймер включён</string>

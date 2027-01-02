@@ -34,6 +34,8 @@
     <string name="go_to_bookmark">बुकमार्क पर जाएँ</string>
     <string name="remove_bookmark">बुकमार्क हटाएँ</string>
     <string name="search_books">किताबें खोजें</string>
+    <string name="search_chapters">अध्याय खोजें</string>
+    <string name="no_matching_chapters">कोई मेल खाता अध्याय नहीं है</string>
     <string name="chapters">अध्याय</string>
     <string name="sleep_timer">स्लीप टाइमर</string>
     <string name="sleep_active">स्लीप टाइमर चालू</string>
